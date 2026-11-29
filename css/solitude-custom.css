@@ -1,0 +1,725 @@
+/* ============================================================
+   Solitude 自定义样式
+   1. 首页 / 归档 / 关于 / 朋友 的顶部横幅
+   2. 侧边栏 «日历 / 进度 / 归档» 自定义卡片
+   3. 少量主题细节修正（返回顶部箭头居中）
+   其余一律使用主题默认（与官方演示站一致）
+   ============================================================ */
+
+/* ============================================================
+   一、页面顶部横幅（顶到页面最上方，导航浮在上面）
+   ============================================================ */
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 36vw, 560px);
+  /* 抵掉 header 的 60px，让横幅从页面最顶部开始 */
+  margin-top: -60px;
+  /* 图片上移，露出人物上半身 */
+  background: url('/image/banner.jpg') center 46% / cover no-repeat;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 30, 50, 0.55) 0%, rgba(10, 30, 50, 0.2) 40%, rgba(10, 30, 50, 0) 68%),
+    linear-gradient(180deg, rgba(10, 30, 50, 0.28) 0%, rgba(10, 30, 50, 0) 26%);
+  pointer-events: none;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(180deg, rgba(247, 249, 254, 0) 0%, rgba(247, 249, 254, 0.45) 60%, rgba(247, 249, 254, 0.85) 100%);
+  pointer-events: none;
+}
+
+html[data-theme='dark'] .home-hero::after {
+  background: linear-gradient(180deg, rgba(24, 23, 29, 0) 0%, rgba(24, 23, 29, 0.45) 60%, rgba(24, 23, 29, 0.85) 100%);
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, calc(100% - 60px));
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 clamp(44px, 5vw, 72px);
+  color: #fff;
+}
+
+.home-hero__hello {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  opacity: 0.85;
+}
+
+.home-hero__title {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff !important;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero__subtitle {
+  margin: 0.55rem 0 0;
+  font-size: 1rem;
+  color: #fff !important;
+  opacity: 0.92;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 横幅下方的内容区与横幅之间留一点间距 */
+.home-hero + .layout {
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   一 B、灵动岛导航（居中悬浮胶囊，不占横幅位置）
+   ============================================================ */
+
+#page-header {
+  position: relative;
+  z-index: 104;
+  height: 60px;
+}
+
+#nav {
+  position: fixed !important;
+  top: 10px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(540px, calc(100% - 20px)) !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 99px !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 6px 24px rgba(31, 45, 61, 0.14) !important;
+  outline: none !important;
+  transition: width 0.3s ease, background 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+#nav #menus {
+  height: 48px;
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+/* 灵动岛里不再显示站点名 */
+#nav #blog_name {
+  display: none !important;
+}
+
+/* 中控台图标：跟随文字色（黑色） */
+#nav #nav-console label i {
+  background: var(--efu-fontcolor) !important;
+}
+
+/* 返回顶部：保留主题的「百分比数字」+ 悬停变箭头 */
+#nav-totop {
+  width: 35px;
+  transition: width 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+}
+
+#nav-totop.long {
+  width: 80px;
+}
+
+#nav-totop .totopbtn {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 99px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.2s ease;
+}
+
+#nav-totop #percent {
+  font-size: 12px !important;
+  font-weight: 600;
+  color: var(--efu-fontcolor) !important;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+#nav-totop .totopbtn i {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#nav-totop:hover .totopbtn {
+  background: var(--efu-secondbg) !important;
+}
+
+#nav-totop:hover .totopbtn i {
+  opacity: 1 !important;
+  color: var(--efu-main) !important;
+}
+
+#nav-totop:hover #percent {
+  opacity: 0 !important;
+}
+
+/* 菜单间距收紧，避免与右侧图标挤在一起 */
+#nav .menus_items {
+  gap: 4px;
+  padding: 0 2px;
+}
+
+#nav #blog_name {
+  left: 14px;
+}
+
+#page-header #nav #nav-right {
+  right: 0 !important;
+  margin-right: 10px !important;
+}
+/* 滚动后：保持胶囊形态，去掉主题的玻璃块与重复标题 */
+#page-header.nav-fixed #nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 8px 28px rgba(31, 45, 61, 0.18) !important;
+  outline: none !important;
+}
+
+/* 暗色模式：灵动岛换成深色玻璃胶囊 */
+html[data-theme='dark'] #nav {
+  background: rgba(30, 31, 38, 0.82) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme='dark'] #page-header.nav-fixed #nav {
+  background: rgba(30, 31, 38, 0.92) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+#page-header.nav-fixed #nav #blog_name,
+#page-header.nav-fixed #nav #nav-right {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 滚动行为对齐演示站：
+   往下滑 → 岛内左侧显示当前页面/文章名称
+   往上滑 → 岛内恢复导航菜单 */
+#page-header.nav-fixed #nav #page-name {
+  top: 8px !important;
+  left: 12px !important;
+  right: auto !important;
+  margin: 0 !important;
+  height: 44px !important;
+  max-width: calc(100% - 290px) !important;
+  border-radius: 99px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#page-header.nav-fixed #nav #page-name::before {
+  display: none !important;
+}
+
+#page-header.nav-fixed #nav #page-name-text {
+  color: var(--efu-fontcolor) !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 显示标题时腾出左侧空间，避让站点名 */
+#page-header.nav-fixed:not(.nav-visible) #nav #blog_name {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease;
+}
+
+/* 往上滑菜单回归时，去掉嵌套的玻璃块背景 */
+#page-header.nav-fixed.nav-visible #nav .menus_items {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (max-width: 900px) {
+  #nav {
+    width: calc(100% - 16px) !important;
+    height: 46px !important;
+    top: 8px !important;
+  }
+
+  #nav #menus {
+    height: 46px;
+  }
+}
+
+/* ============================================================
+   一 C、文章页：隐藏主题自带头图，改用同一张横幅
+   ============================================================ */
+
+#page-header.post-bg {
+  height: 60px !important;
+  min-height: 60px !important;
+  background: transparent !important;
+}
+
+#page-header.post-bg::before,
+#page-header.post-bg::after {
+  display: none !important;
+}
+
+/* 主题在文章页头部底部的圆角过渡条，会把横幅切出一条白杠 */
+#page-header.post-bg .post-radius-bottom,
+.post-radius-bottom {
+  display: none !important;
+}
+
+#page-header.post-bg .post-cover-aside,
+#page-header.post-bg #post-info {
+  display: none !important;
+}
+
+/* 文章页白色胶囊导航，文字改深色 */
+#page-header.post-bg #nav a,
+#page-header.post-bg #nav #site-name i {
+  color: var(--efu-fontcolor) !important;
+}
+
+#page-header.post-bg #nav a:hover {
+  color: var(--efu-nav-hover-text) !important;
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    height: 380px;
+    background-image: url('/image/banner-mobile.jpg');
+    background-position: 62% 40%;
+    border-radius: 0;
+  }
+
+  .home-hero::before {
+    background:
+      linear-gradient(90deg, rgba(12, 30, 48, 0.56) 0%, rgba(12, 30, 48, 0.22) 45%, rgba(12, 30, 48, 0) 76%),
+      linear-gradient(180deg, rgba(12, 30, 48, 0.52) 0%, rgba(12, 30, 48, 0) 30%);
+  }
+
+  .home-hero__inner {
+    width: calc(100% - 32px);
+    padding-bottom: 52px;
+  }
+
+  .home-hero__hello {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+  }
+
+  .home-hero__title {
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+
+  .home-hero__subtitle {
+    font-size: 0.88rem;
+  }
+}
+
+/* ============================================================
+   二、侧边栏自定义卡片（日历 / 进度 / 归档）
+   ============================================================ */
+
+/* ---- 个人信息卡：浅色模式白底 ---- */
+html[data-theme='light'] #aside-content .card-info::before {
+  background: var(--efu-card-bg) !important;
+}
+
+/* ---- 个人信息卡：暗色模式深色底（避免亮黄色渐变刺眼） ---- */
+html[data-theme='dark'] #aside-content .card-info::before {
+  background: linear-gradient(-25deg, #30343f 0%, #23242b 60%, #1b1c20 100%) !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .name {
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .desc {
+  color: var(--efu-secondtext) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .sayhi {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .social-icon i {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .social-icon:hover i {
+  background: var(--efu-theme) !important;
+  color: #1b1c20 !important;
+}
+
+html[data-theme='dark'] #aside-content .card-info .description,
+html[data-theme='dark'] #aside-content .card-info .description * {
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .sayhi {
+  background: var(--efu-secondbg) !important;
+  color: var(--efu-main) !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .description,
+html[data-theme='light'] #aside-content .card-info .description * {
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .bottom-group .name,
+html[data-theme='light'] #body-wrap.post #aside-content .card-info .bottom-group .name {
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .bottom-group .desc,
+html[data-theme='light'] #body-wrap.post #aside-content .card-info .bottom-group .desc {
+  color: var(--efu-secondtext) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .social-icon i {
+  background: var(--efu-secondbg) !important;
+  color: var(--efu-fontcolor) !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .social-icon:hover i {
+  background: var(--efu-main) !important;
+  color: #fff !important;
+}
+
+html[data-theme='light'] #aside-content .card-info .avatar img {
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(31, 45, 61, 0.14);
+}
+
+#card-widget-calendar .item-content,
+#card-widget-schedule .item-content,
+#card-widget-archives .item-content {
+  padding: 0.6rem 1.2rem 1rem;
+}
+
+.aside-cal__loading {
+  padding: 0.6rem 0;
+  font-size: 0.82rem;
+  color: var(--efu-secondtext);
+}
+
+/* ---- 日历 ---- */
+.aside-cal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.aside-cal__ym {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--efu-fontcolor);
+}
+
+.aside-cal__today {
+  font-size: 0.75rem;
+  color: var(--efu-secondtext);
+}
+
+.aside-cal__weekrow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  color: var(--efu-secondtext);
+  text-align: center;
+}
+
+.aside-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.aside-cal__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.65rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  color: var(--efu-fontcolor);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.aside-cal__cell.is-empty {
+  visibility: hidden;
+}
+
+.aside-cal__cell.has-post {
+  background: var(--efu-secondbg);
+  color: var(--efu-theme);
+  font-weight: 700;
+}
+
+.aside-cal__cell.has-post::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--efu-theme);
+}
+
+.aside-cal__cell.is-today {
+  background: var(--efu-theme);
+  color: #fff;
+  font-weight: 700;
+}
+
+.aside-cal__cell.is-today::after {
+  background: #fff;
+}
+
+.aside-cal__foot {
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  color: var(--efu-secondtext);
+}
+
+.aside-cal__foot b {
+  color: var(--efu-theme);
+  font-weight: 700;
+}
+
+/* ---- 进度 ---- */
+.aside-sch__row + .aside-sch__row {
+  margin-top: 1rem;
+}
+
+.aside-sch__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--efu-fontcolor);
+}
+
+.aside-sch__label b {
+  color: var(--efu-theme);
+  font-size: 0.86rem;
+}
+
+.aside-sch__track {
+  height: 6px;
+  margin: 0.4rem 0 0.3rem;
+  border-radius: 99px;
+  background: var(--efu-secondbg);
+  overflow: hidden;
+}
+
+.aside-sch__track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--efu-theme), var(--efu-lighttext));
+}
+
+.aside-sch__sub {
+  font-size: 0.72rem;
+  color: var(--efu-secondtext);
+}
+
+.aside-sch__festival {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--efu-border-color);
+  font-size: 0.78rem;
+  color: var(--efu-secondtext);
+}
+
+.aside-sch__festival b {
+  margin: 0 0.2rem;
+  color: var(--efu-theme);
+  font-size: 1.05rem;
+}
+
+/* ---- 归档 ---- */
+.aside-arc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aside-arc__list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.32rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--efu-fontcolor);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.aside-arc__list li a:hover {
+  background: var(--efu-secondbg);
+  color: var(--efu-theme);
+}
+
+.aside-arc__count {
+  font-size: 0.72rem;
+  font-style: normal;
+  color: var(--efu-secondtext);
+}
+
+/* ============================================================
+   三、页面细节：页脚横向居中 / 首页文章卡
+   ============================================================ */
+
+/* 页脚导航：平铺居中、对称展开 */
+#footer #st-footer {
+  justify-content: center;
+}
+
+#footer #st-footer .footer-group {
+  min-width: 0;
+  text-align: center;
+}
+
+#footer #st-footer .footer-title {
+  text-align: center;
+  margin-left: 0 !important;
+}
+
+#footer #st-footer .footer-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+#footer #st-footer .footer-item {
+  margin-right: 0 !important;
+  max-width: none !important;
+}
+
+/* 首页文章卡：一行一个，去掉封面图，统一高度对齐 */
+#recent-posts {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+#recent-posts > .recent-post-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 140px !important;
+  margin-bottom: 0 !important;
+  align-items: center !important;
+}
+
+#recent-posts .recent-post-item .post_cover {
+  display: none !important;
+}
+
+#recent-posts .recent-post-item .recent-post-info {
+  width: 100% !important;
+  height: 100%;
+  justify-content: space-between;
+  padding: 18px 26px !important;
+}
+
+/* 分类胶囊条与文章列表左对齐（侧边栏在左侧时） */
+@media (min-width: 1200px) {
+  .layout--home > .home-category-bar {
+    padding-left: 300px;
+    box-sizing: border-box;
+  }
+
+  /* 两列底部齐平：文章列表拉伸填满列高 */
+  .home-layout-row > #home {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-layout-row > #home > #recent-posts {
+    flex: 1 1 auto;
+  }
+}
+
+/* ============================================================
+   四、细节修正
+   ============================================================ */
+
+/* 返回顶部箭头：确保图标在按钮里居中 */
+#nav-totop .totopbtn i {
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

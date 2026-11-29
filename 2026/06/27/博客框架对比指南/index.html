@@ -1,508 +1,196 @@
-<!DOCTYPE html>
-<html 
-	lang="zh-CN">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<script>
-			// 尽早确定配色，避免刷新时先亮后暗的闪烁
-			(function () {
-				var scheme;
-				try {
-					var saved = localStorage.getItem('kira-color-scheme');
-					if (saved === 'dark' || saved === 'light') scheme = saved;
-				} catch (e) {}
-				if (!scheme) {
-					scheme =
-						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
-				}
-				document.documentElement.setAttribute('data-theme', scheme);
-			})();
-		</script>
-		
-		<meta name="description" content="从性能、生态、易用性、适用场景四个维度，全面对比 Hexo、Hugo、Jekyll、WordPress 等主流博客框架，帮你选择最适合的建站工具。" />
-		
-		
-		<meta name="keywords" content="Hexo, 博客" />
-		
-		
-<link rel="stylesheet" href="/css/layout.css">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🌐主流博客框架对比指南 | TT清沫ukの博客</title><noscript>开启 JavaScript 后才能访问本站</noscript><link rel="icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://ttquk.github.io/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/index.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css"><!-- Feature-specific CSS--><!-- aplayer--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css"><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="从性能、生态、易用性、适用场景四个维度，全面对比 Hexo、Hugo、Jekyll、WordPress 等主流博客框架，帮你选择最适合的建站工具。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="🌐主流博客框架对比指南">
+<meta property="og:url" content="https://ttquk.github.io/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="TT清沫ukの博客">
+<meta property="og:description" content="从性能、生态、易用性、适用场景四个维度，全面对比 Hexo、Hugo、Jekyll、WordPress 等主流博客框架，帮你选择最适合的建站工具。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ttquk.github.io/image/solitude-cover.svg">
+<meta property="article:published_time" content="2026-06-27T12:14:00.000Z">
+<meta property="article:modified_time" content="2026-07-12T03:16:27.615Z">
+<meta property="article:author" content="TT清沫uk">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="博客">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ttquk.github.io/image/solitude-cover.svg"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="TT清沫ukの博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="apple-touch-icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><link rel="stylesheet" href="/css/solitude-custom.css"><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
 
-		
-		<title> 🌐主流博客框架对比指南 -  TT清沫ukの博客</title>
-		<!-- <link rel="stylesheet" href="https://unpkg.com/mdui@1.0.2/dist/css/mdui.min.css" /> -->
-		<!-- <script src="https://unpkg.com/mdui@1.0.2/dist/js/mdui.min.js"></script> -->
-		
-<link rel="stylesheet" href="/lib/mdui/mdui.min.css">
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
 
-		
-<script src="/lib/mdui/mdui.min.js"></script>
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
 
-		<!-- lazyload -->
-		
-<script src="/lib/lazysizes.js"></script>
+                if (name && keyObj[name]) return
 
-		<!-- smooth-scrolling -->
-		
-<script src="/lib/smooth-scrolling.js"></script>
-
-		<!-- highlight -->
-		
-<link rel="stylesheet" href="/lib/highlight/atom-one-dark.min.css">
-
-		
-<script src="/lib/highlight/highlight.min.js"></script>
-
-		<!-- 预置 kiraicon -->
-		
-<script src="/js/kira-theme.js"></script>
-
-		
-<link rel="stylesheet" href="/lib/iconfont/iconfont.css">
-
-		
-			<link rel="stylesheet" href="//at.alicdn.com/t/c/font_5201753_9ry2opdwhy.css" crossorigin />
-		
-		<link
-			rel="shortcut icon"
-			href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			type="image/png"
-		/>
-		
-<link rel="stylesheet" href="/deps/css/APlayer.min.css">
-
-		
-			
-				
-<link rel="stylesheet" href="/style.css">
-
-			
-		
-		
-<script src="/deps/js/APlayer.min.js"></script>
-<script src="/deps/js/Meting.min.js"></script>
-
-		
-<script src="/js/kira-search.js"></script>
-
-	<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
-</head>
-
-	<body>
-		<div
-			class="kira-background"
-			style="background-image: url('https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg')"
-		></div>
-		<div class="kira-header">
-    <a
-        class="kira-drawer-button mdui-ripple"
-        title="导航栏"
-        onclick="document.querySelector('.kira-sidebar-modal').classList.add('show');document.querySelector('.kira-sidebar#sidebar').classList.add('show');"
-    >
-        <i class="kirafont icon-menu"></i>
-    </a>
-    <a href="/" title="TT清沫ukの博客">
-        <img
-			src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			alt="TT清沫uk"
-		/>
-    </a>
-</div>
-		<div class="kira-body">
-			<div class="kira-sidebar" id="sidebar">
-	<div class="kira-avatar mdui-ripple">
-		<a target="_blank" rel="noopener" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" title="TT清沫uk">
-			<img
-				src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-				alt="TT清沫uk"
-			/>
-		</a>
-	</div>
-	<div class="kira-count">
-		<div><span>文章</span>14</div>
-		<div><span>标签</span>30</div>
-		<div><span>分类</span>8</div>
-	</div>
-	<div class="kira-list">
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/"
-			title="回到首页"
-		>
-			<i
-				class="kirafont
-					
-						icon-home
-					"
-			></i>
-			<div class="kira-list-item-content">
-				回到首页
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/archive.html"
-			title="文章归档"
-		>
-			<i
-				class="kirafont
-					
-						icon-container
-					"
-			></i>
-			<div class="kira-list-item-content">
-				文章归档
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/about.html"
-			title="关于本人"
-		>
-			<i
-				class="kirafont
-					
-						icon-user
-					"
-			></i>
-			<div class="kira-list-item-content">
-				关于本人
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/friends.html"
-			title="我的朋友"
-		>
-			<i
-				class="kirafont
-					
-						icon-team
-					"
-			></i>
-			<div class="kira-list-item-content">
-				我的朋友
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			target="_blank" rel="noopener" href="https://www.travellings.cn/go.html"
-			title="开往"
-		>
-			<i
-				class="kirafont
-					
-						icon-huoche
-					"
-			></i>
-			<div class="kira-list-item-content">
-				开往
-			</div>
-		</a>
-		
-	</div>
-	<aside id="kira-sidebar">
-		
-			<div class="kira-widget-wrap">
-	<div class="kira-widget kira-social">
-		
-			<a
-				class="mdui-ripple"
-				href="tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com"
-				target="_blank"
-				mdui-tooltip="{content: 'QQ'}"
-				style="color: rgb(49, 174, 255); background-color: rgba(49, 174, 255, .1);"
-			>
-				<i
-					class="kirafont
-					
-						icon-QQ
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://space.bilibili.com/3546738451286034"
-				target="_blank"
-				mdui-tooltip="{content: '哔哩哔哩'}"
-				style="color: rgb(231, 106, 141); background-color: rgba(231, 106, 141, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-bilibili
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://github.com/TTquk/"
-				target="_blank"
-				mdui-tooltip="{content: 'GitHub'}"
-				style="color: rgb(25, 23, 23); background-color: rgba(25, 23, 23, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-github
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://gitee.com/<你的gitee id>"
-				target="_blank"
-				mdui-tooltip="{content: 'Gitee'}"
-				style="color: rgb(165, 15, 15); background-color: rgba(165, 15, 15, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-gitee
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="/atom.xml"
-				target="_blank"
-				mdui-tooltip="{content: 'RSS'}"
-				style="color: rgb(242, 101, 34); background-color: rgba(242, 101, 34, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-rss
-					"
-				></i>
-			</a>
-		
-	</div>
-</div>
-
-		
-			
-  <div class="kira-widget-wrap">
-    <h3 class="kira-widget-title">分类</h3>
-    <div class="kira-widget">
-      <ul class="category-list">
-        
-        
-
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/Linux/">
-              Linux
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/博客/">
-              博客
-            </a>
-            <span class="category-list-count">3</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/日常随笔/">
-              日常随笔
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/游戏/">
-              游戏
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/物理/">
-              物理
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/社会心理/">
-              社会心理
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/网络安全/">
-              网络安全
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/读书笔记/">
-              读书笔记
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-      </ul>
-    </div>
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":true,"path":"/search.xml"},"runtime":"2026-03-28 00:00:00","lazyload":{"enable":false,"error":"/img/error_load.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":19,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链…","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/11/21/birthday/","2026/09/26/mcclient/","2026/07/08/7月8号物理/","2026/06/27/评论系统对比指南/","2026/06/27/博客框架对比指南/","2026/06/27/linux-command/","2026/06/27/ssh实操/","2026/04/11/你当像鸟飞往你的山/","2026/04/08/4月8号/","2026/04/06/内卷现象背后的社会心理机制/","2026/04/06/社交媒体时代点赞为何带来满足感/","2026/03/29/1/","2026/03/29/2/","2026/03/28/hello-world/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":true,"music":true,"right_menu":false,"translate":false,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已开启，请遵守 GPL 协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中…"}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":["今天也要元气满满","慢慢来，比较快","愿你被这个世界温柔以待"],"witty_comment":{"prefix":"好久不见，","back":"欢迎回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":null,"right_menu":false,"translate":false,"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":true,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
+</head><body id="body"><div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">探索感兴趣的内容</div></div><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/09/"><span class="date">2026/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/07/"><span class="date">2026/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/06/"><span class="date">2026/06</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/04/"><span class="date">2026/04</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/03/"><span class="date">2026/03</span><div class="count-group"><span class="count">3</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">14</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="侧边栏显示" heotip="侧边栏显示"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div><div class="console-btn-item" id="consoleMusic" data-solitude-action="musicToggle"><span class="music-switch" title="音乐开关" heotip="音乐开关"><i class="solitude fas fa-compact-disc"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">14</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">TT清沫ukの博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">🌐主流博客框架对比指南</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="travellings_button"><a class="site-page" target="_blank" rel="noopener" href="https://www.travellings.cn/go.html" title="开往" heotip="开往"><i class="solitude fas fa-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-console"><a class="console_switchbutton" data-solitude-action="toggleConsole" data-solitude-prevent="true" title="中控台" heotip="中控台" href="javascript:void(0);"><label><i class="left"></i><i class="center"></i><i class="right"></i></label></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="/image/solitude-cover.svg" target="_blank" rel="noopener" data-fancybox="images" data-caption="🌐主流博客框架对比指南" aria-label="🌐主流博客框架对比指南"><img class="post-cover-aside-img nolazyload" id="post-cover" src="/image/solitude-cover.svg" alt="🌐主流博客框架对比指南"></a></div><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="本文采用 原创 许可协议">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/%E5%8D%9A%E5%AE%A2/">博客</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Hexo/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Hexo</span></a><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>博客</span></a></div></div></div></div><h1 class="post-title">🌐主流博客框架对比指南</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-date" title="发布于 2026-06-27 20:14:00"><i class="post-meta-icon solitude fas fa-calendar-days"></i><time datetime="2026-06-27T12:14:00.000Z">2026-06-27</time></span></div></div></div><div class="post-radius-bottom"></div></header>
+<section class="home-hero" aria-label="页面横幅">
+  <div class="home-hero__inner">
+    <p class="home-hero__hello">博客</p>
+    <h1 class="home-hero__title">🌐主流博客框架对比指南</h1>
+    <p class="home-hero__subtitle">2026-06-27</p>
   </div>
-
-		
-			
-	<div class="kira-widget-wrap">
-		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
-			<a href="/tags/CC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">CC攻击</a> <a href="/tags/DDoS/" style="font-size: 10px;">DDoS</a> <a href="/tags/Hexo/" style="font-size: 20px;">Hexo</a> <a href="/tags/Kali/" style="font-size: 20px;">Kali</a> <a href="/tags/Linux/" style="font-size: 20px;">Linux</a> <a href="/tags/MC/" style="font-size: 20px;">MC</a> <a href="/tags/Shell/" style="font-size: 10px;">Shell</a> <a href="/tags/ssh/" style="font-size: 10px;">ssh</a> <a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 10px;">入门</a> <a href="/tags/%E5%86%85%E5%8D%B7/" style="font-size: 10px;">内卷</a> <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="font-size: 20px;">博客</a> <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/" style="font-size: 10px;">命令行</a> <a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/" style="font-size: 10px;">基础教程</a> <a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/" style="font-size: 10px;">多巴胺</a> <a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/" style="font-size: 10px;">客户端</a> <a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/" style="font-size: 10px;">心理学</a> <a href="/tags/%E6%88%90%E9%95%BF/" style="font-size: 10px;">成长</a> <a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/" style="font-size: 10px;">我的世界</a> <a href="/tags/%E6%95%99%E8%82%B2/" style="font-size: 10px;">教育</a> <a href="/tags/%E7%82%B9%E8%B5%9E/" style="font-size: 10px;">点赞</a> <a href="/tags/%E7%89%A9%E7%90%86/" style="font-size: 10px;">物理</a> <a href="/tags/%E7%94%9F%E6%97%A5/" style="font-size: 10px;">生日</a> <a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/" style="font-size: 10px;">社交媒体</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/" style="font-size: 10px;">社会工程学</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/" style="font-size: 10px;">社会比较</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 10px;">考试</a> <a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/" style="font-size: 10px;">评论系统</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">读书</a> <a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">钓鱼攻击</a> <a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/" style="font-size: 10px;">静态网站</a>
-		</div>
-		
-	</div>
-
-
-		
-			
-	<div class="kira-widget-wrap">
-		<h3 class="kira-widget-title">
-			文章归档
-		</h3>
-		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">14</span></li></ul>
-		</div>
-	</div>
-
-
-		
-	</aside>
-	<div class="kira-copyright">
-		&copy; 2026
-		<a href="/">TT清沫uk</a>
-		Powered by <a href="http://hexo.io/" target="_blank">Hexo</a> &
-		<a href="https://github.com/ch1ny/kira-hexo/" target="_blank">Kira-Hexo</a>
-		<br />
-		
-		<a href="https://icp.gov.moe/?keyword=20266328" target="_blank">萌ICP备20266328号</a>
-	</div>
-</div>
-<div
-	class="kira-sidebar-modal"
-	id="sidebar-modal"
-	onclick="(function(self) {
-		self.classList.remove('show');
-		document.querySelector('.kira-sidebar.show#sidebar').classList.remove('show');
-	})(this)"
-></div>
-			<div class="kira-content">
-				<div id="kira-top-header"></div>
-				<div class="kira-main-content">
-					
-<link rel="stylesheet" href="/css/kira-image.css">
-
-
-<script src="/js/kira-image.js"></script>
-
-<div class="kira-image">
-    <div class="kira-image-modal">
-        <div class="kira-image-header">
-            <div class="kira-image-counter"></div>
-            <div class="kira-image-title"></div>
-            <div class="kira-image-operation">
-                <div class="kira-image-operation-button" id="kira-image-operation-button-zoom">
-                    <i class="kirafont icon-zoom-in"></i>
-                </div>
-                <div class="kira-image-operation-button" id="kira-image-operation-button-close">
-                    <i class="kirafont icon-close"></i>
-                </div>
-            </div>
-        </div>
-        <div class="kira-image-container">
-            <div class="kira-image-prev-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-left"></i>
-                </div>
-            </div>
-            <div class="kira-image-list">
-                <div class="kira-image-prev">
-                    <img />
-                </div>
-                <div class="kira-image-now">
-                    <img />
-                </div>
-                <div class="kira-image-next">
-                    <img />
-                </div>
-            </div>
-            <div class="kira-image-next-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-right"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-	
-<link rel="stylesheet" href="/css/kira-code-copy.css">
-
-	
-<script src="/js/kira-code-copy.js"></script>
-
-
-<div class="kira-post">
-	<article>
-		
-		<div
-			class="kira-post-cover"
-			style="padding-bottom: '56.25%'"
-		>
-			<img
-				data-src="https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg"
-				data-sizes="auto"
-				alt="🌐主流博客框架对比指南"
-				class="lazyload kira-post-cover-image disabled-kira-image"
-			/>
-			<h1>🌐主流博客框架对比指南</h1>
-		</div>
-		
-		<div class="kira-post-meta kira-rainbow" style="margin:10px 0!important;">
-			<a><i class="kirafont icon-calendar-fill"></i>2026年06月27日</a>
-			<a><i class="kirafont icon-edit-fill"></i>2.8k 字</a>
-			<a><i class="kirafont icon-time-circle-fill"></i>大概 12 分钟</a>
-		</div>
-		<html><head></head><body><blockquote>
+</section><main class="layout" id="content-inner"><div id="post"><article class="post-content article-container"><blockquote>
 <p>选对框架，让你的博客之路事半功倍。本文从<strong>性能、生态、易用性、适用场景</strong>四个维度，全面对比当前最流行的博客框架。</p>
 </blockquote>
-<h2><span id="%F0%9F%93%8B-%E7%9B%AE%E5%BD%95">📋 目录</span></h2><ol>
+<h2 id="📋-目录"><a href="#📋-目录" class="headerlink" title="📋 目录"></a>📋 目录</h2><ol>
 <li><a href="#%E6%80%BB%E8%A7%88%E5%AF%B9%E6%AF%94%E8%A1%A8">总览对比表</a></li>
 <li><a href="#1-hexo--%E6%9E%81%E9%80%9F%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2%E7%94%9F%E6%88%90%E5%99%A8">Hexo — 极速静态博客生成器</a></li>
 <li><a href="#2-hugo--%E7%BC%96%E8%AF%91%E9%80%9F%E5%BA%A6%E4%B9%8B%E7%8E%8B">Hugo — 编译速度之王</a></li>
 <li><a href="#3-jekyll--github-pages-%E7%9A%84%E9%BB%84%E9%87%91%E6%90%AD%E6%A1%A3">Jekyll — GitHub Pages 的黄金搭档</a></li>
 <li><a href="#4-gatsby--%E7%8E%B0%E4%BB%A3%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF%E6%A0%88%E9%A6%96%E9%80%89">Gatsby — 现代前端技术栈首选</a></li>
-<li><a href="#5-vuepress--vitepress--%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E5%88%A9%E5%99%A8">VuePress / VitePress — 技术文档利器</a></li>
+<li><a href="#5-vuepress--vitepress--%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E5%88%A9%E5%99%A8">VuePress &#x2F; VitePress — 技术文档利器</a></li>
 <li><a href="#6-ghost--%E4%B8%93%E4%B8%9A%E5%86%85%E5%AE%B9%E5%8F%91%E5%B8%83%E5%B9%B3%E5%8F%B0">Ghost — 专业内容发布平台</a></li>
 <li><a href="#7-wordpress--%E5%85%A8%E7%90%83%E6%9C%80%E6%B5%81%E8%A1%8C%E7%9A%84-cms">WordPress — 全球最流行的 CMS</a></li>
 <li><a href="#8-astro--%E5%B2%9B%E5%B1%BF%E6%9E%B6%E6%9E%84%E9%BB%98%E8%AE%A4%E9%9B%B6-js">Astro — 岛屿架构，默认零 JS</a></li>
 <li><a href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9">如何选择？</a></li>
 </ol>
 <hr>
-<h2><span id="%E6%80%BB%E8%A7%88%E5%AF%B9%E6%AF%94%E8%A1%A8">总览对比表</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌─────────────┬──────────┬──────────┬──────────┬───────────┬──────────────┐<br>│   框架      │  语言    │ 构建速度 │ 学习曲线 │  GitHub   │  最适合      │<br>│             │          │          │          │  Pages    │              │<br>├─────────────┼──────────┼──────────┼──────────┼───────────┼──────────────┤<br>│   Hexo      │ Node.js  │   ⚡⚡    │   ★☆☆    │   ✅      │ 个人博客     │<br>│   Hugo      │   Go     │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 大型站点     │<br>│   Jekyll    │  Ruby    │   ⚡⚡    │   ★☆☆    │   ✅✅    │ GitHub托管   │<br>│   Gatsby    │  React   │   ⚡     │   ★★★    │   ✅      │ 现代Web应用  │<br>│   VitePress │  Vue/TS  │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 技术文档     │<br>│   Ghost     │ Node.js  │   N/A    │   ★★☆    │   ❌      │ 内容创作     │<br>│   WordPress │   PHP    │   N/A    │   ★☆☆    │   ❌      │ 全能型CMS    │<br>│   Astro     │ JS/TS    │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 内容站点     │<br>└─────────────┴──────────┴──────────┴──────────┴───────────┴──────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="总览对比表"><a href="#总览对比表" class="headerlink" title="总览对比表"></a>总览对比表</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌─────────────┬──────────┬──────────┬──────────┬───────────┬──────────────┐<br>│   框架      │  语言    │ 构建速度 │ 学习曲线 │  GitHub   │  最适合      │<br>│             │          │          │          │  Pages    │              │<br>├─────────────┼──────────┼──────────┼──────────┼───────────┼──────────────┤<br>│   Hexo      │ Node.js  │   ⚡⚡    │   ★☆☆    │   ✅      │ 个人博客     │<br>│   Hugo      │   Go     │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 大型站点     │<br>│   Jekyll    │  Ruby    │   ⚡⚡    │   ★☆☆    │   ✅✅    │ GitHub托管   │<br>│   Gatsby    │  React   │   ⚡     │   ★★★    │   ✅      │ 现代Web应用  │<br>│   VitePress │  Vue/TS  │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 技术文档     │<br>│   Ghost     │ Node.js  │   N/A    │   ★★☆    │   ❌      │ 内容创作     │<br>│   WordPress │   PHP    │   N/A    │   ★☆☆    │   ❌      │ 全能型CMS    │<br>│   Astro     │ JS/TS    │   ⚡⚡⚡  │   ★★☆    │   ✅      │ 内容站点     │<br>└─────────────┴──────────┴──────────┴──────────┴───────────┴──────────────┘<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="1-hexo--%E6%9E%81%E9%80%9F%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2%E7%94%9F%E6%88%90%E5%99%A8">1. Hexo — 极速静态博客生成器</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://hexo.io/icon/favicon-196x196.png" alt="Hexo" class="lazyload"></p>
+<h2 id="1-Hexo-—-极速静态博客生成器"><a href="#1-Hexo-—-极速静态博客生成器" class="headerlink" title="1. Hexo — 极速静态博客生成器"></a>1. Hexo — 极速静态博客生成器</h2><p><img src="https://hexo.io/icon/favicon-196x196.png" alt="Hexo"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://hexo.io/">https://hexo.io</a><br><strong>GitHub Stars</strong>: ⭐ 39k+<br><strong>首发年份</strong>: 2012</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点"><a href="#✨-核心特点" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -530,11 +218,11 @@
 <td>一条命令部署到 GitHub Pages、Vercel、Netlify 等</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4">🔧 核心命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm install hexo-cli -g      <span class="hljs-comment"># 安装</span><br>hexo init my-blog            <span class="hljs-comment"># 初始化</span><br>hexo new <span class="hljs-string">"我的第一篇文章"</span>      <span class="hljs-comment"># 新建文章</span><br>hexo generate                <span class="hljs-comment"># 生成静态文件</span><br>hexo server                  <span class="hljs-comment"># 本地预览</span><br>hexo deploy                  <span class="hljs-comment"># 一键部署</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-核心命令"><a href="#🔧-核心命令" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm install hexo-cli -g      <span class="hljs-comment"># 安装</span><br>hexo init my-blog            <span class="hljs-comment"># 初始化</span><br>hexo new <span class="hljs-string">&quot;我的第一篇文章&quot;</span>      <span class="hljs-comment"># 新建文章</span><br>hexo generate                <span class="hljs-comment"># 生成静态文件</span><br>hexo server                  <span class="hljs-comment"># 本地预览</span><br>hexo deploy                  <span class="hljs-comment"># 一键部署</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E6%A1%86%E6%9E%B6%E6%9E%B6%E6%9E%84">📊 框架架构</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[Markdown 源文件] --&gt; B[Hexo 引擎]<br>    B --&gt; C[主题渲染]<br>    B --&gt; D[插件处理]<br>    C --&gt; E[纯静态 HTML]<br>    D --&gt; E<br>    E --&gt; F[GitHub Pages]<br>    E --&gt; G[Vercel]<br>    E --&gt; H[自有服务器]<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-框架架构"><a href="#📊-框架架构" class="headerlink" title="📊 框架架构"></a>📊 框架架构</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[Markdown 源文件] --&gt; B[Hexo 引擎]<br>    B --&gt; C[主题渲染]<br>    B --&gt; D[插件处理]<br>    C --&gt; E[纯静态 HTML]<br>    D --&gt; E<br>    E --&gt; F[GitHub Pages]<br>    E --&gt; G[Vercel]<br>    E --&gt; H[自有服务器]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点"><a href="#👍-优点-👎-缺点" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>中文生态极好</strong>：大量中文主题、教程和插件</li>
 <li>✅ <strong>学习曲线平缓</strong>：前端开发者几乎零门槛</li>
 <li>✅ <strong>部署极其简单</strong>：<code>hexo deploy</code> 一键推送</li>
@@ -542,9 +230,9 @@
 <li>❌ <strong>Node.js 依赖</strong>：需要 Node.js 环境</li>
 </ul>
 <hr>
-<h2><span id="2-hugo--%E7%BC%96%E8%AF%91%E9%80%9F%E5%BA%A6%E4%B9%8B%E7%8E%8B">2. Hugo — 编译速度之王</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://gohugo.io/favicon-32x32.png" alt="Hugo" class="lazyload"></p>
+<h2 id="2-Hugo-—-编译速度之王"><a href="#2-Hugo-—-编译速度之王" class="headerlink" title="2. Hugo — 编译速度之王"></a>2. Hugo — 编译速度之王</h2><p><img src="https://gohugo.io/favicon-32x32.png" alt="Hugo"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://gohugo.io/">https://gohugo.io</a><br><strong>GitHub Stars</strong>: ⭐ 76k+<br><strong>首发年份</strong>: 2013</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-1"><a href="#✨-核心特点-1" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -572,11 +260,11 @@
 <td>强大的分类系统，自定义标签、分类、系列</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4">🔧 核心命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">hugo new site my-blog          <span class="hljs-comment"># 新建站点</span><br>hugo new posts/hello-world.md  <span class="hljs-comment"># 新建文章</span><br>hugo server -D                 <span class="hljs-comment"># 本地预览（含草稿）</span><br>hugo                           <span class="hljs-comment"># 构建（毫秒级完成）</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-核心命令-1"><a href="#🔧-核心命令-1" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">hugo new site my-blog          <span class="hljs-comment"># 新建站点</span><br>hugo new posts/hello-world.md  <span class="hljs-comment"># 新建文章</span><br>hugo server -D                 <span class="hljs-comment"># 本地预览（含草稿）</span><br>hugo                           <span class="hljs-comment"># 构建（毫秒级完成）</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E6%9E%84%E5%BB%BA%E6%80%A7%E8%83%BD%E5%AF%B9%E6%AF%94">📊 构建性能对比</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph "构建 5000 篇文章耗时"<br>        A[Hexo: ~120s] <br>        B[Jekyll: ~90s]<br>        C[Hugo: ~2s]<br>        D[Gatsby: ~180s]<br>    end<br>    style C fill:#4CAF50,stroke:#333,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-构建性能对比"><a href="#📊-构建性能对比" class="headerlink" title="📊 构建性能对比"></a>📊 构建性能对比</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;构建 5000 篇文章耗时&quot;<br>        A[Hexo: ~120s] <br>        B[Jekyll: ~90s]<br>        C[Hugo: ~2s]<br>        D[Gatsby: ~180s]<br>    end<br>    style C fill:#4CAF50,stroke:#333,color:#fff<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-1"><a href="#👍-优点-👎-缺点-1" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>速度碾压所有同类</strong>：没有比 Hugo 更快的静态站点生成器</li>
 <li>✅ <strong>零依赖安装</strong>：下载一个文件就能用</li>
 <li>✅ <strong>LiveReload 极快</strong>：修改即时可见</li>
@@ -584,9 +272,9 @@
 <li>❌ <strong>中文主题较少</strong>：相比 Hexo 中文资源略显不足</li>
 </ul>
 <hr>
-<h2><span id="3-jekyll--github-pages-%E7%9A%84%E9%BB%84%E9%87%91%E6%90%AD%E6%A1%A3">3. Jekyll — GitHub Pages 的黄金搭档</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://jekyllrb.com/img/logo-2x.png" alt="Jekyll" class="lazyload"></p>
+<h2 id="3-Jekyll-—-GitHub-Pages-的黄金搭档"><a href="#3-Jekyll-—-GitHub-Pages-的黄金搭档" class="headerlink" title="3. Jekyll — GitHub Pages 的黄金搭档"></a>3. Jekyll — GitHub Pages 的黄金搭档</h2><p><img src="https://jekyllrb.com/img/logo-2x.png" alt="Jekyll"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://jekyllrb.com/">https://jekyllrb.com</a><br><strong>GitHub Stars</strong>: ⭐ 49k+<br><strong>首发年份</strong>: 2008（静态博客鼻祖）</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-2"><a href="#✨-核心特点-2" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -614,11 +302,11 @@
 <td>Ruby 生态成熟，安全漏洞响应快</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4">🔧 核心命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">gem install jekyll bundler     <span class="hljs-comment"># 安装</span><br>jekyll new my-blog             <span class="hljs-comment"># 新建站点</span><br>jekyll serve                   <span class="hljs-comment"># 本地预览</span><br>jekyll build                   <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-核心命令-2"><a href="#🔧-核心命令-2" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">gem install jekyll bundler     <span class="hljs-comment"># 安装</span><br>jekyll new my-blog             <span class="hljs-comment"># 新建站点</span><br>jekyll serve                   <span class="hljs-comment"># 本地预览</span><br>jekyll build                   <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">📊 工作流程</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[推送 Markdown 到 GitHub] --&gt; B{GitHub Actions}<br>    B --&gt; C[Jekyll 构建]<br>    C --&gt; D[生成静态 HTML]<br>    D --&gt; E[部署到 GitHub Pages]<br>    E --&gt; F[yourname.github.io]<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[推送 Markdown 到 GitHub] --&gt; B&#123;GitHub Actions&#125;<br>    B --&gt; C[Jekyll 构建]<br>    C --&gt; D[生成静态 HTML]<br>    D --&gt; E[部署到 GitHub Pages]<br>    E --&gt; F[yourname.github.io]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-2"><a href="#👍-优点-👎-缺点-2" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>GitHub 深度集成</strong>：最省心的部署体验</li>
 <li>✅ <strong>稳定可靠</strong>：运行十余年，生态成熟</li>
 <li>✅ <strong>适合纯写作</strong>：无需关心前端细节</li>
@@ -626,9 +314,9 @@
 <li>❌ <strong>构建速度一般</strong>：大规模站点构建较慢</li>
 </ul>
 <hr>
-<h2><span id="4-gatsby--%E7%8E%B0%E4%BB%A3%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF%E6%A0%88%E9%A6%96%E9%80%89">4. Gatsby — 现代前端技术栈首选</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://www.gatsbyjs.com/icons/icon-192x192.png" alt="Gatsby" class="lazyload"></p>
+<h2 id="4-Gatsby-—-现代前端技术栈首选"><a href="#4-Gatsby-—-现代前端技术栈首选" class="headerlink" title="4. Gatsby — 现代前端技术栈首选"></a>4. Gatsby — 现代前端技术栈首选</h2><p><img src="https://www.gatsbyjs.com/icons/icon-192x192.png" alt="Gatsby"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://www.gatsbyjs.com/">https://www.gatsbyjs.com</a><br><strong>GitHub Stars</strong>: ⭐ 55k+<br><strong>首发年份</strong>: 2015</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-3"><a href="#✨-核心特点-3" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -656,9 +344,9 @@
 <td>官方云平台，增量构建极快</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%93%8A-%E6%95%B0%E6%8D%AE%E5%B1%82%E6%9E%B6%E6%9E%84">📊 数据层架构</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph "数据源"<br>        A1[Markdown 文件]<br>        A2[WordPress API]<br>        A3[Headless CMS]<br>        A4[数据库]<br>    end<br>    <br>    subgraph "Gatsby"<br>        B[GraphQL 数据层]<br>        C[React 组件]<br>        D[静态页面生成]<br>    end<br>    <br>    A1 --&gt; B<br>    A2 --&gt; B<br>    A3 --&gt; B<br>    A4 --&gt; B<br>    B --&gt; C<br>    C --&gt; D<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-数据层架构"><a href="#📊-数据层架构" class="headerlink" title="📊 数据层架构"></a>📊 数据层架构</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;数据源&quot;<br>        A1[Markdown 文件]<br>        A2[WordPress API]<br>        A3[Headless CMS]<br>        A4[数据库]<br>    end<br>    <br>    subgraph &quot;Gatsby&quot;<br>        B[GraphQL 数据层]<br>        C[React 组件]<br>        D[静态页面生成]<br>    end<br>    <br>    A1 --&gt; B<br>    A2 --&gt; B<br>    A3 --&gt; B<br>    A4 --&gt; B<br>    B --&gt; C<br>    C --&gt; D<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-3"><a href="#👍-优点-👎-缺点-3" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>前端性能极致</strong>：代码分割、预加载、PWA 开箱即用</li>
 <li>✅ <strong>数据源极其灵活</strong>：什么都能接，什么都能展示</li>
 <li>✅ <strong>React 生态复用</strong>：React 开发者零学习成本</li>
@@ -666,9 +354,9 @@
 <li>❌ <strong>概念复杂</strong>：GraphQL + Gatsby API 学习曲线陡峭</li>
 </ul>
 <hr>
-<h2><span id="5-vuepress--vitepress--%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E5%88%A9%E5%99%A8">5. VuePress / VitePress — 技术文档利器</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://vitepress.dev/vitepress-logo-mini.svg" alt="VitePress" class="lazyload"></p>
-<p><strong>VuePress 官网</strong>: <a target="_blank" rel="noopener" href="https://vuepress.vuejs.org/">https://vuepress.vuejs.org</a><br><strong>VitePress 官网</strong>: <a target="_blank" rel="noopener" href="https://vitepress.dev/">https://vitepress.dev</a><br><strong>GitHub Stars</strong>: ⭐ 22k+ / 13k+</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h2 id="5-VuePress-VitePress-—-技术文档利器"><a href="#5-VuePress-VitePress-—-技术文档利器" class="headerlink" title="5. VuePress &#x2F; VitePress — 技术文档利器"></a>5. VuePress &#x2F; VitePress — 技术文档利器</h2><p><img src="https://vitepress.dev/vitepress-logo-mini.svg" alt="VitePress"></p>
+<p><strong>VuePress 官网</strong>: <a target="_blank" rel="noopener" href="https://vuepress.vuejs.org/">https://vuepress.vuejs.org</a><br><strong>VitePress 官网</strong>: <a target="_blank" rel="noopener" href="https://vitepress.dev/">https://vitepress.dev</a><br><strong>GitHub Stars</strong>: ⭐ 22k+ &#x2F; 13k+</p>
+<h3 id="✨-核心特点-4"><a href="#✨-核心特点-4" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -702,9 +390,9 @@
 <td>✅</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-vitepress-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">🔧 VitePress 快速开始</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm add -D vitepress<br>npx vitepress init<br>npm run docs:dev       <span class="hljs-comment"># 本地预览</span><br>npm run docs:build     <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-VitePress-快速开始"><a href="#🔧-VitePress-快速开始" class="headerlink" title="🔧 VitePress 快速开始"></a>🔧 VitePress 快速开始</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm add -D vitepress<br>npx vitepress init<br>npm run docs:dev       <span class="hljs-comment"># 本地预览</span><br>npm run docs:build     <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-4"><a href="#👍-优点-👎-缺点-4" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>文档体验一流</strong>：侧边栏、导航、搜索开箱即用</li>
 <li>✅ <strong>VitePress 构建极快</strong>：秒级热更新</li>
 <li>✅ <strong>Vue 生态完美契合</strong>：可以在 Markdown 中使用 Vue 组件</li>
@@ -712,9 +400,9 @@
 <li>❌ <strong>Vue 限定</strong>：需要 Vue 基础</li>
 </ul>
 <hr>
-<h2><span id="6-ghost--%E4%B8%93%E4%B8%9A%E5%86%85%E5%AE%B9%E5%8F%91%E5%B8%83%E5%B9%B3%E5%8F%B0">6. Ghost — 专业内容发布平台</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://ghost.org/favicon.ico" alt="Ghost" class="lazyload"></p>
+<h2 id="6-Ghost-—-专业内容发布平台"><a href="#6-Ghost-—-专业内容发布平台" class="headerlink" title="6. Ghost — 专业内容发布平台"></a>6. Ghost — 专业内容发布平台</h2><p><img src="https://ghost.org/favicon.ico" alt="Ghost"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://ghost.org/">https://ghost.org</a><br><strong>GitHub Stars</strong>: ⭐ 47k+<br><strong>首发年份</strong>: 2013</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-5"><a href="#✨-核心特点-5" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -742,18 +430,18 @@
 <td>可作为 Headless CMS 供前端框架调用</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%93%8A-%E5%AF%B9%E6%AF%94%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2">📊 对比静态博客</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    subgraph "静态博客 (Hexo/Hugo)"<br>        A1[写作] --&gt; A2[构建] --&gt; A3[部署 HTML]<br>        A3 --&gt; A4[CDN 加速]<br>    end<br>    <br>    subgraph "动态博客 (Ghost)"<br>        B1[在线编辑] --&gt; B2[实时发布]<br>        B2 --&gt; B3[数据库驱动]<br>        B3 --&gt; B4[服务端渲染]<br>    end<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-对比静态博客"><a href="#📊-对比静态博客" class="headerlink" title="📊 对比静态博客"></a>📊 对比静态博客</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    subgraph &quot;静态博客 (Hexo/Hugo)&quot;<br>        A1[写作] --&gt; A2[构建] --&gt; A3[部署 HTML]<br>        A3 --&gt; A4[CDN 加速]<br>    end<br>    <br>    subgraph &quot;动态博客 (Ghost)&quot;<br>        B1[在线编辑] --&gt; B2[实时发布]<br>        B2 --&gt; B3[数据库驱动]<br>        B3 --&gt; B4[服务端渲染]<br>    end<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-5"><a href="#👍-优点-👎-缺点-5" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>写作体验最佳</strong>：编辑器体验远超静态博客</li>
 <li>✅ <strong>商业化能力</strong>：会员 + 付费订阅开箱即用</li>
 <li>❌ <strong>需要服务器</strong>：Node.js + MySQL，有运维成本</li>
 <li>❌ <strong>免费版功能受限</strong>：Ghost(Pro) 托管费用较高</li>
 </ul>
 <hr>
-<h2><span id="7-wordpress--%E5%85%A8%E7%90%83%E6%9C%80%E6%B5%81%E8%A1%8C%E7%9A%84-cms">7. WordPress — 全球最流行的 CMS</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://s.w.org/images/wmark.png" alt="WordPress" class="lazyload"></p>
+<h2 id="7-WordPress-—-全球最流行的-CMS"><a href="#7-WordPress-—-全球最流行的-CMS" class="headerlink" title="7. WordPress — 全球最流行的 CMS"></a>7. WordPress — 全球最流行的 CMS</h2><p><img src="https://s.w.org/images/wmark.png" alt="WordPress"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://wordpress.org/">https://wordpress.org</a><br><strong>全球市场份额</strong>: 🌍 <strong>43%</strong> 的网站使用 WordPress<br><strong>首发年份</strong>: 2003</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-6"><a href="#✨-核心特点-6" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -781,9 +469,9 @@
 <td>可作为 Headless CMS 对接现代前端</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%93%8A-%E7%94%9F%E6%80%81%E8%A7%84%E6%A8%A1">📊 生态规模</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">WordPress 生态<br>├── 🧩 插件: 60,000+<br>├── 🎨 主题: 10,000+<br>├── 🌍 翻译: 200+ 语言<br>├── 👥 社区: 全球数百万用户<br>└── 💼 电商: WooCommerce 覆盖 30% 在线商店<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-生态规模"><a href="#📊-生态规模" class="headerlink" title="📊 生态规模"></a>📊 生态规模</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">WordPress 生态<br>├── 🧩 插件: 60,000+<br>├── 🎨 主题: 10,000+<br>├── 🌍 翻译: 200+ 语言<br>├── 👥 社区: 全球数百万用户<br>└── 💼 电商: WooCommerce 覆盖 30% 在线商店<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-6"><a href="#👍-优点-👎-缺点-6" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>功能最全面</strong>：从博客到电商，什么都能做</li>
 <li>✅ <strong>零代码建站</strong>：拖拽式编辑器，非开发者友好</li>
 <li>✅ <strong>生态无敌</strong>：插件和主题数量碾压一切</li>
@@ -792,9 +480,9 @@
 <li>❌ <strong>PHP 技术栈</strong>：对前端开发者不友好</li>
 </ul>
 <hr>
-<h2><span id="8-astro--%E5%B2%9B%E5%B1%BF%E6%9E%B6%E6%9E%84%E9%BB%98%E8%AE%A4%E9%9B%B6-js">8. Astro — 岛屿架构，默认零 JS</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://astro.build/assets/press/astro-icon-dark.svg" alt="Astro" class="lazyload"></p>
+<h2 id="8-Astro-—-岛屿架构，默认零-JS"><a href="#8-Astro-—-岛屿架构，默认零-JS" class="headerlink" title="8. Astro — 岛屿架构，默认零 JS"></a>8. Astro — 岛屿架构，默认零 JS</h2><p><img src="https://astro.build/assets/press/astro-icon-dark.svg" alt="Astro"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://astro.build/">https://astro.build</a><br><strong>GitHub Stars</strong>: ⭐ 50k+<br><strong>首发年份</strong>: 2021</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-7"><a href="#✨-核心特点-7" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -815,31 +503,31 @@
 </tr>
 <tr>
 <td>📝 <strong>内容优先</strong></td>
-<td>Markdown / MDX 原生支持，Content Collections API 管理内容</td>
+<td>Markdown &#x2F; MDX 原生支持，Content Collections API 管理内容</td>
 </tr>
 <tr>
 <td>⚡ <strong>极致性能</strong></td>
 <td>默认 Lighthouse 满分，首屏加载极快</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4">🔧 核心命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm create astro@latest       <span class="hljs-comment"># 创建项目</span><br>npm run dev                   <span class="hljs-comment"># 本地预览</span><br>npm run build                 <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-核心命令-3"><a href="#🔧-核心命令-3" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm create astro@latest       <span class="hljs-comment"># 创建项目</span><br>npm run dev                   <span class="hljs-comment"># 本地预览</span><br>npm run build                 <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%B2%9B%E5%B1%BF%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F">📊 岛屿架构示意</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">传统 SPA 框架（如 Gatsby）：<br>┌──────────────────────────────────┐<br>│         整页都是 JS 水合           │  ← 200KB+ JS<br>│  ┌──────┐ ┌──────┐ ┌──────┐     │<br>│  │ Nav  │ │ 内容  │ │ 评论  │     │<br>│  └──────┘ └──────┘ └──────┘     │<br>└──────────────────────────────────┘<br><br>Astro 岛屿架构：<br>┌──────────────────────────────────┐<br>│  Nav（纯HTML）  │  内容（纯HTML）  │  ← 零 JS！<br>│                 │                │<br>│          ┌──────┴──────┐         │<br>│          │ 评论区(React) │         │  ← 只有这个加载 JS<br>│          └─────────────┘         │<br>└──────────────────────────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-岛屿架构示意"><a href="#📊-岛屿架构示意" class="headerlink" title="📊 岛屿架构示意"></a>📊 岛屿架构示意</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">传统 SPA 框架（如 Gatsby）：<br>┌──────────────────────────────────┐<br>│         整页都是 JS 水合           │  ← 200KB+ JS<br>│  ┌──────┐ ┌──────┐ ┌──────┐     │<br>│  │ Nav  │ │ 内容  │ │ 评论  │     │<br>│  └──────┘ └──────┘ └──────┘     │<br>└──────────────────────────────────┘<br><br>Astro 岛屿架构：<br>┌──────────────────────────────────┐<br>│  Nav（纯HTML）  │  内容（纯HTML）  │  ← 零 JS！<br>│                 │                │<br>│          ┌──────┴──────┐         │<br>│          │ 评论区(React) │         │  ← 只有这个加载 JS<br>│          └─────────────┘         │<br>└──────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E4%B8%8E-hexo--hugo-%E7%9A%84%E5%85%B3%E7%B3%BB">📊 与 Hexo / Hugo 的关系</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph "传统静态博客"<br>        A1[Hexo] --&gt; B1[纯静态 HTML]<br>        A2[Hugo] --&gt; B1<br>    end<br>    <br>    subgraph "现代混合框架"<br>        C1[Astro] --&gt; D1[静态 HTML + 按需 JS]<br>        C2[Next.js] --&gt; D1<br>        C3[Gatsby] --&gt; D1<br>    end<br>    <br>    B1 --&gt; E[极致性能]<br>    D1 --&gt; E<br>    D1 --&gt; F[丰富交互]<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-与-Hexo-Hugo-的关系"><a href="#📊-与-Hexo-Hugo-的关系" class="headerlink" title="📊 与 Hexo &#x2F; Hugo 的关系"></a>📊 与 Hexo &#x2F; Hugo 的关系</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;传统静态博客&quot;<br>        A1[Hexo] --&gt; B1[纯静态 HTML]<br>        A2[Hugo] --&gt; B1<br>    end<br>    <br>    subgraph &quot;现代混合框架&quot;<br>        C1[Astro] --&gt; D1[静态 HTML + 按需 JS]<br>        C2[Next.js] --&gt; D1<br>        C3[Gatsby] --&gt; D1<br>    end<br>    <br>    B1 --&gt; E[极致性能]<br>    D1 --&gt; E<br>    D1 --&gt; F[丰富交互]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-7"><a href="#👍-优点-👎-缺点-7" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>性能天花板极高</strong>：默认零 JS，Lighthouse 满分是常态</li>
-<li>✅ <strong>框架无关</strong>：React/Vue/Svelte 组件可以混在同一页面</li>
+<li>✅ <strong>框架无关</strong>：React&#x2F;Vue&#x2F;Svelte 组件可以混在同一页面</li>
 <li>✅ <strong>学习曲线温和</strong>：<code>.astro</code> 文件语法接近 HTML，上手极快</li>
 <li>✅ <strong>View Transitions</strong>：内置页面过渡动画，SPA 般的浏览体验</li>
 <li>❌ <strong>不适合高交互应用</strong>：不适合做在线协作工具、后台管理等</li>
 <li>❌ <strong>相对年轻</strong>：2021 年才发布，部分边缘场景生态不够完善</li>
 </ul>
 <hr>
-<h2><span id="%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9">如何选择？</span></h2><h3><span id="%F0%9F%8E%AF-%E6%8C%89%E5%9C%BA%E6%99%AF%E6%8E%A8%E8%8D%90">🎯 按场景推荐</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[你想搭建什么？] --&gt; B{你是开发者吗？}<br>    <br>    B --&gt;|是| C{主要用途？}<br>    B --&gt;|否| D[WordPress&lt;br/&gt;零代码，功能全]<br>    <br>    C --&gt;|技术博客| E{熟悉什么框架？}<br>    C --&gt;|技术文档| F[VitePress&lt;br/&gt;文档体验最佳]<br>    C --&gt;|作品展示| G[Astro&lt;br/&gt;框架灵活，性能极致]<br>    <br>    E --&gt;|Vue| H[VitePress 或 Hexo]<br>    E --&gt;|React| I[Astro 或 Gatsby]<br>    E --&gt;|无偏好| J{在乎构建速度？}<br>    <br>    J --&gt;|是| K[Hugo&lt;br/&gt;毫秒级构建]<br>    J --&gt;|否| L[Hexo&lt;br/&gt;中文生态好]<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[你想搭建什么？] --&gt; B&#123;你是开发者吗？&#125;<br>    <br>    B --&gt;|是| C&#123;主要用途？&#125;<br>    B --&gt;|否| D[WordPress&lt;br/&gt;零代码，功能全]<br>    <br>    C --&gt;|技术博客| E&#123;熟悉什么框架？&#125;<br>    C --&gt;|技术文档| F[VitePress&lt;br/&gt;文档体验最佳]<br>    C --&gt;|作品展示| G[Astro&lt;br/&gt;框架灵活，性能极致]<br>    <br>    E --&gt;|Vue| H[VitePress 或 Hexo]<br>    E --&gt;|React| I[Astro 或 Gatsby]<br>    E --&gt;|无偏好| J&#123;在乎构建速度？&#125;<br>    <br>    J --&gt;|是| K[Hugo&lt;br/&gt;毫秒级构建]<br>    J --&gt;|否| L[Hexo&lt;br/&gt;中文生态好]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%86%B3%E7%AD%96%E7%9F%A9%E9%98%B5">📊 决策矩阵</span></h3><table>
+<h3 id="📊-决策矩阵"><a href="#📊-决策矩阵" class="headerlink" title="📊 决策矩阵"></a>📊 决策矩阵</h3><table>
 <thead>
 <tr>
 <th>你的需求</th>
@@ -889,7 +577,7 @@
 </tr>
 </tbody></table>
 <hr>
-<h2><span id="%F0%9F%8F%81-%E6%80%BB%E7%BB%93">🏁 总结</span></h2><table>
+<h2 id="🏁-总结"><a href="#🏁-总结" class="headerlink" title="🏁 总结"></a>🏁 总结</h2><table>
 <thead>
 <tr>
 <th></th>
@@ -921,8 +609,8 @@
 <td>⚡⚡</td>
 <td>⚡</td>
 <td>⚡⚡⚡</td>
-<td>N/A</td>
-<td>N/A</td>
+<td>N&#x2F;A</td>
+<td>N&#x2F;A</td>
 <td>⚡⚡⚡</td>
 </tr>
 <tr>
@@ -976,236 +664,125 @@
 </blockquote>
 <hr>
 <p><em>📅 更新于 2026-06-27 · 如有疑问欢迎讨论</em></p>
-</body></html>
-	</article>
+</article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img class="post-copyright__author_img_front" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="post-copyright__author_name">TT清沫uk</div><div class="post-copyright__author_desc"></div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本文是原创文章，采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh">CC BY-NC-SA 3.0 CN</a>许可协议，完整转载请注明来自<a href="/">TT清沫ukの博客</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Hexo/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Hexo<span class="tagsPageCount">2</span></span></a><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>博客<span class="tagsPageCount">2</span></span></a></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">💬静态博客评论系统对比指南</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/27/linux-command/"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">🐧Linux命令教程大全-从入门到精通</div></div></a></div></nav><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comment"></i><span> 评论</span></div></div><div class="comment-wrap"><div id="giscus-wrap"></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="description">一个对世界充满好奇的普通人</div><div class="bottom-group"><span class="left"><div class="name">TT清沫uk</div><div class="desc">记录瞬间，分享思考。</div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=45&amp;fromSubId=1&amp;subcmd=all&amp;uin=&lt;去掉尖括号后填上你的QQ号&gt;&amp;website=www.oicqzone.com" title="QQ" heotip="QQ"><i class="solitude  fab fa-qq"></i></a><a class="social-icon" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div></div></div></div><div><div class="card-widget" id="card-widget-calendar"><div class="item-headline"><i class="fas fa-calendar-days"></i><span>日历</span></div><div class="item-content"><div id="aside-calendar" class="aside-cal"><div class="aside-cal__loading">加载中…</div></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="solitude fas fa-bars"></i><span>文章目录</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%8B-%E7%9B%AE%E5%BD%95"><span class="toc-text">📋 目录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E8%A7%88%E5%AF%B9%E6%AF%94%E8%A1%A8"><span class="toc-text">总览对比表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Hexo-%E2%80%94-%E6%9E%81%E9%80%9F%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2%E7%94%9F%E6%88%90%E5%99%A8"><span class="toc-text">1. Hexo — 极速静态博客生成器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4"><span class="toc-text">🔧 核心命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E6%A1%86%E6%9E%B6%E6%9E%B6%E6%9E%84"><span class="toc-text">📊 框架架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Hugo-%E2%80%94-%E7%BC%96%E8%AF%91%E9%80%9F%E5%BA%A6%E4%B9%8B%E7%8E%8B"><span class="toc-text">2. Hugo — 编译速度之王</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-1"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4-1"><span class="toc-text">🔧 核心命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E6%9E%84%E5%BB%BA%E6%80%A7%E8%83%BD%E5%AF%B9%E6%AF%94"><span class="toc-text">📊 构建性能对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-1"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Jekyll-%E2%80%94-GitHub-Pages-%E7%9A%84%E9%BB%84%E9%87%91%E6%90%AD%E6%A1%A3"><span class="toc-text">3. Jekyll — GitHub Pages 的黄金搭档</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-2"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4-2"><span class="toc-text">🔧 核心命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">📊 工作流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-2"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Gatsby-%E2%80%94-%E7%8E%B0%E4%BB%A3%E5%89%8D%E7%AB%AF%E6%8A%80%E6%9C%AF%E6%A0%88%E9%A6%96%E9%80%89"><span class="toc-text">4. Gatsby — 现代前端技术栈首选</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-3"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E6%95%B0%E6%8D%AE%E5%B1%82%E6%9E%B6%E6%9E%84"><span class="toc-text">📊 数据层架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-3"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-VuePress-VitePress-%E2%80%94-%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E5%88%A9%E5%99%A8"><span class="toc-text">5. VuePress &#x2F; VitePress — 技术文档利器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-4"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-VitePress-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"><span class="toc-text">🔧 VitePress 快速开始</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-4"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Ghost-%E2%80%94-%E4%B8%93%E4%B8%9A%E5%86%85%E5%AE%B9%E5%8F%91%E5%B8%83%E5%B9%B3%E5%8F%B0"><span class="toc-text">6. Ghost — 专业内容发布平台</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-5"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%AF%B9%E6%AF%94%E9%9D%99%E6%80%81%E5%8D%9A%E5%AE%A2"><span class="toc-text">📊 对比静态博客</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-5"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-WordPress-%E2%80%94-%E5%85%A8%E7%90%83%E6%9C%80%E6%B5%81%E8%A1%8C%E7%9A%84-CMS"><span class="toc-text">7. WordPress — 全球最流行的 CMS</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-6"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E7%94%9F%E6%80%81%E8%A7%84%E6%A8%A1"><span class="toc-text">📊 生态规模</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-6"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-Astro-%E2%80%94-%E5%B2%9B%E5%B1%BF%E6%9E%B6%E6%9E%84%EF%BC%8C%E9%BB%98%E8%AE%A4%E9%9B%B6-JS"><span class="toc-text">8. Astro — 岛屿架构，默认零 JS</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-7"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E6%A0%B8%E5%BF%83%E5%91%BD%E4%BB%A4-3"><span class="toc-text">🔧 核心命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%B2%9B%E5%B1%BF%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F"><span class="toc-text">📊 岛屿架构示意</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E4%B8%8E-Hexo-Hugo-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-text">📊 与 Hexo &#x2F; Hugo 的关系</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-7"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%EF%BC%9F"><span class="toc-text">如何选择？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%8E%AF-%E6%8C%89%E5%9C%BA%E6%99%AF%E6%8E%A8%E8%8D%90"><span class="toc-text">🎯 按场景推荐</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%86%B3%E7%AD%96%E7%9F%A9%E9%98%B5"><span class="toc-text">📊 决策矩阵</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%8F%81-%E6%80%BB%E7%BB%93"><span class="toc-text">🏁 总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/21/birthday/" title="今天过生日啦!"><div class="thumbnail"><img alt="今天过生日啦!" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/11/21/birthday/" title="今天过生日啦!">今天过生日啦!</span><span class="categories" href="/2026/11/21/birthday/">日常随笔</span></div></a><a class="aside-list-item" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]"><div class="thumbnail"><img alt="mc布吉岛起床空岛外挂客户端大推荐[副获取]" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]">mc布吉岛起床空岛外挂客户端大推荐[副获取]</span><span class="categories" href="/2026/09/26/mcclient/">游戏</span></div></a><a class="aside-list-item" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理"><div class="thumbnail"><img alt="7月8号物理" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理">7月8号物理</span><span class="categories" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/">物理</span></div></a><a class="aside-list-item" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南"><div class="thumbnail"><img alt="💬静态博客评论系统对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南">💬静态博客评论系统对比指南</span><span class="categories" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a><a class="aside-list-item" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南"><div class="thumbnail"><img alt="🌐主流博客框架对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南">🌐主流博客框架对比指南</span><span class="categories" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a></div></div></div></div></main><footer id="footer"><div id="footer_deal"><a class="deal_link" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><div><div class="nolazyload footer_mini_logo" id="footer_mini_logo" title="返回顶部" heotip="返回顶部" data-solitude-action="toTop"><img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="返回顶部"></div></div><a class="deal_link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div><div><div id="st-footer"><div class="footer-group"><h3 class="footer-title">导航</h3><div class="footer-links"><a class="footer-item" href="/archives/" title="归档">归档</a><a class="footer-item" href="/categories/" title="分类">分类</a><a class="footer-item" href="/tags/" title="标签">标签</a><a class="footer-item" href="/friends.html" title="朋友">朋友</a><a class="footer-item" href="/about.html" title="关于">关于</a></div></div></div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2026 By<a class="footer-bar-link" href="/" title="TT清沫uk">TT清沫uk</a></div><div class="beian-group"><div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20266328" title="萌ICP备20266328号" heotip="萌ICP备20266328号"><span class="beian-name">萌ICP备20266328号</span></a></div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div><div class="footer-bar-right"><a class="footer-bar-link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude fas fa-rss"></i></a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" title="License" heotip="License"><i class="solitude fab fa-creative-commons"></i><i class="solitude fab fa-creative-commons-by"></i><i class="solitude fab fa-creative-commons-nc"></i><i class="solitude fab fa-creative-commons-sa"></i></a></div></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><!-- Feature-specific scripts loaded asynchronously--><!-- UI enhancement scripts--><script defer src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><!-- Music player scripts--><script>var meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id';</script><script defer src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js"></script><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
 
-	 
-    <div class="kira-post-copyright">
-        <strong>本文作者：</strong>TT清沫uk<br>
-        <strong>本文链接：</strong><a href="https://ttquk.github.io/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;博客框架对比指南&#x2F;" target="_blank" rel="noopener">https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;博客框架对比指南&#x2F;</a><br>
-        
-            <strong>版权声明：</strong>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" target="_blank">CC BY-NC-SA 3.0 CN</a> 协议进行许可
-        
-    </div>
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><script src="/js/sidebar-extra.js" defer></script><div class="js-pjax"><script>(()=>{
+    const getGiscusTheme = theme => {
+        return theme === 'dark' ? 'dark' : 'light'
+    }
 
-  
-	<div class="kira-post-nav">
-		<nav class="post-nav">
-			                  
-			<!-- 先找到与当前文字相同的目录 -->
-			      
-			<!-- 在找到当前文章所在的 index -->
-			    
-			<!-- 上一篇文章 -->
-			<div class="old">
-				<span>上一章</span>
-				<a href="/2026/03/28/hello-world/"> Hello World</a>
-			</div>
-			       
-			<!-- 下一篇文章 -->
-			<div class="new">
-				<span>下一章</span>
-				<a href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/"> 💬静态博客评论系统对比指南</a>
-			</div>
-			                      
-		</nav>
-	</div>
-	
-	<div class="kira-post-meta kira-rainbow">
-		
-			<a class="kirafont icon-container-fill -link" href="/categories/%E5%8D%9A%E5%AE%A2/">博客</a>
-		
-		
-			<a class="kirafont icon-tag-fill -none-link" href="/tags/Hexo/" rel="tag">Hexo</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/%E5%8D%9A%E5%AE%A2/" rel="tag">博客</a>
-		
-	</div>
-	
-	<div class="kira-post-footer">
-		
+    const loadGiscus = () => {
+        const config = Object.assign({
+            src: 'https://giscus.app/client.js',
+            'data-repo': 'TTquk/comments',
+            'data-repo-id': 'R_kgDORzOO3A',
+            'data-category-id': 'DIC_kwDORzOO3M4C5ejm',
+            'data-mapping': 'pathname',
+            'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+            'data-reactions-enabled': '1',
+            crossorigin: 'anonymous',
+            async: true
+        },{"data-lang":"zh-CN","data-mapping":"pathname","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-loading":"lazy"})
 
-		
-	<div class="giscus"></div>
-  
-    <script src="https://giscus.app/client.js"
-      data-repo="TTquk/comments"
-      data-repo-id="R_kgDORzOO3A"
-      data-category="Announcements"
-      data-category-id="DIC_kwDORzOO3M4C5ejm"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="zh-CN"
-      data-loading="lazy"
-      crossorigin="anonymous"
-      async  
-    ></script>
-  
+        const ele = document.createElement('script')
+        for (let key in config) {
+            ele.setAttribute(key, config[key])
+        }
+        document.getElementById('giscus-wrap').appendChild(ele)
+    }
 
-	</div>
-	
-</div>
+    const changeGiscusTheme = theme => {
+        const sendMessage = message => {
+            const iframe = document.querySelector('iframe.giscus-frame')
+            if (!iframe) return
+            iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+        }
 
-				</div>
-			</div>
-			<div class="kira-right-column">
-	<div class="kira-search" id="kira-search" data-index="/search.json">
-		<button
-			class="kira-search-toggle"
-			type="button"
-			aria-label="站内搜索"
-			title="站内搜索（Ctrl + K）"
-		>
-			<i class="kirafont icon-search"></i>
-		</button>
-		<div
-			class="kira-search-panel"
-			role="dialog"
-			aria-label="站内搜索"
-			aria-hidden="true"
-		>
-			<div class="kira-search-box">
-				<i class="kirafont icon-search"></i>
-				<input
-					class="kira-search-input"
-					type="text"
-					placeholder="搜索文章标题或内容…"
-					autocomplete="off"
-					autocorrect="off"
-					spellcheck="false"
-					enterkeyhint="search"
-					aria-label="搜索关键词"
-				/>
-				<button class="kira-search-close" type="button" aria-label="关闭搜索">
-					<i class="kirafont icon-close"></i>
-				</button>
-			</div>
-			<div class="kira-search-status" id="kira-search-status"></div>
-			<div class="kira-search-results" id="kira-search-results"></div>
-		</div>
-	</div>
-	<div class="kira-theme">
-		<button
-			class="kira-theme-toggle"
-			type="button"
-			aria-label="切换深色模式"
-			title="切换深色 / 浅色（Ctrl + J）"
-		>
-			<svg class="kira-theme-icon kira-theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="12" cy="12" r="4.2" />
-				<path
-					d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"
-				/>
-			</svg>
-			<svg class="kira-theme-icon kira-theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M20.6 14.4A8.7 8.7 0 0 1 9.6 3.4a8.7 8.7 0 1 0 11 11z" />
-			</svg>
-		</button>
-	</div>
-	<a onclick="document.querySelector('#kira-top-header').scrollIntoView({behavior: 'smooth'});" class="kira-backtotop" aria-label="回到顶部" title="回到顶部">
-		<button class="mdui-fab mdui-ripple">
-			<i class="kirafont icon-caret-up"></i>
-		</button>
-	</a>
-</div>
+        sendMessage({
+            setConfig: {
+                theme: getGiscusTheme(theme)
+            }
+        });
+    }
 
-		</div>
-		<!-- 全局音乐播放器 -->
-		<meting-js
-			server="netease"
-			type="playlist"
-			id="18163366752"
-			fixed="true"
-			autoplay="false"
-			theme="#ad7a86"
-			loop="all"
-			order="list"
-			preload="auto"
-			mutex="true"
-			listmaxheight="340px"
-			api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r">
-		</meting-js>
-		<script>
-		// 播放器状态持久化 - 刷新/跳转页面后恢复播放进度
-		(function() {
-			var STORAGE_KEY = 'kira-aplayer-state';
+    Solitude.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
 
-			function saveState() {
-				var meting = document.querySelector('meting-js');
-				var ap = meting ? meting.aplayer : null;
-				if (ap && ap.list) {
-					try {
-						localStorage.setItem(STORAGE_KEY, JSON.stringify({
-							index: ap.list.index,
-							time: ap.audio ? ap.audio.currentTime : 0,
-							volume: ap.volume()
-						}));
-					} catch(e) {}
-				}
-			}
+    if ('Giscus' === 'Giscus' || !true) {
+        if (true) {
+            const giscusWrap = document.getElementById('giscus-wrap')
+            if (giscusWrap) {
+                Solitude.loadComment(giscusWrap, loadGiscus)
+            }
+        } else {
+            loadGiscus()
+        }
+    } else {
+        window.loadTwoComment = loadGiscus
+    }
+})()</script></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
 
-			function restoreState() {
-				var saved;
-				try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-				if (!saved) return;
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
 
-				var timer = setInterval(function() {
-					var meting = document.querySelector('meting-js');
-					var ap = meting ? meting.aplayer : null;
-					if (ap && ap.list && ap.list.audios && ap.list.audios.length > 0) {
-						clearInterval(timer);
+    Solitude.pjax = instance;
 
-						try {
-							if (saved.volume !== undefined) ap.volume(saved.volume, true);
-							if (saved.index !== undefined && saved.index < ap.list.audios.length && saved.index !== ap.list.index) {
-								ap.list.switch(saved.index);
-							}
-							if (saved.time > 1) {
-								var seek = setInterval(function() {
-									if (ap.audio && ap.audio.readyState >= 2) {
-										clearInterval(seek);
-										ap.seek(saved.time);
-										ap.play();
-									}
-								}, 200);
-							} else if (saved.index > 0) {
-								setTimeout(function() { ap.play(); }, 500);
-							}
-						} catch(e) {}
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
 
-						localStorage.removeItem(STORAGE_KEY);
-					}
-				}, 500);
-			}
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
 
-			// 1. 页面关闭/跳转前保存状态
-			window.addEventListener('beforeunload', saveState);
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
 
-			// 2. 页面切换到后台时也保存（兼容性更好）
-			document.addEventListener('visibilitychange', function() {
-				if (document.hidden) saveState();
-			});
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
 
-			// 3. 页面从 BFCache 恢复时（前进/后退），无需执行脚本，但音频可能已暂停
-			window.addEventListener('pageshow', function(e) {
-				if (e.persisted) {
-					// 页面从 BFCache 恢复，JS 状态保留了，但 audio 元素可能暂停了
-					setTimeout(function() {
-						var ap = document.querySelector('meting-js')?.aplayer;
-						if (ap && ap.audio && ap.audio.paused) ap.play();
-					}, 500);
-				}
-			});
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
 
-			// 4. 页面加载后恢复状态
-			if (document.readyState === 'complete') restoreState();
-			else window.addEventListener('load', restoreState);
+    })
 
-			// 5. 定期保存（兜底：页面被意外关闭时至少有一些进度被保存）
-			setInterval(saveState, 30000);
-		})();
-		</script>
-	</body>
-</html>
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><div><div class="needEndHide" id="nav-music" data-solitude-action="handleMusicClick" data-solitude-event="true"><div id="nav-music-hoverTips"><button class="music-control-btn" id="music-prev" type="button" title="切换到上一首" aria-label="切换到上一首" data-solitude-action="musicSkipBack" data-solitude-stop="true"><i class="fas fa-backward-step"></i></button><button class="music-control-btn" id="music-pause" type="button" title="暂停音乐" aria-label="暂停音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-pause"></i></button><button class="music-control-btn" id="music-play" type="button" title="播放音乐" aria-label="播放音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-play"></i></button><button class="music-control-btn" id="music-next" type="button" title="切换到下一首" aria-label="切换到下一首" data-solitude-action="musicSkipForward" data-solitude-stop="true"><i class="fas fa-forward-step"></i></button></div><meting-js id="3778678" server="netease" type="playlist" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random" volume="0.5"></meting-js></div></div></body></html>

@@ -1,487 +1,175 @@
-<!DOCTYPE html>
-<html 
-	lang="zh-CN">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<script>
-			// 尽早确定配色，避免刷新时先亮后暗的闪烁
-			(function () {
-				var scheme;
-				try {
-					var saved = localStorage.getItem('kira-color-scheme');
-					if (saved === 'dark' || saved === 'light') scheme = saved;
-				} catch (e) {}
-				if (!scheme) {
-					scheme =
-						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
-				}
-				document.documentElement.setAttribute('data-theme', scheme);
-			})();
-		</script>
-		
-		<meta name="description" content="从零开始的 SSH 连接服务器完整教程，涵盖密钥生成、端口配置、安全加固和常见问题排查，适用于 Linux 服务器管理。" />
-		
-		
-		<meta name="keywords" content="Linux, ssh" />
-		
-		
-<link rel="stylesheet" href="/css/layout.css">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🔐SSH连接服务器完整教程 | TT清沫ukの博客</title><noscript>开启 JavaScript 后才能访问本站</noscript><link rel="icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://ttquk.github.io/2026/06/27/ssh%E5%AE%9E%E6%93%8D/index.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css"><!-- Feature-specific CSS--><!-- aplayer--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css"><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="从零开始的 SSH 连接服务器完整教程，涵盖密钥生成、端口配置、安全加固和常见问题排查，适用于 Linux 服务器管理。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="🔐SSH连接服务器完整教程">
+<meta property="og:url" content="https://ttquk.github.io/2026/06/27/ssh%E5%AE%9E%E6%93%8D/index.html">
+<meta property="og:site_name" content="TT清沫ukの博客">
+<meta property="og:description" content="从零开始的 SSH 连接服务器完整教程，涵盖密钥生成、端口配置、安全加固和常见问题排查，适用于 Linux 服务器管理。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ttquk.github.io/image/solitude-cover.svg">
+<meta property="article:published_time" content="2026-06-27T11:02:00.000Z">
+<meta property="article:modified_time" content="2026-07-12T03:17:46.626Z">
+<meta property="article:author" content="TT清沫uk">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="ssh">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ttquk.github.io/image/solitude-cover.svg"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="TT清沫ukの博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="apple-touch-icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><link rel="stylesheet" href="/css/solitude-custom.css"><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
 
-		
-		<title> 🔐SSH连接服务器完整教程 -  TT清沫ukの博客</title>
-		<!-- <link rel="stylesheet" href="https://unpkg.com/mdui@1.0.2/dist/css/mdui.min.css" /> -->
-		<!-- <script src="https://unpkg.com/mdui@1.0.2/dist/js/mdui.min.js"></script> -->
-		
-<link rel="stylesheet" href="/lib/mdui/mdui.min.css">
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
 
-		
-<script src="/lib/mdui/mdui.min.js"></script>
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
 
-		<!-- lazyload -->
-		
-<script src="/lib/lazysizes.js"></script>
+                if (name && keyObj[name]) return
 
-		<!-- smooth-scrolling -->
-		
-<script src="/lib/smooth-scrolling.js"></script>
-
-		<!-- highlight -->
-		
-<link rel="stylesheet" href="/lib/highlight/atom-one-dark.min.css">
-
-		
-<script src="/lib/highlight/highlight.min.js"></script>
-
-		<!-- 预置 kiraicon -->
-		
-<script src="/js/kira-theme.js"></script>
-
-		
-<link rel="stylesheet" href="/lib/iconfont/iconfont.css">
-
-		
-			<link rel="stylesheet" href="//at.alicdn.com/t/c/font_5201753_9ry2opdwhy.css" crossorigin />
-		
-		<link
-			rel="shortcut icon"
-			href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			type="image/png"
-		/>
-		
-<link rel="stylesheet" href="/deps/css/APlayer.min.css">
-
-		
-			
-				
-<link rel="stylesheet" href="/style.css">
-
-			
-		
-		
-<script src="/deps/js/APlayer.min.js"></script>
-<script src="/deps/js/Meting.min.js"></script>
-
-		
-<script src="/js/kira-search.js"></script>
-
-	<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
-</head>
-
-	<body>
-		<div
-			class="kira-background"
-			style="background-image: url('https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg')"
-		></div>
-		<div class="kira-header">
-    <a
-        class="kira-drawer-button mdui-ripple"
-        title="导航栏"
-        onclick="document.querySelector('.kira-sidebar-modal').classList.add('show');document.querySelector('.kira-sidebar#sidebar').classList.add('show');"
-    >
-        <i class="kirafont icon-menu"></i>
-    </a>
-    <a href="/" title="TT清沫ukの博客">
-        <img
-			src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			alt="TT清沫uk"
-		/>
-    </a>
-</div>
-		<div class="kira-body">
-			<div class="kira-sidebar" id="sidebar">
-	<div class="kira-avatar mdui-ripple">
-		<a target="_blank" rel="noopener" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" title="TT清沫uk">
-			<img
-				src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-				alt="TT清沫uk"
-			/>
-		</a>
-	</div>
-	<div class="kira-count">
-		<div><span>文章</span>14</div>
-		<div><span>标签</span>30</div>
-		<div><span>分类</span>8</div>
-	</div>
-	<div class="kira-list">
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/"
-			title="回到首页"
-		>
-			<i
-				class="kirafont
-					
-						icon-home
-					"
-			></i>
-			<div class="kira-list-item-content">
-				回到首页
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/archive.html"
-			title="文章归档"
-		>
-			<i
-				class="kirafont
-					
-						icon-container
-					"
-			></i>
-			<div class="kira-list-item-content">
-				文章归档
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/about.html"
-			title="关于本人"
-		>
-			<i
-				class="kirafont
-					
-						icon-user
-					"
-			></i>
-			<div class="kira-list-item-content">
-				关于本人
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/friends.html"
-			title="我的朋友"
-		>
-			<i
-				class="kirafont
-					
-						icon-team
-					"
-			></i>
-			<div class="kira-list-item-content">
-				我的朋友
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			target="_blank" rel="noopener" href="https://www.travellings.cn/go.html"
-			title="开往"
-		>
-			<i
-				class="kirafont
-					
-						icon-huoche
-					"
-			></i>
-			<div class="kira-list-item-content">
-				开往
-			</div>
-		</a>
-		
-	</div>
-	<aside id="kira-sidebar">
-		
-			<div class="kira-widget-wrap">
-	<div class="kira-widget kira-social">
-		
-			<a
-				class="mdui-ripple"
-				href="tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com"
-				target="_blank"
-				mdui-tooltip="{content: 'QQ'}"
-				style="color: rgb(49, 174, 255); background-color: rgba(49, 174, 255, .1);"
-			>
-				<i
-					class="kirafont
-					
-						icon-QQ
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://space.bilibili.com/3546738451286034"
-				target="_blank"
-				mdui-tooltip="{content: '哔哩哔哩'}"
-				style="color: rgb(231, 106, 141); background-color: rgba(231, 106, 141, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-bilibili
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://github.com/TTquk/"
-				target="_blank"
-				mdui-tooltip="{content: 'GitHub'}"
-				style="color: rgb(25, 23, 23); background-color: rgba(25, 23, 23, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-github
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://gitee.com/<你的gitee id>"
-				target="_blank"
-				mdui-tooltip="{content: 'Gitee'}"
-				style="color: rgb(165, 15, 15); background-color: rgba(165, 15, 15, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-gitee
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="/atom.xml"
-				target="_blank"
-				mdui-tooltip="{content: 'RSS'}"
-				style="color: rgb(242, 101, 34); background-color: rgba(242, 101, 34, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-rss
-					"
-				></i>
-			</a>
-		
-	</div>
-</div>
-
-		
-			
-  <div class="kira-widget-wrap">
-    <h3 class="kira-widget-title">分类</h3>
-    <div class="kira-widget">
-      <ul class="category-list">
-        
-        
-
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/Linux/">
-              Linux
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/博客/">
-              博客
-            </a>
-            <span class="category-list-count">3</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/日常随笔/">
-              日常随笔
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/游戏/">
-              游戏
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/物理/">
-              物理
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/社会心理/">
-              社会心理
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/网络安全/">
-              网络安全
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/读书笔记/">
-              读书笔记
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-      </ul>
-    </div>
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":true,"path":"/search.xml"},"runtime":"2026-03-28 00:00:00","lazyload":{"enable":false,"error":"/img/error_load.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":19,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链…","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/11/21/birthday/","2026/09/26/mcclient/","2026/07/08/7月8号物理/","2026/06/27/评论系统对比指南/","2026/06/27/博客框架对比指南/","2026/06/27/linux-command/","2026/06/27/ssh实操/","2026/04/11/你当像鸟飞往你的山/","2026/04/08/4月8号/","2026/04/06/内卷现象背后的社会心理机制/","2026/04/06/社交媒体时代点赞为何带来满足感/","2026/03/29/1/","2026/03/29/2/","2026/03/28/hello-world/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":true,"music":true,"right_menu":false,"translate":false,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已开启，请遵守 GPL 协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中…"}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":["今天也要元气满满","慢慢来，比较快","愿你被这个世界温柔以待"],"witty_comment":{"prefix":"好久不见，","back":"欢迎回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":null,"right_menu":false,"translate":false,"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":true,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
+</head><body id="body"><div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">探索感兴趣的内容</div></div><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/09/"><span class="date">2026/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/07/"><span class="date">2026/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/06/"><span class="date">2026/06</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/04/"><span class="date">2026/04</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/03/"><span class="date">2026/03</span><div class="count-group"><span class="count">3</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">14</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="侧边栏显示" heotip="侧边栏显示"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div><div class="console-btn-item" id="consoleMusic" data-solitude-action="musicToggle"><span class="music-switch" title="音乐开关" heotip="音乐开关"><i class="solitude fas fa-compact-disc"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">14</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">TT清沫ukの博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">🔐SSH连接服务器完整教程</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="travellings_button"><a class="site-page" target="_blank" rel="noopener" href="https://www.travellings.cn/go.html" title="开往" heotip="开往"><i class="solitude fas fa-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-console"><a class="console_switchbutton" data-solitude-action="toggleConsole" data-solitude-prevent="true" title="中控台" heotip="中控台" href="javascript:void(0);"><label><i class="left"></i><i class="center"></i><i class="right"></i></label></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="/image/solitude-cover.svg" target="_blank" rel="noopener" data-fancybox="images" data-caption="🔐SSH连接服务器完整教程" aria-label="🔐SSH连接服务器完整教程"><img class="post-cover-aside-img nolazyload" id="post-cover" src="/image/solitude-cover.svg" alt="🔐SSH连接服务器完整教程"></a></div><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="本文采用 原创 许可协议">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/Linux/">Linux</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Linux/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>Linux</span></a><a class="post-meta__tags" href="/tags/ssh/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>ssh</span></a></div></div></div></div><h1 class="post-title">🔐SSH连接服务器完整教程</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-date" title="发布于 2026-06-27 19:02:00"><i class="post-meta-icon solitude fas fa-calendar-days"></i><time datetime="2026-06-27T11:02:00.000Z">2026-06-27</time></span></div></div></div><div class="post-radius-bottom"></div></header>
+<section class="home-hero" aria-label="页面横幅">
+  <div class="home-hero__inner">
+    <p class="home-hero__hello">Linux</p>
+    <h1 class="home-hero__title">🔐SSH连接服务器完整教程</h1>
+    <p class="home-hero__subtitle">2026-06-27</p>
   </div>
-
-		
-			
-	<div class="kira-widget-wrap">
-		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
-			<a href="/tags/CC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">CC攻击</a> <a href="/tags/DDoS/" style="font-size: 10px;">DDoS</a> <a href="/tags/Hexo/" style="font-size: 20px;">Hexo</a> <a href="/tags/Kali/" style="font-size: 20px;">Kali</a> <a href="/tags/Linux/" style="font-size: 20px;">Linux</a> <a href="/tags/MC/" style="font-size: 20px;">MC</a> <a href="/tags/Shell/" style="font-size: 10px;">Shell</a> <a href="/tags/ssh/" style="font-size: 10px;">ssh</a> <a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 10px;">入门</a> <a href="/tags/%E5%86%85%E5%8D%B7/" style="font-size: 10px;">内卷</a> <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="font-size: 20px;">博客</a> <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/" style="font-size: 10px;">命令行</a> <a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/" style="font-size: 10px;">基础教程</a> <a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/" style="font-size: 10px;">多巴胺</a> <a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/" style="font-size: 10px;">客户端</a> <a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/" style="font-size: 10px;">心理学</a> <a href="/tags/%E6%88%90%E9%95%BF/" style="font-size: 10px;">成长</a> <a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/" style="font-size: 10px;">我的世界</a> <a href="/tags/%E6%95%99%E8%82%B2/" style="font-size: 10px;">教育</a> <a href="/tags/%E7%82%B9%E8%B5%9E/" style="font-size: 10px;">点赞</a> <a href="/tags/%E7%89%A9%E7%90%86/" style="font-size: 10px;">物理</a> <a href="/tags/%E7%94%9F%E6%97%A5/" style="font-size: 10px;">生日</a> <a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/" style="font-size: 10px;">社交媒体</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/" style="font-size: 10px;">社会工程学</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/" style="font-size: 10px;">社会比较</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 10px;">考试</a> <a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/" style="font-size: 10px;">评论系统</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">读书</a> <a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">钓鱼攻击</a> <a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/" style="font-size: 10px;">静态网站</a>
-		</div>
-		
-	</div>
-
-
-		
-			
-	<div class="kira-widget-wrap">
-		<h3 class="kira-widget-title">
-			文章归档
-		</h3>
-		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">14</span></li></ul>
-		</div>
-	</div>
-
-
-		
-	</aside>
-	<div class="kira-copyright">
-		&copy; 2026
-		<a href="/">TT清沫uk</a>
-		Powered by <a href="http://hexo.io/" target="_blank">Hexo</a> &
-		<a href="https://github.com/ch1ny/kira-hexo/" target="_blank">Kira-Hexo</a>
-		<br />
-		
-		<a href="https://icp.gov.moe/?keyword=20266328" target="_blank">萌ICP备20266328号</a>
-	</div>
-</div>
-<div
-	class="kira-sidebar-modal"
-	id="sidebar-modal"
-	onclick="(function(self) {
-		self.classList.remove('show');
-		document.querySelector('.kira-sidebar.show#sidebar').classList.remove('show');
-	})(this)"
-></div>
-			<div class="kira-content">
-				<div id="kira-top-header"></div>
-				<div class="kira-main-content">
-					
-<link rel="stylesheet" href="/css/kira-image.css">
-
-
-<script src="/js/kira-image.js"></script>
-
-<div class="kira-image">
-    <div class="kira-image-modal">
-        <div class="kira-image-header">
-            <div class="kira-image-counter"></div>
-            <div class="kira-image-title"></div>
-            <div class="kira-image-operation">
-                <div class="kira-image-operation-button" id="kira-image-operation-button-zoom">
-                    <i class="kirafont icon-zoom-in"></i>
-                </div>
-                <div class="kira-image-operation-button" id="kira-image-operation-button-close">
-                    <i class="kirafont icon-close"></i>
-                </div>
-            </div>
-        </div>
-        <div class="kira-image-container">
-            <div class="kira-image-prev-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-left"></i>
-                </div>
-            </div>
-            <div class="kira-image-list">
-                <div class="kira-image-prev">
-                    <img />
-                </div>
-                <div class="kira-image-now">
-                    <img />
-                </div>
-                <div class="kira-image-next">
-                    <img />
-                </div>
-            </div>
-            <div class="kira-image-next-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-right"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-	
-<link rel="stylesheet" href="/css/kira-code-copy.css">
-
-	
-<script src="/js/kira-code-copy.js"></script>
-
-
-<div class="kira-post">
-	<article>
-		
-		<div
-			class="kira-post-cover"
-			style="padding-bottom: '56.25%'"
-		>
-			<img
-				data-src="https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg"
-				data-sizes="auto"
-				alt="🔐SSH连接服务器完整教程"
-				class="lazyload kira-post-cover-image disabled-kira-image"
-			/>
-			<h1>🔐SSH连接服务器完整教程</h1>
-		</div>
-		
-		<div class="kira-post-meta kira-rainbow" style="margin:10px 0!important;">
-			<a><i class="kirafont icon-calendar-fill"></i>2026年06月27日</a>
-			<a><i class="kirafont icon-edit-fill"></i>3.4k 字</a>
-			<a><i class="kirafont icon-time-circle-fill"></i>大概 16 分钟</a>
-		</div>
-		<html><head></head><body><h2><span id="%E7%9B%AE%E5%BD%95">目录</span></h2><ol>
+</section><main class="layout" id="content-inner"><div id="post"><article class="post-content article-container"><h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ol>
 <li><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AF-ssh">什么是 SSH</a></li>
 <li><a href="#2-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C">准备工作</a></li>
 <li><a href="#3-%E5%AE%89%E8%A3%85-ssh-%E5%AE%A2%E6%88%B7%E7%AB%AF">安装 SSH 客户端</a></li>
@@ -493,10 +181,10 @@
 <li><a href="#9-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5">常见问题排查</a></li>
 </ol>
 <hr>
-<h2><span id="1-%E4%BB%80%E4%B9%88%E6%98%AF-ssh">1. 什么是 SSH</span></h2><p><strong>SSH</strong>（Secure Shell）是一种加密的网络协议，用于在不安全的网络中安全地远程登录和管理服务器。它就像一条”加密隧道”，让你的电脑与远程服务器之间建立一条安全通道。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[💻 你的电脑&lt;br/&gt;SSH 客户端] &lt;--&gt;|🔒 加密隧道&lt;br/&gt;SSH Protocol| B[🖥️ 远程服务器&lt;br/&gt;SSH 服务端]<br>    <br>    style A fill:#4A90D9,color:#fff,stroke:#2B5F8E<br>    style B fill:#E67E22,color:#fff,stroke:#B5611A<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="1-什么是-SSH"><a href="#1-什么是-SSH" class="headerlink" title="1. 什么是 SSH"></a>1. 什么是 SSH</h2><p><strong>SSH</strong>（Secure Shell）是一种加密的网络协议，用于在不安全的网络中安全地远程登录和管理服务器。它就像一条”加密隧道”，让你的电脑与远程服务器之间建立一条安全通道。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[💻 你的电脑&lt;br/&gt;SSH 客户端] &lt;--&gt;|🔒 加密隧道&lt;br/&gt;SSH Protocol| B[🖥️ 远程服务器&lt;br/&gt;SSH 服务端]<br>    <br>    style A fill:#4A90D9,color:#fff,stroke:#2B5F8E<br>    style B fill:#E67E22,color:#fff,stroke:#B5611A<br></code></pre></td></tr></table></figure>
 
-<h3><span id="ssh-%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88">SSH 能做什么？</span></h3><table>
+<h3 id="SSH-能做什么？"><a href="#SSH-能做什么？" class="headerlink" title="SSH 能做什么？"></a>SSH 能做什么？</h3><table>
 <thead>
 <tr>
 <th>功能</th>
@@ -509,7 +197,7 @@
 </tr>
 <tr>
 <td>📁 <strong>文件传输</strong></td>
-<td>通过 <code>scp</code> / <code>sftp</code> 安全传输文件</td>
+<td>通过 <code>scp</code> &#x2F; <code>sftp</code> 安全传输文件</td>
 </tr>
 <tr>
 <td>🔄 <strong>端口转发</strong></td>
@@ -517,7 +205,7 @@
 </tr>
 <tr>
 <td>🚀 <strong>Git 操作</strong></td>
-<td>推送/拉取代码到 GitHub / GitLab</td>
+<td>推送&#x2F;拉取代码到 GitHub &#x2F; GitLab</td>
 </tr>
 <tr>
 <td>🛠️ <strong>远程执行</strong></td>
@@ -525,34 +213,34 @@
 </tr>
 </tbody></table>
 <hr>
-<h2><span id="2-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C">2. 准备工作</span></h2><p>在开始连接之前，你需要准备以下信息：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    subgraph 必备信息<br>        A["📋 IP 地址&lt;br/&gt;例如: 192.168.1.100"] <br>        B["👤 用户名&lt;br/&gt;例如: root 或 admin"]<br>        C["🔢 端口号&lt;br/&gt;默认: 22"]<br>        D["🔐 认证方式&lt;br/&gt;密码 或 SSH 密钥"]<br>    end<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#2ECC71,color:#fff<br>    style C fill:#F39C12,color:#fff<br>    style D fill:#E74C3C,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="2-准备工作"><a href="#2-准备工作" class="headerlink" title="2. 准备工作"></a>2. 准备工作</h2><p>在开始连接之前，你需要准备以下信息：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    subgraph 必备信息<br>        A[&quot;📋 IP 地址&lt;br/&gt;例如: 192.168.1.100&quot;] <br>        B[&quot;👤 用户名&lt;br/&gt;例如: root 或 admin&quot;]<br>        C[&quot;🔢 端口号&lt;br/&gt;默认: 22&quot;]<br>        D[&quot;🔐 认证方式&lt;br/&gt;密码 或 SSH 密钥&quot;]<br>    end<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#2ECC71,color:#fff<br>    style C fill:#F39C12,color:#fff<br>    style D fill:#E74C3C,color:#fff<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>💡 <strong>提示</strong>：如果你是首次使用，可以向服务器管理员索取以上信息。云服务器（如阿里云、腾讯云、AWS）通常在控制台提供这些信息。</p>
 </blockquote>
 <hr>
-<h2><span id="3-%E5%AE%89%E8%A3%85-ssh-%E5%AE%A2%E6%88%B7%E7%AB%AF">3. 安装 SSH 客户端</span></h2><h3><span id="31-windows-%E7%B3%BB%E7%BB%9F">3.1 Windows 系统</span></h3><p>Windows 10/11 已<strong>内置</strong> OpenSSH 客户端，无需额外安装。</p>
+<h2 id="3-安装-SSH-客户端"><a href="#3-安装-SSH-客户端" class="headerlink" title="3. 安装 SSH 客户端"></a>3. 安装 SSH 客户端</h2><h3 id="3-1-Windows-系统"><a href="#3-1-Windows-系统" class="headerlink" title="3.1 Windows 系统"></a>3.1 Windows 系统</h3><p>Windows 10&#x2F;11 已<strong>内置</strong> OpenSSH 客户端，无需额外安装。</p>
 <p><strong>验证是否已安装：</strong></p>
 <p>打开 <strong>PowerShell</strong> 或 <strong>CMD</strong>，输入：</p>
-<figure class="highlight powershell"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">ssh <span class="hljs-literal">-V</span><br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">ssh <span class="hljs-literal">-V</span><br></code></pre></td></tr></table></figure>
 
 <p>如果显示版本号（如 <code>OpenSSH_for_Windows_8.6p1</code>），说明已安装。</p>
 <blockquote>
 <p><strong>如果未安装</strong>，可以按以下步骤操作：</p>
 </blockquote>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">设置 → 应用 → 可选功能 → 添加功能 → 搜索"OpenSSH 客户端" → 安装<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">设置 → 应用 → 可选功能 → 添加功能 → 搜索&quot;OpenSSH 客户端&quot; → 安装<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">流程图：<br>┌─────────────────────────────────────────┐<br>│  设置 → 应用 → 可选功能                   │<br>│    ↓                                     │<br>│  点击 "添加功能"                          │<br>│    ↓                                     │<br>│  搜索框输入: OpenSSH                      │<br>│    ↓                                     │<br>│  勾选 "OpenSSH 客户端" → 安装             │<br>│    ↓                                     │<br>│  重启终端，运行 ssh -V 验证               │<br>└─────────────────────────────────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">流程图：<br>┌─────────────────────────────────────────┐<br>│  设置 → 应用 → 可选功能                   │<br>│    ↓                                     │<br>│  点击 &quot;添加功能&quot;                          │<br>│    ↓                                     │<br>│  搜索框输入: OpenSSH                      │<br>│    ↓                                     │<br>│  勾选 &quot;OpenSSH 客户端&quot; → 安装             │<br>│    ↓                                     │<br>│  重启终端，运行 ssh -V 验证               │<br>└─────────────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
-<h3><span id="32-macos-%E7%B3%BB%E7%BB%9F">3.2 macOS 系统</span></h3><p>macOS <strong>自带</strong> OpenSSH，打开 <strong>终端 (Terminal)</strong> 即可使用：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh -V<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="3-2-macOS-系统"><a href="#3-2-macOS-系统" class="headerlink" title="3.2 macOS 系统"></a>3.2 macOS 系统</h3><p>macOS <strong>自带</strong> OpenSSH，打开 <strong>终端 (Terminal)</strong> 即可使用：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh -V<br></code></pre></td></tr></table></figure>
 
-<h3><span id="33-linux-%E7%B3%BB%E7%BB%9F">3.3 Linux 系统</span></h3><p>绝大多数 Linux 发行版已预装 OpenSSH。如未安装：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Ubuntu / Debian</span><br><span class="hljs-built_in">sudo</span> apt update &amp;&amp; <span class="hljs-built_in">sudo</span> apt install openssh-client -y<br><br><span class="hljs-comment"># CentOS / RHEL / Fedora</span><br><span class="hljs-built_in">sudo</span> yum install openssh-clients -y<br><br><span class="hljs-comment"># Arch Linux</span><br><span class="hljs-built_in">sudo</span> pacman -S openssh<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="3-3-Linux-系统"><a href="#3-3-Linux-系统" class="headerlink" title="3.3 Linux 系统"></a>3.3 Linux 系统</h3><p>绝大多数 Linux 发行版已预装 OpenSSH。如未安装：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Ubuntu / Debian</span><br><span class="hljs-built_in">sudo</span> apt update &amp;&amp; <span class="hljs-built_in">sudo</span> apt install openssh-client -y<br><br><span class="hljs-comment"># CentOS / RHEL / Fedora</span><br><span class="hljs-built_in">sudo</span> yum install openssh-clients -y<br><br><span class="hljs-comment"># Arch Linux</span><br><span class="hljs-built_in">sudo</span> pacman -S openssh<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="4-%E5%9F%BA%E7%A1%80%E8%BF%9E%E6%8E%A5%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95">4. 基础连接——密码登录</span></h2><h3><span id="41-%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E6%A0%BC%E5%BC%8F">4.1 基本命令格式</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh [用户名]@[服务器IP] -p [端口号]<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="4-基础连接——密码登录"><a href="#4-基础连接——密码登录" class="headerlink" title="4. 基础连接——密码登录"></a>4. 基础连接——密码登录</h2><h3 id="4-1-基本命令格式"><a href="#4-1-基本命令格式" class="headerlink" title="4.1 基本命令格式"></a>4.1 基本命令格式</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh [用户名]@[服务器IP] -p [端口号]<br></code></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -578,39 +266,39 @@
 <td>❌ 可选</td>
 </tr>
 </tbody></table>
-<h3><span id="42-%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E6%BC%94%E7%A4%BA">4.2 实际操作演示</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 你的电脑<br>    participant Server as 🖥️ 远程服务器<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 返回服务器指纹，询问是否信任<br>    PC-&gt;&gt;Server: ③ 输入 yes 确认<br>    Server--&gt;&gt;PC: ④ 要求输入密码<br>    PC-&gt;&gt;Server: ⑤ 输入密码（输入时不显示）<br>    Server--&gt;&gt;PC: ⑥ 验证通过，进入终端 ✅<br>    <br>    Note over PC,Server: 🔒 全程加密传输<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="4-2-实际操作演示"><a href="#4-2-实际操作演示" class="headerlink" title="4.2 实际操作演示"></a>4.2 实际操作演示</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 你的电脑<br>    participant Server as 🖥️ 远程服务器<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 返回服务器指纹，询问是否信任<br>    PC-&gt;&gt;Server: ③ 输入 yes 确认<br>    Server--&gt;&gt;PC: ④ 要求输入密码<br>    PC-&gt;&gt;Server: ⑤ 输入密码（输入时不显示）<br>    Server--&gt;&gt;PC: ⑥ 验证通过，进入终端 ✅<br>    <br>    Note over PC,Server: 🔒 全程加密传输<br></code></pre></td></tr></table></figure>
 
 <p><strong>第一步：在终端输入连接命令</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">终端显示：<br>┌────────────────────────────────────────────────────┐<br>│ PS C:\Users\Admin&gt; ssh root@192.168.1.100         │<br>│                                                    │<br>│ The authenticity of host '192.168.1.100'           │<br>│ can't be established.                              │<br>│ ECDSA key fingerprint is                           │<br>│ SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.      │<br>│                                                    │<br>│ Are you sure you want to continue                  │<br>│ connecting (yes/no/[fingerprint])? _               │<br>└────────────────────────────────────────────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">终端显示：<br>┌────────────────────────────────────────────────────┐<br>│ PS C:\Users\Admin&gt; ssh root@192.168.1.100         │<br>│                                                    │<br>│ The authenticity of host &#x27;192.168.1.100&#x27;           │<br>│ can&#x27;t be established.                              │<br>│ ECDSA key fingerprint is                           │<br>│ SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.      │<br>│                                                    │<br>│ Are you sure you want to continue                  │<br>│ connecting (yes/no/[fingerprint])? _               │<br>└────────────────────────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
 <p><strong>第二步：确认服务器指纹</strong></p>
 <p>首次连接会看到上面的提示，这是安全机制——SSH 在确认你是否信任该服务器。</p>
 <p>输入 <code>yes</code> 并按回车：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">Are you sure you want to continue connecting (yes/no/[fingerprint])? yes<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">Are you sure you want to continue connecting (yes/no/[fingerprint])? yes<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>⚠️ <strong>安全提示</strong>：如果你连接的是已知服务器但指纹突然变了，可能是<strong>中间人攻击</strong>，请立即停止并联系管理员！</p>
 </blockquote>
 <p><strong>第三步：输入密码</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">root@192.168.1.100's password: _<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">root@192.168.1.100&#x27;s password: _<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>注意：输入密码时屏幕上<strong>不会显示任何字符</strong>（没有 <code>***</code>），这是正常的安全设计。输入完成后直接按回车。</p>
 </blockquote>
 <p><strong>第四步：连接成功！</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">Welcome to Ubuntu 22.04 LTS (GNU/Linux 5.15.0-91-generic)<br>Last login: Mon Jun 26 15:30:22 2026 from 192.168.1.50<br><br>root@server:~$ _<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">Welcome to Ubuntu 22.04 LTS (GNU/Linux 5.15.0-91-generic)<br>Last login: Mon Jun 26 15:30:22 2026 from 192.168.1.50<br><br>root@server:~$ _<br></code></pre></td></tr></table></figure>
 
 <p>此时你已经在远程服务器上了！可以执行 Linux 命令。</p>
-<h3><span id="43-%E9%80%80%E5%87%BA%E8%BF%9E%E6%8E%A5">4.3 退出连接</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">exit</span><br><span class="hljs-comment"># 或按 Ctrl + D</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="4-3-退出连接"><a href="#4-3-退出连接" class="headerlink" title="4.3 退出连接"></a>4.3 退出连接</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">exit</span><br><span class="hljs-comment"># 或按 Ctrl + D</span><br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="5-%E8%BF%9B%E9%98%B6%E8%BF%9E%E6%8E%A5%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95">5. 进阶连接——密钥登录</span></h2><p>密码登录每次都要输入密码，既麻烦又不安全。<strong>SSH 密钥登录</strong>是更推荐的方式。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TB<br>    subgraph 密钥对工作原理<br>        direction LR<br>        A["🔑 私钥 (Private Key)&lt;br/&gt;保存在你的电脑&lt;br/&gt;绝不外传！"] <br>        B["🔓 公钥 (Public Key)&lt;br/&gt;上传到服务器&lt;br/&gt;可以公开"]<br>    end<br>    <br>    A -.-&gt;|"配对验证"| B<br>    <br>    C["🔒 用公钥加密的数据&lt;br/&gt;只能用对应的私钥解密"] --&gt;|验证通过| D["✅ 免密登录成功"]<br>    <br>    style A fill:#E74C3C,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style D fill:#2ECC71,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="5-进阶连接——密钥登录"><a href="#5-进阶连接——密钥登录" class="headerlink" title="5. 进阶连接——密钥登录"></a>5. 进阶连接——密钥登录</h2><p>密码登录每次都要输入密码，既麻烦又不安全。<strong>SSH 密钥登录</strong>是更推荐的方式。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TB<br>    subgraph 密钥对工作原理<br>        direction LR<br>        A[&quot;🔑 私钥 (Private Key)&lt;br/&gt;保存在你的电脑&lt;br/&gt;绝不外传！&quot;] <br>        B[&quot;🔓 公钥 (Public Key)&lt;br/&gt;上传到服务器&lt;br/&gt;可以公开&quot;]<br>    end<br>    <br>    A -.-&gt;|&quot;配对验证&quot;| B<br>    <br>    C[&quot;🔒 用公钥加密的数据&lt;br/&gt;只能用对应的私钥解密&quot;] --&gt;|验证通过| D[&quot;✅ 免密登录成功&quot;]<br>    <br>    style A fill:#E74C3C,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style D fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
 
-<h3><span id="51-%E7%94%9F%E6%88%90-ssh-%E5%AF%86%E9%92%A5%E5%AF%B9">5.1 生成 SSH 密钥对</span></h3><p>在<strong>本地电脑</strong>的终端执行：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh-keygen -t ed25519 -C <span class="hljs-string">"your_email@example.com"</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="5-1-生成-SSH-密钥对"><a href="#5-1-生成-SSH-密钥对" class="headerlink" title="5.1 生成 SSH 密钥对"></a>5.1 生成 SSH 密钥对</h3><p>在<strong>本地电脑</strong>的终端执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh-keygen -t ed25519 -C <span class="hljs-string">&quot;your_email@example.com&quot;</span><br></code></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -624,16 +312,16 @@
 <td>密钥类型（Ed25519 比 RSA 更安全更快）</td>
 </tr>
 <tr>
-<td><code>-C "注释"</code></td>
+<td><code>-C &quot;注释&quot;</code></td>
 <td>备注信息，方便识别（通常填邮箱）</td>
 </tr>
 </tbody></table>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">交互流程：<br>┌─────────────────────────────────────────────────────┐<br>│ PS C:\Users\Admin&gt; ssh-keygen -t ed25519            │<br>│                   -C "my-pc@example.com"            │<br>│                                                     │<br>│ Generating public/private ed25519 key pair.         │<br>│                                                     │<br>│ Enter file in which to save the key                 │<br>│ (C:\Users\Admin\.ssh\id_ed25519): [直接按回车]      │<br>│                                                     │<br>│ Enter passphrase (empty for no passphrase): [回车]  │<br>│                                                     │<br>│ Enter same passphrase again: [回车]                 │<br>│                                                     │<br>│ Your identification has been saved in               │<br>│ C:\Users\Admin\.ssh\id_ed25519                      │<br>│ Your public key has been saved in                   │<br>│ C:\Users\Admin\.ssh\id_ed25519.pub                  │<br>│                                                     │<br>│ The key fingerprint is:                             │<br>│ SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx        │<br>└─────────────────────────────────────────────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">交互流程：<br>┌─────────────────────────────────────────────────────┐<br>│ PS C:\Users\Admin&gt; ssh-keygen -t ed25519            │<br>│                   -C &quot;my-pc@example.com&quot;            │<br>│                                                     │<br>│ Generating public/private ed25519 key pair.         │<br>│                                                     │<br>│ Enter file in which to save the key                 │<br>│ (C:\Users\Admin\.ssh\id_ed25519): [直接按回车]      │<br>│                                                     │<br>│ Enter passphrase (empty for no passphrase): [回车]  │<br>│                                                     │<br>│ Enter same passphrase again: [回车]                 │<br>│                                                     │<br>│ Your identification has been saved in               │<br>│ C:\Users\Admin\.ssh\id_ed25519                      │<br>│ Your public key has been saved in                   │<br>│ C:\Users\Admin\.ssh\id_ed25519.pub                  │<br>│                                                     │<br>│ The key fingerprint is:                             │<br>│ SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx        │<br>└─────────────────────────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>💡 如果不想设置密码短语（passphrase），直接按三次回车即可。</p>
 </blockquote>
-<h3><span id="52-%E5%AF%86%E9%92%A5%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E">5.2 密钥文件说明</span></h3><p>生成后会在 <code>~/.ssh/</code> 目录下产生两个文件：</p>
+<h3 id="5-2-密钥文件说明"><a href="#5-2-密钥文件说明" class="headerlink" title="5.2 密钥文件说明"></a>5.2 密钥文件说明</h3><p>生成后会在 <code>~/.ssh/</code> 目录下产生两个文件：</p>
 <table>
 <thead>
 <tr>
@@ -653,38 +341,38 @@
 <td><code>644</code> (所有者读写，他人只读)</td>
 </tr>
 </tbody></table>
-<h3><span id="53-%E4%B8%8A%E4%BC%A0%E5%85%AC%E9%92%A5%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8">5.3 上传公钥到服务器</span></h3><h4><span id="%E6%96%B9%E6%B3%95%E4%B8%80%E4%BD%BF%E7%94%A8-ssh-copy-id%E6%8E%A8%E8%8D%90">方法一：使用 ssh-copy-id（推荐）</span></h4><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh-copy-id root@192.168.1.100<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="5-3-上传公钥到服务器"><a href="#5-3-上传公钥到服务器" class="headerlink" title="5.3 上传公钥到服务器"></a>5.3 上传公钥到服务器</h3><h4 id="方法一：使用-ssh-copy-id（推荐）"><a href="#方法一：使用-ssh-copy-id（推荐）" class="headerlink" title="方法一：使用 ssh-copy-id（推荐）"></a>方法一：使用 ssh-copy-id（推荐）</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh-copy-id root@192.168.1.100<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>⚠️ Windows 旧版可能没有 <code>ssh-copy-id</code> 命令，可用方法二。</p>
 </blockquote>
-<h4><span id="%E6%96%B9%E6%B3%95%E4%BA%8C%E6%89%8B%E5%8A%A8%E5%A4%8D%E5%88%B6">方法二：手动复制</span></h4><p><strong>第一步：查看公钥内容</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows PowerShell</span><br>Get-Content ~\.ssh\id_ed25519.pub<br><br><span class="hljs-comment"># macOS / Linux</span><br><span class="hljs-built_in">cat</span> ~/.ssh/id_ed25519.pub<br></code></pre></td></tr></tbody></table></figure>
+<h4 id="方法二：手动复制"><a href="#方法二：手动复制" class="headerlink" title="方法二：手动复制"></a>方法二：手动复制</h4><p><strong>第一步：查看公钥内容</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows PowerShell</span><br>Get-Content ~\.ssh\id_ed25519.pub<br><br><span class="hljs-comment"># macOS / Linux</span><br><span class="hljs-built_in">cat</span> ~/.ssh/id_ed25519.pub<br></code></pre></td></tr></table></figure>
 
 <p>输出类似：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIxxxxxxxxxx my-pc@example.com<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIxxxxxxxxxx my-pc@example.com<br></code></pre></td></tr></table></figure>
 
 <p><strong>第二步：将公钥添加到服务器</strong></p>
 <p>先用密码登录服务器，然后执行：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> -p ~/.ssh<br><span class="hljs-built_in">echo</span> <span class="hljs-string">"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... 你的注释"</span> &gt;&gt; ~/.ssh/authorized_keys<br><span class="hljs-built_in">chmod</span> 700 ~/.ssh<br><span class="hljs-built_in">chmod</span> 600 ~/.ssh/authorized_keys<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> -p ~/.ssh<br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... 你的注释&quot;</span> &gt;&gt; ~/.ssh/authorized_keys<br><span class="hljs-built_in">chmod</span> 700 ~/.ssh<br><span class="hljs-built_in">chmod</span> 600 ~/.ssh/authorized_keys<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>🔒 <strong>权限设置非常重要</strong>：权限过宽会导致 SSH 拒绝使用密钥！</p>
 </blockquote>
-<h3><span id="54-%E4%BD%BF%E7%94%A8%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95">5.4 使用密钥登录</span></h3><p>配置好之后，直接连接即可<strong>免密登录</strong>：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="5-4-使用密钥登录"><a href="#5-4-使用密钥登录" class="headerlink" title="5.4 使用密钥登录"></a>5.4 使用密钥登录</h3><p>配置好之后，直接连接即可<strong>免密登录</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 本地&lt;br/&gt;持有私钥<br>    participant Server as 🖥️ 服务器&lt;br/&gt;存有公钥<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 发送随机挑战码<br>    PC-&gt;&gt;PC: ③ 用私钥签名挑战码<br>    PC-&gt;&gt;Server: ④ 返回签名结果<br>    Server-&gt;&gt;Server: ⑤ 用公钥验证签名<br>    Server--&gt;&gt;PC: ⑥ 验证通过，直接登录 ✅<br>    <br>    Note over PC,Server: 🎉 无需输入密码！<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 本地&lt;br/&gt;持有私钥<br>    participant Server as 🖥️ 服务器&lt;br/&gt;存有公钥<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 发送随机挑战码<br>    PC-&gt;&gt;PC: ③ 用私钥签名挑战码<br>    PC-&gt;&gt;Server: ④ 返回签名结果<br>    Server-&gt;&gt;Server: ⑤ 用公钥验证签名<br>    Server--&gt;&gt;PC: ⑥ 验证通过，直接登录 ✅<br>    <br>    Note over PC,Server: 🎉 无需输入密码！<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="6-ssh-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6">6. SSH 配置文件</span></h2><p>频繁连接多个服务器时，每次都输入完整命令很麻烦。SSH 配置文件 <code>~/.ssh/config</code> 可以<strong>用别名代替长命令</strong>。</p>
-<h3><span id="61-%E5%88%9B%E5%BB%BA%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6">6.1 创建配置文件</span></h3><p>在 <code>~/.ssh/</code> 目录下创建 <code>config</code> 文件：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows PowerShell</span><br>New-Item -Path ~\.ssh\config -ItemType File -Force<br><br><span class="hljs-comment"># macOS / Linux</span><br><span class="hljs-built_in">touch</span> ~/.ssh/config<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="6-SSH-配置文件"><a href="#6-SSH-配置文件" class="headerlink" title="6. SSH 配置文件"></a>6. SSH 配置文件</h2><p>频繁连接多个服务器时，每次都输入完整命令很麻烦。SSH 配置文件 <code>~/.ssh/config</code> 可以<strong>用别名代替长命令</strong>。</p>
+<h3 id="6-1-创建配置文件"><a href="#6-1-创建配置文件" class="headerlink" title="6.1 创建配置文件"></a>6.1 创建配置文件</h3><p>在 <code>~/.ssh/</code> 目录下创建 <code>config</code> 文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows PowerShell</span><br>New-Item -Path ~\.ssh\config -ItemType File -Force<br><br><span class="hljs-comment"># macOS / Linux</span><br><span class="hljs-built_in">touch</span> ~/.ssh/config<br></code></pre></td></tr></table></figure>
 
-<h3><span id="62-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">6.2 配置示例</span></h3><p>编辑 <code>~/.ssh/config</code>，填入以下内容：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs plaintext"># 个人云服务器<br>Host my-server<br>    HostName 192.168.1.100<br>    User root<br>    Port 22<br>    IdentityFile ~/.ssh/id_ed25519<br><br># 公司跳板机<br>Host jumpbox<br>    HostName 10.0.0.50<br>    User admin<br>    Port 2222<br>    IdentityFile ~/.ssh/company_key<br><br># GitHub（克隆代码用）<br>Host github.com<br>    HostName github.com<br>    User git<br>    IdentityFile ~/.ssh/id_ed25519<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="6-2-配置示例"><a href="#6-2-配置示例" class="headerlink" title="6.2 配置示例"></a>6.2 配置示例</h3><p>编辑 <code>~/.ssh/config</code>，填入以下内容：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs plaintext"># 个人云服务器<br>Host my-server<br>    HostName 192.168.1.100<br>    User root<br>    Port 22<br>    IdentityFile ~/.ssh/id_ed25519<br><br># 公司跳板机<br>Host jumpbox<br>    HostName 10.0.0.50<br>    User admin<br>    Port 2222<br>    IdentityFile ~/.ssh/company_key<br><br># GitHub（克隆代码用）<br>Host github.com<br>    HostName github.com<br>    User git<br>    IdentityFile ~/.ssh/id_ed25519<br></code></pre></td></tr></table></figure>
 
-<h3><span id="63-%E9%85%8D%E7%BD%AE%E9%A1%B9%E8%AF%B4%E6%98%8E">6.3 配置项说明</span></h3><table>
+<h3 id="6-3-配置项说明"><a href="#6-3-配置项说明" class="headerlink" title="6.3 配置项说明"></a>6.3 配置项说明</h3><table>
 <thead>
 <tr>
 <th>配置项</th>
@@ -718,20 +406,20 @@
 <td><code>~/.ssh/id_ed25519</code></td>
 </tr>
 </tbody></table>
-<h3><span id="64-%E4%BD%BF%E7%94%A8%E5%88%AB%E5%90%8D%E8%BF%9E%E6%8E%A5">6.4 使用别名连接</span></h3><p>配置完成后，直接用别名连接，超级简洁：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 原来</span><br>ssh root@192.168.1.100 -p 22 -i ~/.ssh/id_ed25519<br><br><span class="hljs-comment"># 现在</span><br>ssh my-server<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="6-4-使用别名连接"><a href="#6-4-使用别名连接" class="headerlink" title="6.4 使用别名连接"></a>6.4 使用别名连接</h3><p>配置完成后，直接用别名连接，超级简洁：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 原来</span><br>ssh root@192.168.1.100 -p 22 -i ~/.ssh/id_ed25519<br><br><span class="hljs-comment"># 现在</span><br>ssh my-server<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A["✏️ 输入别名&lt;br/&gt;ssh my-server"] --&gt; B["📋 读取配置&lt;br/&gt;~/.ssh/config"]<br>    B --&gt; C["🔍 解析为&lt;br/&gt;ssh root@192.168.1.100"]<br>    C --&gt; D["🔗 建立连接"]<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style C fill:#2ECC71,color:#fff<br>    style D fill:#E67E22,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[&quot;✏️ 输入别名&lt;br/&gt;ssh my-server&quot;] --&gt; B[&quot;📋 读取配置&lt;br/&gt;~/.ssh/config&quot;]<br>    B --&gt; C[&quot;🔍 解析为&lt;br/&gt;ssh root@192.168.1.100&quot;]<br>    C --&gt; D[&quot;🔗 建立连接&quot;]<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style C fill:#2ECC71,color:#fff<br>    style D fill:#E67E22,color:#fff<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="7-%E5%B8%B8%E7%94%A8%E5%9C%BA%E6%99%AF">7. 常用场景</span></h2><h3><span id="71-%E6%96%87%E4%BB%B6%E4%BC%A0%E8%BE%93scp">7.1 文件传输（SCP）</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 上传文件到服务器</span><br>scp ./myfile.txt root@192.168.1.100:/home/user/<br><br><span class="hljs-comment"># 从服务器下载文件</span><br>scp root@192.168.1.100:/home/user/myfile.txt ./<br><br><span class="hljs-comment"># 上传整个目录</span><br>scp -r ./myfolder root@192.168.1.100:/home/user/<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="7-常用场景"><a href="#7-常用场景" class="headerlink" title="7. 常用场景"></a>7. 常用场景</h2><h3 id="7-1-文件传输（SCP）"><a href="#7-1-文件传输（SCP）" class="headerlink" title="7.1 文件传输（SCP）"></a>7.1 文件传输（SCP）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 上传文件到服务器</span><br>scp ./myfile.txt root@192.168.1.100:/home/user/<br><br><span class="hljs-comment"># 从服务器下载文件</span><br>scp root@192.168.1.100:/home/user/myfile.txt ./<br><br><span class="hljs-comment"># 上传整个目录</span><br>scp -r ./myfolder root@192.168.1.100:/home/user/<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A["📁 本地文件"] --&gt;|"📤 scp 上传"| B["📁 服务器"]<br>    B --&gt;|"📥 scp 下载"| A<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#E67E22,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[&quot;📁 本地文件&quot;] --&gt;|&quot;📤 scp 上传&quot;| B[&quot;📁 服务器&quot;]<br>    B --&gt;|&quot;📥 scp 下载&quot;| A<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#E67E22,color:#fff<br></code></pre></td></tr></table></figure>
 
-<h3><span id="72-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91">7.2 端口转发</span></h3><p>将服务器的端口映射到本地：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 将服务器 3306 端口映射到本机 3306</span><br>ssh -L 3306:localhost:3306 root@192.168.1.100<br><br><span class="hljs-comment"># 将服务器 8080 端口映射到本机 9000</span><br>ssh -L 9000:localhost:8080 my-server<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="7-2-端口转发"><a href="#7-2-端口转发" class="headerlink" title="7.2 端口转发"></a>7.2 端口转发</h3><p>将服务器的端口映射到本地：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 将服务器 3306 端口映射到本机 3306</span><br>ssh -L 3306:localhost:3306 root@192.168.1.100<br><br><span class="hljs-comment"># 将服务器 8080 端口映射到本机 9000</span><br>ssh -L 9000:localhost:8080 my-server<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    subgraph 本地<br>        A["🌐 浏览器&lt;br/&gt;访问 localhost:9000"]<br>    end<br>    subgraph 隧道<br>        B["🔒 SSH 加密通道"]<br>    end<br>    subgraph 远程<br>        C["🖥️ 服务器服务&lt;br/&gt;运行在 8080 端口"]<br>    end<br>    <br>    A &lt;--&gt; B &lt;--&gt; C<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#E74C3C,color:#fff<br>    style C fill:#2ECC71,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    subgraph 本地<br>        A[&quot;🌐 浏览器&lt;br/&gt;访问 localhost:9000&quot;]<br>    end<br>    subgraph 隧道<br>        B[&quot;🔒 SSH 加密通道&quot;]<br>    end<br>    subgraph 远程<br>        C[&quot;🖥️ 服务器服务&lt;br/&gt;运行在 8080 端口&quot;]<br>    end<br>    <br>    A &lt;--&gt; B &lt;--&gt; C<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#E74C3C,color:#fff<br>    style C fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
 
 <p><strong>典型用例</strong>：</p>
 <ul>
@@ -739,15 +427,15 @@
 <li>访问服务器上运行的 Web 服务</li>
 <li>内网穿透，访问公司内部系统</li>
 </ul>
-<h3><span id="73-%E8%BF%9C%E7%A8%8B%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4">7.3 远程执行命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 不进入交互终端，直接执行命令并返回结果</span><br>ssh root@192.168.1.100 <span class="hljs-string">"ls -la /var/log"</span><br><br><span class="hljs-comment"># 执行多条命令</span><br>ssh root@192.168.1.100 <span class="hljs-string">"cd /app &amp;&amp; git pull &amp;&amp; npm run build"</span><br><br><span class="hljs-comment"># 执行需要 sudo 的命令</span><br>ssh root@192.168.1.100 <span class="hljs-string">"sudo systemctl restart nginx"</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="7-3-远程执行命令"><a href="#7-3-远程执行命令" class="headerlink" title="7.3 远程执行命令"></a>7.3 远程执行命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 不进入交互终端，直接执行命令并返回结果</span><br>ssh root@192.168.1.100 <span class="hljs-string">&quot;ls -la /var/log&quot;</span><br><br><span class="hljs-comment"># 执行多条命令</span><br>ssh root@192.168.1.100 <span class="hljs-string">&quot;cd /app &amp;&amp; git pull &amp;&amp; npm run build&quot;</span><br><br><span class="hljs-comment"># 执行需要 sudo 的命令</span><br>ssh root@192.168.1.100 <span class="hljs-string">&quot;sudo systemctl restart nginx&quot;</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="74-vs-code-%E8%BF%9C%E7%A8%8B%E5%BC%80%E5%8F%91">7.4 VS Code 远程开发</span></h3><p>VS Code 的 <strong>Remote - SSH</strong> 插件让你可以直接在远程服务器上编辑代码：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌──────────────────────────────────────────────────┐<br>│  VS Code 操作步骤：                               │<br>│                                                  │<br>│  1. 安装插件: Remote - SSH                        │<br>│     (ms-vscode-remote.remote-ssh)                │<br>│                                                  │<br>│  2. F1 → "Remote-SSH: Connect to Host..."        │<br>│                                                  │<br>│  3. 输入: root@192.168.1.100                     │<br>│                                                  │<br>│  4. 选择服务器上的项目目录                        │<br>│                                                  │<br>│  5. 开始像本地一样开发！                          │<br>└──────────────────────────────────────────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="7-4-VS-Code-远程开发"><a href="#7-4-VS-Code-远程开发" class="headerlink" title="7.4 VS Code 远程开发"></a>7.4 VS Code 远程开发</h3><p>VS Code 的 <strong>Remote - SSH</strong> 插件让你可以直接在远程服务器上编辑代码：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌──────────────────────────────────────────────────┐<br>│  VS Code 操作步骤：                               │<br>│                                                  │<br>│  1. 安装插件: Remote - SSH                        │<br>│     (ms-vscode-remote.remote-ssh)                │<br>│                                                  │<br>│  2. F1 → &quot;Remote-SSH: Connect to Host...&quot;        │<br>│                                                  │<br>│  3. 输入: root@192.168.1.100                     │<br>│                                                  │<br>│  4. 选择服务器上的项目目录                        │<br>│                                                  │<br>│  5. 开始像本地一样开发！                          │<br>└──────────────────────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="8-%E5%AE%89%E5%85%A8%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5">8. 安全最佳实践</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">mindmap<br>  root((SSH 安全))<br>    服务端配置<br>      禁用 root 密码登录<br>      修改默认 22 端口<br>      使用密钥而非密码<br>      配置防火墙白名单<br>      Fail2Ban 防暴力破解<br>    密钥管理<br>      使用 Ed25519 密钥<br>      设置密钥密码短语<br>      定期轮换密钥<br>      不同用途用不同密钥<br>    客户端安全<br>      验证服务器指纹<br>      使用 SSH Config<br>      不在公共电脑保存私钥<br>      启用 known_hosts 哈希<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="8-安全最佳实践"><a href="#8-安全最佳实践" class="headerlink" title="8. 安全最佳实践"></a>8. 安全最佳实践</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">mindmap<br>  root((SSH 安全))<br>    服务端配置<br>      禁用 root 密码登录<br>      修改默认 22 端口<br>      使用密钥而非密码<br>      配置防火墙白名单<br>      Fail2Ban 防暴力破解<br>    密钥管理<br>      使用 Ed25519 密钥<br>      设置密钥密码短语<br>      定期轮换密钥<br>      不同用途用不同密钥<br>    客户端安全<br>      验证服务器指纹<br>      使用 SSH Config<br>      不在公共电脑保存私钥<br>      启用 known_hosts 哈希<br></code></pre></td></tr></table></figure>
 
-<h3><span id="81-%E6%A0%B8%E5%BF%83%E5%BB%BA%E8%AE%AE">8.1 核心建议</span></h3><table>
+<h3 id="8-1-核心建议"><a href="#8-1-核心建议" class="headerlink" title="8.1 核心建议"></a>8.1 核心建议</h3><table>
 <thead>
 <tr>
 <th>建议</th>
@@ -782,7 +470,7 @@
 </tr>
 </tbody></table>
 <hr>
-<h2><span id="9-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5">9. 常见问题排查</span></h2><h3><span id="%E9%97%AE%E9%A2%98-1connection-refused%E8%BF%9E%E6%8E%A5%E8%A2%AB%E6%8B%92%E7%BB%9D">问题 1：Connection refused（连接被拒绝）</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh: connect to host 192.168.1.100 port 22: Connection refused<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="9-常见问题排查"><a href="#9-常见问题排查" class="headerlink" title="9. 常见问题排查"></a>9. 常见问题排查</h2><h3 id="问题-1：Connection-refused（连接被拒绝）"><a href="#问题-1：Connection-refused（连接被拒绝）" class="headerlink" title="问题 1：Connection refused（连接被拒绝）"></a>问题 1：Connection refused（连接被拒绝）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh: connect to host 192.168.1.100 port 22: Connection refused<br></code></pre></td></tr></table></figure>
 
 <p><strong>排查清单</strong>：</p>
 <ul>
@@ -791,7 +479,7 @@
 <li><input disabled="" type="checkbox"> 防火墙是否开放端口？ → <code>sudo ufw status</code></li>
 <li><input disabled="" type="checkbox"> 云服务器安全组是否放行？</li>
 </ul>
-<h3><span id="%E9%97%AE%E9%A2%98-2permission-denied%E6%9D%83%E9%99%90%E4%B8%8D%E8%B6%B3">问题 2：Permission denied（权限不足）</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">root@192.168.1.100: Permission denied (publickey,password)<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="问题-2：Permission-denied（权限不足）"><a href="#问题-2：Permission-denied（权限不足）" class="headerlink" title="问题 2：Permission denied（权限不足）"></a>问题 2：Permission denied（权限不足）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">root@192.168.1.100: Permission denied (publickey,password)<br></code></pre></td></tr></table></figure>
 
 <p><strong>排查清单</strong>：</p>
 <ul>
@@ -800,16 +488,16 @@
 <li><input disabled="" type="checkbox"> 公钥是否正确添加到 <code>~/.ssh/authorized_keys</code>？</li>
 <li><input disabled="" type="checkbox"> 服务器是否允许密钥登录？ → 检查 <code>/etc/ssh/sshd_config</code> 中的 <code>PubkeyAuthentication yes</code></li>
 </ul>
-<h3><span id="%E9%97%AE%E9%A2%98-3warning-remote-host-identification-has-changed">问题 3：WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<br>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!<br>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="问题-3：WARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED"><a href="#问题-3：WARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED" class="headerlink" title="问题 3：WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!"></a>问题 3：WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<br>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!<br>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<br></code></pre></td></tr></table></figure>
 
 <p><strong>原因</strong>：服务器指纹变了（可能重装了系统）。</p>
 <p><strong>解决</strong>：</p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 删除旧指纹记录</span><br>ssh-keygen -R 192.168.1.100<br><br><span class="hljs-comment"># 然后重新连接</span><br>ssh root@192.168.1.100<br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 删除旧指纹记录</span><br>ssh-keygen -R 192.168.1.100<br><br><span class="hljs-comment"># 然后重新连接</span><br>ssh root@192.168.1.100<br></code></pre></td></tr></table></figure>
 
 <blockquote>
 <p>⚠️ 先确认是正常原因（如服务器重装），否则可能是<strong>中间人攻击</strong>！</p>
 </blockquote>
-<h3><span id="%E9%97%AE%E9%A2%98-4connection-timed-out%E8%BF%9E%E6%8E%A5%E8%B6%85%E6%97%B6">问题 4：Connection timed out（连接超时）</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh: connect to host 192.168.1.100 port 22: Connection timed out<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="问题-4：Connection-timed-out（连接超时）"><a href="#问题-4：Connection-timed-out（连接超时）" class="headerlink" title="问题 4：Connection timed out（连接超时）"></a>问题 4：Connection timed out（连接超时）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">ssh: connect to host 192.168.1.100 port 22: Connection timed out<br></code></pre></td></tr></table></figure>
 
 <p><strong>排查清单</strong>：</p>
 <ul>
@@ -819,240 +507,135 @@
 <li><input disabled="" type="checkbox"> 云服务器是否有公网 IP？安全组是否放行？</li>
 </ul>
 <hr>
-<h2><span id="%F0%9F%93%8B-%E9%80%9F%E6%9F%A5%E5%8D%A1%E7%89%87">📋 速查卡片</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    Start["🚀 开始连接服务器"] --&gt; Q1{"是首次使用&lt;br/&gt;或新服务器？"}<br>    <br>    Q1 --&gt;|是| GenKey["🔑 生成密钥&lt;br/&gt;ssh-keygen -t ed25519"]<br>    GenKey --&gt; CopyKey["📋 复制公钥&lt;br/&gt;ssh-copy-id user@host"]<br>    CopyKey --&gt; Connect["🔗 ssh user@host"]<br>    <br>    Q1 --&gt;|否| Q2{"已配置密钥？"}<br>    Q2 --&gt;|是| Connect<br>    Q2 --&gt;|否| Password["🔐 密码登录&lt;br/&gt;ssh user@host"]<br>    <br>    Connect --&gt; Done["✅ 连接成功！"]<br>    Password --&gt; Done<br>    <br>    style Start fill:#2ECC71,color:#fff<br>    style Done fill:#2ECC71,color:#fff<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="📋-速查卡片"><a href="#📋-速查卡片" class="headerlink" title="📋 速查卡片"></a>📋 速查卡片</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    Start[&quot;🚀 开始连接服务器&quot;] --&gt; Q1&#123;&quot;是首次使用&lt;br/&gt;或新服务器？&quot;&#125;<br>    <br>    Q1 --&gt;|是| GenKey[&quot;🔑 生成密钥&lt;br/&gt;ssh-keygen -t ed25519&quot;]<br>    GenKey --&gt; CopyKey[&quot;📋 复制公钥&lt;br/&gt;ssh-copy-id user@host&quot;]<br>    CopyKey --&gt; Connect[&quot;🔗 ssh user@host&quot;]<br>    <br>    Q1 --&gt;|否| Q2&#123;&quot;已配置密钥？&quot;&#125;<br>    Q2 --&gt;|是| Connect<br>    Q2 --&gt;|否| Password[&quot;🔐 密码登录&lt;br/&gt;ssh user@host&quot;]<br>    <br>    Connect --&gt; Done[&quot;✅ 连接成功！&quot;]<br>    Password --&gt; Done<br>    <br>    style Start fill:#2ECC71,color:#fff<br>    style Done fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="%F0%9F%93%9A-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB">📚 常用命令汇总</span></h2><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># ===== 基础连接 =====</span><br>ssh user@host                    <span class="hljs-comment"># 默认端口 22 连接</span><br>ssh user@host -p 2222           <span class="hljs-comment"># 指定端口连接</span><br>ssh -i ~/.ssh/key user@host     <span class="hljs-comment"># 指定私钥连接</span><br><br><span class="hljs-comment"># ===== 密钥管理 =====</span><br>ssh-keygen -t ed25519            <span class="hljs-comment"># 生成 Ed25519 密钥</span><br>ssh-copy-id user@host            <span class="hljs-comment"># 上传公钥到服务器</span><br>ssh-keygen -R host               <span class="hljs-comment"># 删除 known_hosts 中的记录</span><br><br><span class="hljs-comment"># ===== 文件传输 =====</span><br>scp file user@host:/path/        <span class="hljs-comment"># 上传文件</span><br>scp user@host:/path/file ./      <span class="hljs-comment"># 下载文件</span><br>scp -r folder user@host:/path/   <span class="hljs-comment"># 上传目录</span><br><br><span class="hljs-comment"># ===== 端口转发 =====</span><br>ssh -L 8080:localhost:80 host    <span class="hljs-comment"># 本地端口转发</span><br>ssh -R 8080:localhost:80 host    <span class="hljs-comment"># 远程端口转发</span><br><br><span class="hljs-comment"># ===== 调试 =====</span><br>ssh -v user@host                 <span class="hljs-comment"># 详细调试信息</span><br>ssh -vvv user@host               <span class="hljs-comment"># 最详细调试信息</span><br></code></pre></td></tr></tbody></table></figure>
+<h2 id="📚-常用命令汇总"><a href="#📚-常用命令汇总" class="headerlink" title="📚 常用命令汇总"></a>📚 常用命令汇总</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># ===== 基础连接 =====</span><br>ssh user@host                    <span class="hljs-comment"># 默认端口 22 连接</span><br>ssh user@host -p 2222           <span class="hljs-comment"># 指定端口连接</span><br>ssh -i ~/.ssh/key user@host     <span class="hljs-comment"># 指定私钥连接</span><br><br><span class="hljs-comment"># ===== 密钥管理 =====</span><br>ssh-keygen -t ed25519            <span class="hljs-comment"># 生成 Ed25519 密钥</span><br>ssh-copy-id user@host            <span class="hljs-comment"># 上传公钥到服务器</span><br>ssh-keygen -R host               <span class="hljs-comment"># 删除 known_hosts 中的记录</span><br><br><span class="hljs-comment"># ===== 文件传输 =====</span><br>scp file user@host:/path/        <span class="hljs-comment"># 上传文件</span><br>scp user@host:/path/file ./      <span class="hljs-comment"># 下载文件</span><br>scp -r folder user@host:/path/   <span class="hljs-comment"># 上传目录</span><br><br><span class="hljs-comment"># ===== 端口转发 =====</span><br>ssh -L 8080:localhost:80 host    <span class="hljs-comment"># 本地端口转发</span><br>ssh -R 8080:localhost:80 host    <span class="hljs-comment"># 远程端口转发</span><br><br><span class="hljs-comment"># ===== 调试 =====</span><br>ssh -v user@host                 <span class="hljs-comment"># 详细调试信息</span><br>ssh -vvv user@host               <span class="hljs-comment"># 最详细调试信息</span><br></code></pre></td></tr></table></figure>
 
 <hr>
 <blockquote>
 <p>🎉 <strong>恭喜！</strong> 你已经掌握了 SSH 连接服务器的全部基础知识。<br>从密码登录到密钥认证，从基础操作到安全实践，现在你可以自信地管理远程服务器了！</p>
 </blockquote>
 <hr>
-</body></html>
-	</article>
+</article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img class="post-copyright__author_img_front" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="post-copyright__author_name">TT清沫uk</div><div class="post-copyright__author_desc"></div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本文是原创文章，采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh">CC BY-NC-SA 3.0 CN</a>许可协议，完整转载请注明来自<a href="/">TT清沫ukの博客</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Linux/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>Linux<span class="tagsPageCount">2</span></span></a><a class="post-meta__tags" href="/tags/ssh/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>ssh<span class="tagsPageCount">1</span></span></a></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/27/linux-command/"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">🐧Linux命令教程大全-从入门到精通</div></div></a></div><div class="next-post pull-right"><a href="/2026/04/11/%E4%BD%A0%E5%BD%93%E5%83%8F%E9%B8%9F%E9%A3%9E%E5%BE%80%E4%BD%A0%E7%9A%84%E5%B1%B1/"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">在山的尽头，我学会了飞</div></div></a></div></nav><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comment"></i><span> 评论</span></div></div><div class="comment-wrap"><div id="giscus-wrap"></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="description">一个对世界充满好奇的普通人</div><div class="bottom-group"><span class="left"><div class="name">TT清沫uk</div><div class="desc">记录瞬间，分享思考。</div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=45&amp;fromSubId=1&amp;subcmd=all&amp;uin=&lt;去掉尖括号后填上你的QQ号&gt;&amp;website=www.oicqzone.com" title="QQ" heotip="QQ"><i class="solitude  fab fa-qq"></i></a><a class="social-icon" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div></div></div></div><div><div class="card-widget" id="card-widget-calendar"><div class="item-headline"><i class="fas fa-calendar-days"></i><span>日历</span></div><div class="item-content"><div id="aside-calendar" class="aside-cal"><div class="aside-cal__loading">加载中…</div></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="solitude fas fa-bars"></i><span>文章目录</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95"><span class="toc-text">目录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%BB%80%E4%B9%88%E6%98%AF-SSH"><span class="toc-text">1. 什么是 SSH</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SSH-%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">SSH 能做什么？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="toc-text">2. 准备工作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85-SSH-%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="toc-text">3. 安装 SSH 客户端</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-Windows-%E7%B3%BB%E7%BB%9F"><span class="toc-text">3.1 Windows 系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-macOS-%E7%B3%BB%E7%BB%9F"><span class="toc-text">3.2 macOS 系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-Linux-%E7%B3%BB%E7%BB%9F"><span class="toc-text">3.3 Linux 系统</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%9F%BA%E7%A1%80%E8%BF%9E%E6%8E%A5%E2%80%94%E2%80%94%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95"><span class="toc-text">4. 基础连接——密码登录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E6%A0%BC%E5%BC%8F"><span class="toc-text">4.1 基本命令格式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E6%BC%94%E7%A4%BA"><span class="toc-text">4.2 实际操作演示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E9%80%80%E5%87%BA%E8%BF%9E%E6%8E%A5"><span class="toc-text">4.3 退出连接</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E8%BF%9B%E9%98%B6%E8%BF%9E%E6%8E%A5%E2%80%94%E2%80%94%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95"><span class="toc-text">5. 进阶连接——密钥登录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E7%94%9F%E6%88%90-SSH-%E5%AF%86%E9%92%A5%E5%AF%B9"><span class="toc-text">5.1 生成 SSH 密钥对</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%AF%86%E9%92%A5%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E"><span class="toc-text">5.2 密钥文件说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E4%B8%8A%E4%BC%A0%E5%85%AC%E9%92%A5%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">5.3 上传公钥到服务器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9A%E4%BD%BF%E7%94%A8-ssh-copy-id%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-text">方法一：使用 ssh-copy-id（推荐）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E6%89%8B%E5%8A%A8%E5%A4%8D%E5%88%B6"><span class="toc-text">方法二：手动复制</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E4%BD%BF%E7%94%A8%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95"><span class="toc-text">5.4 使用密钥登录</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-SSH-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">6. SSH 配置文件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E5%88%9B%E5%BB%BA%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">6.1 创建配置文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-text">6.2 配置示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-%E9%85%8D%E7%BD%AE%E9%A1%B9%E8%AF%B4%E6%98%8E"><span class="toc-text">6.3 配置项说明</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-%E4%BD%BF%E7%94%A8%E5%88%AB%E5%90%8D%E8%BF%9E%E6%8E%A5"><span class="toc-text">6.4 使用别名连接</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E5%B8%B8%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-text">7. 常用场景</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E6%96%87%E4%BB%B6%E4%BC%A0%E8%BE%93%EF%BC%88SCP%EF%BC%89"><span class="toc-text">7.1 文件传输（SCP）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91"><span class="toc-text">7.2 端口转发</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E8%BF%9C%E7%A8%8B%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4"><span class="toc-text">7.3 远程执行命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-VS-Code-%E8%BF%9C%E7%A8%8B%E5%BC%80%E5%8F%91"><span class="toc-text">7.4 VS Code 远程开发</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E5%AE%89%E5%85%A8%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-text">8. 安全最佳实践</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E6%A0%B8%E5%BF%83%E5%BB%BA%E8%AE%AE"><span class="toc-text">8.1 核心建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5"><span class="toc-text">9. 常见问题排查</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98-1%EF%BC%9AConnection-refused%EF%BC%88%E8%BF%9E%E6%8E%A5%E8%A2%AB%E6%8B%92%E7%BB%9D%EF%BC%89"><span class="toc-text">问题 1：Connection refused（连接被拒绝）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98-2%EF%BC%9APermission-denied%EF%BC%88%E6%9D%83%E9%99%90%E4%B8%8D%E8%B6%B3%EF%BC%89"><span class="toc-text">问题 2：Permission denied（权限不足）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98-3%EF%BC%9AWARNING-REMOTE-HOST-IDENTIFICATION-HAS-CHANGED"><span class="toc-text">问题 3：WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98-4%EF%BC%9AConnection-timed-out%EF%BC%88%E8%BF%9E%E6%8E%A5%E8%B6%85%E6%97%B6%EF%BC%89"><span class="toc-text">问题 4：Connection timed out（连接超时）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%8B-%E9%80%9F%E6%9F%A5%E5%8D%A1%E7%89%87"><span class="toc-text">📋 速查卡片</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%9A-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB"><span class="toc-text">📚 常用命令汇总</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/21/birthday/" title="今天过生日啦!"><div class="thumbnail"><img alt="今天过生日啦!" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/11/21/birthday/" title="今天过生日啦!">今天过生日啦!</span><span class="categories" href="/2026/11/21/birthday/">日常随笔</span></div></a><a class="aside-list-item" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]"><div class="thumbnail"><img alt="mc布吉岛起床空岛外挂客户端大推荐[副获取]" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]">mc布吉岛起床空岛外挂客户端大推荐[副获取]</span><span class="categories" href="/2026/09/26/mcclient/">游戏</span></div></a><a class="aside-list-item" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理"><div class="thumbnail"><img alt="7月8号物理" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理">7月8号物理</span><span class="categories" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/">物理</span></div></a><a class="aside-list-item" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南"><div class="thumbnail"><img alt="💬静态博客评论系统对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南">💬静态博客评论系统对比指南</span><span class="categories" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a><a class="aside-list-item" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南"><div class="thumbnail"><img alt="🌐主流博客框架对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南">🌐主流博客框架对比指南</span><span class="categories" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a></div></div></div></div></main><footer id="footer"><div id="footer_deal"><a class="deal_link" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><div><div class="nolazyload footer_mini_logo" id="footer_mini_logo" title="返回顶部" heotip="返回顶部" data-solitude-action="toTop"><img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="返回顶部"></div></div><a class="deal_link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div><div><div id="st-footer"><div class="footer-group"><h3 class="footer-title">导航</h3><div class="footer-links"><a class="footer-item" href="/archives/" title="归档">归档</a><a class="footer-item" href="/categories/" title="分类">分类</a><a class="footer-item" href="/tags/" title="标签">标签</a><a class="footer-item" href="/friends.html" title="朋友">朋友</a><a class="footer-item" href="/about.html" title="关于">关于</a></div></div></div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2026 By<a class="footer-bar-link" href="/" title="TT清沫uk">TT清沫uk</a></div><div class="beian-group"><div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20266328" title="萌ICP备20266328号" heotip="萌ICP备20266328号"><span class="beian-name">萌ICP备20266328号</span></a></div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div><div class="footer-bar-right"><a class="footer-bar-link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude fas fa-rss"></i></a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" title="License" heotip="License"><i class="solitude fab fa-creative-commons"></i><i class="solitude fab fa-creative-commons-by"></i><i class="solitude fab fa-creative-commons-nc"></i><i class="solitude fab fa-creative-commons-sa"></i></a></div></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><!-- Feature-specific scripts loaded asynchronously--><!-- UI enhancement scripts--><script defer src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><!-- Music player scripts--><script>var meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id';</script><script defer src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js"></script><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
 
-	 
-    <div class="kira-post-copyright">
-        <strong>本文作者：</strong>TT清沫uk<br>
-        <strong>本文链接：</strong><a href="https://ttquk.github.io/2026/06/27/ssh%E5%AE%9E%E6%93%8D/" title="https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;ssh实操&#x2F;" target="_blank" rel="noopener">https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;ssh实操&#x2F;</a><br>
-        
-            <strong>版权声明：</strong>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" target="_blank">CC BY-NC-SA 3.0 CN</a> 协议进行许可
-        
-    </div>
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><script src="/js/sidebar-extra.js" defer></script><div class="js-pjax"><script>(()=>{
+    const getGiscusTheme = theme => {
+        return theme === 'dark' ? 'dark' : 'light'
+    }
 
-  
-	<div class="kira-post-nav">
-		<nav class="post-nav">
-			                      
-			<!-- 先找到与当前文字相同的目录 -->
-			   
-			<!-- 在找到当前文章所在的 index -->
-			       
-			<!-- 下一篇文章 -->
-			<div class="new">
-				<span>下一章</span>
-				<a href="/2026/06/27/linux-command/"> 🐧Linux命令教程大全-从入门到精通</a>
-			</div>
-			                  
-		</nav>
-	</div>
-	
-	<div class="kira-post-meta kira-rainbow">
-		
-			<a class="kirafont icon-container-fill -link" href="/categories/Linux/">Linux</a>
-		
-		
-			<a class="kirafont icon-tag-fill -none-link" href="/tags/Linux/" rel="tag">Linux</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/ssh/" rel="tag">ssh</a>
-		
-	</div>
-	
-	<div class="kira-post-footer">
-		
+    const loadGiscus = () => {
+        const config = Object.assign({
+            src: 'https://giscus.app/client.js',
+            'data-repo': 'TTquk/comments',
+            'data-repo-id': 'R_kgDORzOO3A',
+            'data-category-id': 'DIC_kwDORzOO3M4C5ejm',
+            'data-mapping': 'pathname',
+            'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+            'data-reactions-enabled': '1',
+            crossorigin: 'anonymous',
+            async: true
+        },{"data-lang":"zh-CN","data-mapping":"pathname","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-loading":"lazy"})
 
-		
-	<div class="giscus"></div>
-  
-    <script src="https://giscus.app/client.js"
-      data-repo="TTquk/comments"
-      data-repo-id="R_kgDORzOO3A"
-      data-category="Announcements"
-      data-category-id="DIC_kwDORzOO3M4C5ejm"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="zh-CN"
-      data-loading="lazy"
-      crossorigin="anonymous"
-      async  
-    ></script>
-  
+        const ele = document.createElement('script')
+        for (let key in config) {
+            ele.setAttribute(key, config[key])
+        }
+        document.getElementById('giscus-wrap').appendChild(ele)
+    }
 
-	</div>
-	
-</div>
+    const changeGiscusTheme = theme => {
+        const sendMessage = message => {
+            const iframe = document.querySelector('iframe.giscus-frame')
+            if (!iframe) return
+            iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+        }
 
-				</div>
-			</div>
-			<div class="kira-right-column">
-	<div class="kira-search" id="kira-search" data-index="/search.json">
-		<button
-			class="kira-search-toggle"
-			type="button"
-			aria-label="站内搜索"
-			title="站内搜索（Ctrl + K）"
-		>
-			<i class="kirafont icon-search"></i>
-		</button>
-		<div
-			class="kira-search-panel"
-			role="dialog"
-			aria-label="站内搜索"
-			aria-hidden="true"
-		>
-			<div class="kira-search-box">
-				<i class="kirafont icon-search"></i>
-				<input
-					class="kira-search-input"
-					type="text"
-					placeholder="搜索文章标题或内容…"
-					autocomplete="off"
-					autocorrect="off"
-					spellcheck="false"
-					enterkeyhint="search"
-					aria-label="搜索关键词"
-				/>
-				<button class="kira-search-close" type="button" aria-label="关闭搜索">
-					<i class="kirafont icon-close"></i>
-				</button>
-			</div>
-			<div class="kira-search-status" id="kira-search-status"></div>
-			<div class="kira-search-results" id="kira-search-results"></div>
-		</div>
-	</div>
-	<div class="kira-theme">
-		<button
-			class="kira-theme-toggle"
-			type="button"
-			aria-label="切换深色模式"
-			title="切换深色 / 浅色（Ctrl + J）"
-		>
-			<svg class="kira-theme-icon kira-theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="12" cy="12" r="4.2" />
-				<path
-					d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"
-				/>
-			</svg>
-			<svg class="kira-theme-icon kira-theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M20.6 14.4A8.7 8.7 0 0 1 9.6 3.4a8.7 8.7 0 1 0 11 11z" />
-			</svg>
-		</button>
-	</div>
-	<a onclick="document.querySelector('#kira-top-header').scrollIntoView({behavior: 'smooth'});" class="kira-backtotop" aria-label="回到顶部" title="回到顶部">
-		<button class="mdui-fab mdui-ripple">
-			<i class="kirafont icon-caret-up"></i>
-		</button>
-	</a>
-</div>
+        sendMessage({
+            setConfig: {
+                theme: getGiscusTheme(theme)
+            }
+        });
+    }
 
-		</div>
-		<!-- 全局音乐播放器 -->
-		<meting-js
-			server="netease"
-			type="playlist"
-			id="18163366752"
-			fixed="true"
-			autoplay="false"
-			theme="#ad7a86"
-			loop="all"
-			order="list"
-			preload="auto"
-			mutex="true"
-			listmaxheight="340px"
-			api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r">
-		</meting-js>
-		<script>
-		// 播放器状态持久化 - 刷新/跳转页面后恢复播放进度
-		(function() {
-			var STORAGE_KEY = 'kira-aplayer-state';
+    Solitude.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
 
-			function saveState() {
-				var meting = document.querySelector('meting-js');
-				var ap = meting ? meting.aplayer : null;
-				if (ap && ap.list) {
-					try {
-						localStorage.setItem(STORAGE_KEY, JSON.stringify({
-							index: ap.list.index,
-							time: ap.audio ? ap.audio.currentTime : 0,
-							volume: ap.volume()
-						}));
-					} catch(e) {}
-				}
-			}
+    if ('Giscus' === 'Giscus' || !true) {
+        if (true) {
+            const giscusWrap = document.getElementById('giscus-wrap')
+            if (giscusWrap) {
+                Solitude.loadComment(giscusWrap, loadGiscus)
+            }
+        } else {
+            loadGiscus()
+        }
+    } else {
+        window.loadTwoComment = loadGiscus
+    }
+})()</script></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
 
-			function restoreState() {
-				var saved;
-				try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-				if (!saved) return;
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
 
-				var timer = setInterval(function() {
-					var meting = document.querySelector('meting-js');
-					var ap = meting ? meting.aplayer : null;
-					if (ap && ap.list && ap.list.audios && ap.list.audios.length > 0) {
-						clearInterval(timer);
+    Solitude.pjax = instance;
 
-						try {
-							if (saved.volume !== undefined) ap.volume(saved.volume, true);
-							if (saved.index !== undefined && saved.index < ap.list.audios.length && saved.index !== ap.list.index) {
-								ap.list.switch(saved.index);
-							}
-							if (saved.time > 1) {
-								var seek = setInterval(function() {
-									if (ap.audio && ap.audio.readyState >= 2) {
-										clearInterval(seek);
-										ap.seek(saved.time);
-										ap.play();
-									}
-								}, 200);
-							} else if (saved.index > 0) {
-								setTimeout(function() { ap.play(); }, 500);
-							}
-						} catch(e) {}
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
 
-						localStorage.removeItem(STORAGE_KEY);
-					}
-				}, 500);
-			}
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
 
-			// 1. 页面关闭/跳转前保存状态
-			window.addEventListener('beforeunload', saveState);
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
 
-			// 2. 页面切换到后台时也保存（兼容性更好）
-			document.addEventListener('visibilitychange', function() {
-				if (document.hidden) saveState();
-			});
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
 
-			// 3. 页面从 BFCache 恢复时（前进/后退），无需执行脚本，但音频可能已暂停
-			window.addEventListener('pageshow', function(e) {
-				if (e.persisted) {
-					// 页面从 BFCache 恢复，JS 状态保留了，但 audio 元素可能暂停了
-					setTimeout(function() {
-						var ap = document.querySelector('meting-js')?.aplayer;
-						if (ap && ap.audio && ap.audio.paused) ap.play();
-					}, 500);
-				}
-			});
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
 
-			// 4. 页面加载后恢复状态
-			if (document.readyState === 'complete') restoreState();
-			else window.addEventListener('load', restoreState);
+    })
 
-			// 5. 定期保存（兜底：页面被意外关闭时至少有一些进度被保存）
-			setInterval(saveState, 30000);
-		})();
-		</script>
-	</body>
-</html>
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><div><div class="needEndHide" id="nav-music" data-solitude-action="handleMusicClick" data-solitude-event="true"><div id="nav-music-hoverTips"><button class="music-control-btn" id="music-prev" type="button" title="切换到上一首" aria-label="切换到上一首" data-solitude-action="musicSkipBack" data-solitude-stop="true"><i class="fas fa-backward-step"></i></button><button class="music-control-btn" id="music-pause" type="button" title="暂停音乐" aria-label="暂停音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-pause"></i></button><button class="music-control-btn" id="music-play" type="button" title="播放音乐" aria-label="播放音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-play"></i></button><button class="music-control-btn" id="music-next" type="button" title="切换到下一首" aria-label="切换到下一首" data-solitude-action="musicSkipForward" data-solitude-stop="true"><i class="fas fa-forward-step"></i></button></div><meting-js id="3778678" server="netease" type="playlist" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random" volume="0.5"></meting-js></div></div></body></html>

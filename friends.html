@@ -1,797 +1,308 @@
-<!DOCTYPE html>
-<html 
-	lang="zh-CN">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<script>
-			// 尽早确定配色，避免刷新时先亮后暗的闪烁
-			(function () {
-				var scheme;
-				try {
-					var saved = localStorage.getItem('kira-color-scheme');
-					if (saved === 'dark' || saved === 'light') scheme = saved;
-				} catch (e) {}
-				if (!scheme) {
-					scheme =
-						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
-				}
-				document.documentElement.setAttribute('data-theme', scheme);
-			})();
-		</script>
-		
-		<meta name="description" content="欢迎加友链！！！这是我的分网站，由GitHub page托管，主网站为ttquk.netlify.app,内容同步更新名称:
-1TT清沫uk
-地址:
-1https://ttquk.netlify.app
-头像:
-1https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD" />
-		
-		
-		<meta name="keywords" content="博客, 技术, 物理, 读书笔记, 网络安全" />
-		
-		
-<link rel="stylesheet" href="/css/layout.css">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的朋友 | TT清沫ukの博客</title><noscript>开启 JavaScript 后才能访问本站</noscript><link rel="icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://ttquk.github.io/friends.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css"><!-- Feature-specific CSS--><!-- aplayer--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css"><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="我的朋友">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的朋友">
+<meta property="og:url" content="https://ttquk.github.io/friends.html">
+<meta property="og:site_name" content="TT清沫ukの博客">
+<meta property="og:description" content="我的朋友">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ttquk.github.io/image/solitude-cover.svg">
+<meta property="article:published_time" content="2026-11-29T07:05:17.901Z">
+<meta property="article:modified_time" content="2026-11-29T07:05:17.901Z">
+<meta property="article:author" content="TT清沫uk">
+<meta property="article:tag" content="博客">
+<meta property="article:tag" content="技术">
+<meta property="article:tag" content="物理">
+<meta property="article:tag" content="读书笔记">
+<meta property="article:tag" content="网络安全">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ttquk.github.io/image/solitude-cover.svg"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="TT清沫ukの博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="apple-touch-icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><link rel="stylesheet" href="/css/solitude-custom.css"><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
 
-		
-		<title> 我的朋友 -  TT清沫ukの博客</title>
-		<!-- <link rel="stylesheet" href="https://unpkg.com/mdui@1.0.2/dist/css/mdui.min.css" /> -->
-		<!-- <script src="https://unpkg.com/mdui@1.0.2/dist/js/mdui.min.js"></script> -->
-		
-<link rel="stylesheet" href="/lib/mdui/mdui.min.css">
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
 
-		
-<script src="/lib/mdui/mdui.min.js"></script>
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
 
-		<!-- lazyload -->
-		
-<script src="/lib/lazysizes.js"></script>
+                if (name && keyObj[name]) return
 
-		<!-- smooth-scrolling -->
-		
-<script src="/lib/smooth-scrolling.js"></script>
-
-		<!-- highlight -->
-		
-<link rel="stylesheet" href="/lib/highlight/atom-one-dark.min.css">
-
-		
-<script src="/lib/highlight/highlight.min.js"></script>
-
-		<!-- 预置 kiraicon -->
-		
-<script src="/js/kira-theme.js"></script>
-
-		
-<link rel="stylesheet" href="/lib/iconfont/iconfont.css">
-
-		
-			<link rel="stylesheet" href="//at.alicdn.com/t/c/font_5201753_9ry2opdwhy.css" crossorigin />
-		
-		<link
-			rel="shortcut icon"
-			href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			type="image/png"
-		/>
-		
-<link rel="stylesheet" href="/deps/css/APlayer.min.css">
-
-		
-			
-				
-<link rel="stylesheet" href="/style.css">
-
-			
-		
-		
-<script src="/deps/js/APlayer.min.js"></script>
-<script src="/deps/js/Meting.min.js"></script>
-
-		
-<script src="/js/kira-search.js"></script>
-
-	<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
-</head>
-
-	<body>
-		<div
-			class="kira-background"
-			style="background-image: url('https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg')"
-		></div>
-		<div class="kira-header">
-    <a
-        class="kira-drawer-button mdui-ripple"
-        title="导航栏"
-        onclick="document.querySelector('.kira-sidebar-modal').classList.add('show');document.querySelector('.kira-sidebar#sidebar').classList.add('show');"
-    >
-        <i class="kirafont icon-menu"></i>
-    </a>
-    <a href="/" title="TT清沫ukの博客">
-        <img
-			src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			alt="TT清沫uk"
-		/>
-    </a>
-</div>
-		<div class="kira-body">
-			<div class="kira-sidebar" id="sidebar">
-	<div class="kira-avatar mdui-ripple">
-		<a target="_blank" rel="noopener" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" title="TT清沫uk">
-			<img
-				src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-				alt="TT清沫uk"
-			/>
-		</a>
-	</div>
-	<div class="kira-count">
-		<div><span>文章</span>14</div>
-		<div><span>标签</span>30</div>
-		<div><span>分类</span>8</div>
-	</div>
-	<div class="kira-list">
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/"
-			title="回到首页"
-		>
-			<i
-				class="kirafont
-					
-						icon-home
-					"
-			></i>
-			<div class="kira-list-item-content">
-				回到首页
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/archive.html"
-			title="文章归档"
-		>
-			<i
-				class="kirafont
-					
-						icon-container
-					"
-			></i>
-			<div class="kira-list-item-content">
-				文章归档
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/about.html"
-			title="关于本人"
-		>
-			<i
-				class="kirafont
-					
-						icon-user
-					"
-			></i>
-			<div class="kira-list-item-content">
-				关于本人
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple true"
-			href="/friends.html"
-			title="我的朋友"
-		>
-			<i
-				class="kirafont
-					
-						icon-team
-					"
-			></i>
-			<div class="kira-list-item-content">
-				我的朋友
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			target="_blank" rel="noopener" href="https://www.travellings.cn/go.html"
-			title="开往"
-		>
-			<i
-				class="kirafont
-					
-						icon-huoche
-					"
-			></i>
-			<div class="kira-list-item-content">
-				开往
-			</div>
-		</a>
-		
-	</div>
-	<aside id="kira-sidebar">
-		
-			<div class="kira-widget-wrap">
-	<div class="kira-widget kira-social">
-		
-			<a
-				class="mdui-ripple"
-				href="tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com"
-				target="_blank"
-				mdui-tooltip="{content: 'QQ'}"
-				style="color: rgb(49, 174, 255); background-color: rgba(49, 174, 255, .1);"
-			>
-				<i
-					class="kirafont
-					
-						icon-QQ
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://space.bilibili.com/3546738451286034"
-				target="_blank"
-				mdui-tooltip="{content: '哔哩哔哩'}"
-				style="color: rgb(231, 106, 141); background-color: rgba(231, 106, 141, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-bilibili
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://github.com/TTquk/"
-				target="_blank"
-				mdui-tooltip="{content: 'GitHub'}"
-				style="color: rgb(25, 23, 23); background-color: rgba(25, 23, 23, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-github
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://gitee.com/<你的gitee id>"
-				target="_blank"
-				mdui-tooltip="{content: 'Gitee'}"
-				style="color: rgb(165, 15, 15); background-color: rgba(165, 15, 15, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-gitee
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="/atom.xml"
-				target="_blank"
-				mdui-tooltip="{content: 'RSS'}"
-				style="color: rgb(242, 101, 34); background-color: rgba(242, 101, 34, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-rss
-					"
-				></i>
-			</a>
-		
-	</div>
-</div>
-
-		
-			
-  <div class="kira-widget-wrap">
-    <h3 class="kira-widget-title">分类</h3>
-    <div class="kira-widget">
-      <ul class="category-list">
-        
-        
-
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/Linux/">
-              Linux
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/博客/">
-              博客
-            </a>
-            <span class="category-list-count">3</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/日常随笔/">
-              日常随笔
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/游戏/">
-              游戏
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/物理/">
-              物理
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/社会心理/">
-              社会心理
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/网络安全/">
-              网络安全
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/读书笔记/">
-              读书笔记
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-      </ul>
-    </div>
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":true,"path":"/search.xml"},"runtime":"2026-03-28 00:00:00","lazyload":{"enable":false,"error":"/img/error_load.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":19,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链…","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/03/29/2/","2026/03/29/1/","2026/04/08/4月8号/","2026/07/08/7月8号物理/","2026/11/21/birthday/","2026/03/28/hello-world/","2026/06/27/linux-command/","2026/06/27/ssh实操/","2026/04/06/内卷现象背后的社会心理机制/","2026/09/26/mcclient/","2026/04/11/你当像鸟飞往你的山/","2026/04/06/社交媒体时代点赞为何带来满足感/","2026/06/27/评论系统对比指南/","2026/06/27/博客框架对比指南/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":true,"music":true,"right_menu":false,"translate":false,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已开启，请遵守 GPL 协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中…"}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":["今天也要元气满满","慢慢来，比较快","愿你被这个世界温柔以待"],"witty_comment":{"prefix":"好久不见，","back":"欢迎回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":null,"right_menu":false,"translate":false,"lure":false,"expire":false}</template><template id="config-diff">{"is_post":false,"is_page":true,"is_home":false,"page":"links","toc":false,"comment":true,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
+</head><body id="body" data-type="links"><div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">探索感兴趣的内容</div></div><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/09/"><span class="date">2026/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/07/"><span class="date">2026/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/06/"><span class="date">2026/06</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/04/"><span class="date">2026/04</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/03/"><span class="date">2026/03</span><div class="count-group"><span class="count">3</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">14</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="侧边栏显示" heotip="侧边栏显示"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div><div class="console-btn-item" id="consoleMusic" data-solitude-action="musicToggle"><span class="music-switch" title="音乐开关" heotip="音乐开关"><i class="solitude fas fa-compact-disc"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">14</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">TT清沫ukの博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">我的朋友</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="travellings_button"><a class="site-page" target="_blank" rel="noopener" href="https://www.travellings.cn/go.html" title="开往" heotip="开往"><i class="solitude fas fa-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-console"><a class="console_switchbutton" data-solitude-action="toggleConsole" data-solitude-prevent="true" title="中控台" heotip="中控台" href="javascript:void(0);"><label><i class="left"></i><i class="center"></i><i class="right"></i></label></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav></header>
+<section class="home-hero" aria-label="页面横幅">
+  <div class="home-hero__inner">
+    <p class="home-hero__hello">WELCOME TO MY BLOG</p>
+    <p class="home-hero__title">我的朋友</p>
+    <p class="home-hero__subtitle">隔壁串门永远是件开心的事。</p>
   </div>
+</section><main class="layout" id="content-inner"><div id="page"><div class="flink article-container"><h2>朋友们 (19)</h2><div class="flink-desc">欢迎交换友链，隔壁串门永远是件开心的事～</div><div class="flink-list"><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.olinl.com" title="顾拾柒"><img class="flink-avatar cf-friends-avatar" alt="顾拾柒" src="https://q2.qlogo.cn/headimg_dl?dst_uin=9892214&amp;spec=0"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">顾拾柒</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://090909.top" title="他说"><img class="flink-avatar cf-friends-avatar" alt="他说" src="https://090909.top/assets/images/logo.ico"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">他说</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.cuteleaf.cn" title="夏夜流萤"><img class="flink-avatar cf-friends-avatar" alt="夏夜流萤" src="https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">夏夜流萤</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://xinyang-gao.github.io" title="高新炀"><img class="flink-avatar cf-friends-avatar" alt="高新炀" src="https://xinyang-gao.github.io/assets/avatar.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">高新炀</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://gcweb.cc" title="gc的小站"><img class="flink-avatar cf-friends-avatar" alt="gc的小站" src="https://www.gcweb.cc/static/img/pig.jpg"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">gc的小站</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://cynosura.one/" title="赤茶"><img class="flink-avatar cf-friends-avatar" alt="赤茶" src="https://cynosura.one/_astro/profile-avatar.C65s8z-Z_Z2lHCL7.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">赤茶</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://www.timochan.cn/" title="timochan"><img class="flink-avatar cf-friends-avatar" alt="timochan" src="https://www.timochan.cn/api/objects/icon/9s6tbcvax674yv2m88.jpg"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">timochan</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://www.azusemisa.top" title="Azusemisa"><img class="flink-avatar cf-friends-avatar" alt="Azusemisa" src="https://azusemisa.top/img/avatar.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">Azusemisa</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://xfcnl.github.io/" title="xf_blog"><img class="flink-avatar cf-friends-avatar" alt="xf_blog" src="https://cdn.jsdelivr.net/gh/xfcnl/xfcnl.github.io@main/image/MEITU_20260128_220225596.jpg"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">xf_blog</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.xiaofengqwq.com" title="Welcome to - 小枫_QWQ的Blog"><img class="flink-avatar cf-friends-avatar" alt="Welcome to - 小枫_QWQ的Blog" src="https://q.qlogo.cn/headimg_dl?dst_uin=1432777209&amp;spec=640&amp;img_type=jpg"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">Welcome to - 小枫_QWQ的Blog</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://markxu.icu" title="Mark 的自留地"><img class="flink-avatar cf-friends-avatar" alt="Mark 的自留地" src="https://markxu.icu/images/IMG_1766.JPG"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">Mark 的自留地</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://owo.cab/" title="zhxycn"><img class="flink-avatar cf-friends-avatar" alt="zhxycn" src="https://static.owo.cab/avatar.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">zhxycn</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://seasir.top/" title="Hyde"><img class="flink-avatar cf-friends-avatar" alt="Hyde" src="https://seasir.top/assets/avatar.avif"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">Hyde</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.yhx1415926.top" title="可爱のElaina"><img class="flink-avatar cf-friends-avatar" alt="可爱のElaina" src="https://blog.yhx1415926.top/assets/music/cover/cover.jpeg"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">可爱のElaina</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://rinx.nz" title="凛星RinStel"><img class="flink-avatar cf-friends-avatar" alt="凛星RinStel" src="https://rinx.nz/images/avatar_comp.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">凛星RinStel</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.b84f2246.top/" title="B84F2246 的节点"><img class="flink-avatar cf-friends-avatar" alt="B84F2246 的节点" src="https://assets.b84f2246.top/img/avatar.avif"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">B84F2246 的节点</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://www.jerry-nis.top" title="JerryLife"><img class="flink-avatar cf-friends-avatar" alt="JerryLife" src="https://img.jerry-nis.top/d8703c5c-4c4a-49cc-bd94-3363c9eda2d8.png"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">JerryLife</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://blog.oopss.top" title="Brandon's Blog"><img class="flink-avatar cf-friends-avatar" alt="Brandon's Blog" src="https://jsd.oopss.top/npm/br-blog@1.0.11/img/icon.webp"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">Brandon's Blog</span><span class="flink-item-desc" title=""></span></div></a></div><div class="flink-list-item"><a class="cf-friends-link" target="_blank" rel="noopener" href="https://kslinmeng.cn/" title="linmeng'blog"><img class="flink-avatar cf-friends-avatar" alt="linmeng'blog" src="https://cdn.kslinmeng.cn/gh/tanf/my-photos@main/new-windows1/20260901222623983.png"/><div class="flink-item-info"><span class="flink-item-name cf-friends-name">linmeng'blog</span><span class="flink-item-desc" title=""></span></div></a></div></div><h2 id="欢迎交换友链"><a href="#欢迎交换友链" class="headerlink" title="欢迎交换友链"></a>欢迎交换友链</h2><p>隔壁串门永远是件开心的事～如果喜欢这里，欢迎留言或按下面的格式申请。</p>
+<h3 id="本站信息"><a href="#本站信息" class="headerlink" title="本站信息"></a>本站信息</h3><ul>
+<li><strong>名称</strong>：TT清沫uk</li>
+<li><strong>地址</strong>：<a href="https://ttquk.github.io/">https://ttquk.github.io</a></li>
+<li><strong>头像</strong>：<a target="_blank" rel="noopener" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3</a></li>
+<li><strong>简介</strong>：TT清沫ukの博客</li>
+</ul>
+<blockquote>
+<p>GitHub Pages 为分站，主站 ttquk.netlify.app 内容同步更新。</p>
+</blockquote>
+<h3 id="申请格式"><a href="#申请格式" class="headerlink" title="申请格式"></a>申请格式</h3><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">你的站名</span><br><span class="hljs-attr">url:</span> <span class="hljs-string">https://example.com</span><br><span class="hljs-attr">avatar:</span> <span class="hljs-string">https://example.com/avatar.png</span><br><span class="hljs-attr">descr:</span> <span class="hljs-string">一句话介绍</span><br></code></pre></td></tr></table></figure>
 
-		
-			
-	<div class="kira-widget-wrap">
-		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
-			<a href="/tags/CC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">CC攻击</a> <a href="/tags/DDoS/" style="font-size: 10px;">DDoS</a> <a href="/tags/Hexo/" style="font-size: 20px;">Hexo</a> <a href="/tags/Kali/" style="font-size: 20px;">Kali</a> <a href="/tags/Linux/" style="font-size: 20px;">Linux</a> <a href="/tags/MC/" style="font-size: 20px;">MC</a> <a href="/tags/Shell/" style="font-size: 10px;">Shell</a> <a href="/tags/ssh/" style="font-size: 10px;">ssh</a> <a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 10px;">入门</a> <a href="/tags/%E5%86%85%E5%8D%B7/" style="font-size: 10px;">内卷</a> <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="font-size: 20px;">博客</a> <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/" style="font-size: 10px;">命令行</a> <a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/" style="font-size: 10px;">基础教程</a> <a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/" style="font-size: 10px;">多巴胺</a> <a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/" style="font-size: 10px;">客户端</a> <a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/" style="font-size: 10px;">心理学</a> <a href="/tags/%E6%88%90%E9%95%BF/" style="font-size: 10px;">成长</a> <a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/" style="font-size: 10px;">我的世界</a> <a href="/tags/%E6%95%99%E8%82%B2/" style="font-size: 10px;">教育</a> <a href="/tags/%E7%82%B9%E8%B5%9E/" style="font-size: 10px;">点赞</a> <a href="/tags/%E7%89%A9%E7%90%86/" style="font-size: 10px;">物理</a> <a href="/tags/%E7%94%9F%E6%97%A5/" style="font-size: 10px;">生日</a> <a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/" style="font-size: 10px;">社交媒体</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/" style="font-size: 10px;">社会工程学</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/" style="font-size: 10px;">社会比较</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 10px;">考试</a> <a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/" style="font-size: 10px;">评论系统</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">读书</a> <a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">钓鱼攻击</a> <a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/" style="font-size: 10px;">静态网站</a>
-		</div>
-		
-	</div>
+</div><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comment"></i><span> 评论</span></div></div><div class="comment-wrap"><div id="giscus-wrap"></div></div></div></div><div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="description">一个对世界充满好奇的普通人</div><div class="bottom-group"><span class="left"><div class="name">TT清沫uk</div><div class="desc">记录瞬间，分享思考。</div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=45&amp;fromSubId=1&amp;subcmd=all&amp;uin=&lt;去掉尖括号后填上你的QQ号&gt;&amp;website=www.oicqzone.com" title="QQ" heotip="QQ"><i class="solitude  fab fa-qq"></i></a><a class="social-icon" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div></div></div></div><div><div class="card-widget" id="card-widget-calendar"><div class="item-headline"><i class="fas fa-calendar-days"></i><span>日历</span></div><div class="item-content"><div id="aside-calendar" class="aside-cal"><div class="aside-cal__loading">加载中…</div></div></div></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/21/birthday/" title="今天过生日啦!"><div class="thumbnail"><img alt="今天过生日啦!" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/11/21/birthday/" title="今天过生日啦!">今天过生日啦!</span><span class="categories" href="/2026/11/21/birthday/">日常随笔</span></div></a><a class="aside-list-item" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]"><div class="thumbnail"><img alt="mc布吉岛起床空岛外挂客户端大推荐[副获取]" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]">mc布吉岛起床空岛外挂客户端大推荐[副获取]</span><span class="categories" href="/2026/09/26/mcclient/">游戏</span></div></a><a class="aside-list-item" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理"><div class="thumbnail"><img alt="7月8号物理" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理">7月8号物理</span><span class="categories" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/">物理</span></div></a><a class="aside-list-item" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南"><div class="thumbnail"><img alt="💬静态博客评论系统对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南">💬静态博客评论系统对比指南</span><span class="categories" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a><a class="aside-list-item" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南"><div class="thumbnail"><img alt="🌐主流博客框架对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南">🌐主流博客框架对比指南</span><span class="categories" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a></div></div><div class="card-widget card-tags card-archives card-webinfo card-allinfo"><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div><span id="more-tags-btn" data-solitude-action="openAllTags">查看全部</span><hr><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章总数：</div><div class="item-count">14</div></div><div class="webinfo-item"><div class="item-name">建站天数：</div><div class="item-count" id="runtimeshow"></div></div><div class="webinfo-item"><div class="item-name">最后更新：</div><time class="item-count" datetime="2026-11-29T08:58:15.905Z"></time></div></div></div></div></div></div></main><footer id="footer"><div id="footer_deal"><a class="deal_link" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><div><div class="nolazyload footer_mini_logo" id="footer_mini_logo" title="返回顶部" heotip="返回顶部" data-solitude-action="toTop"><img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="返回顶部"></div></div><a class="deal_link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div><div><div id="st-footer"><div class="footer-group"><h3 class="footer-title">导航</h3><div class="footer-links"><a class="footer-item" href="/archives/" title="归档">归档</a><a class="footer-item" href="/categories/" title="分类">分类</a><a class="footer-item" href="/tags/" title="标签">标签</a><a class="footer-item" href="/friends.html" title="朋友">朋友</a><a class="footer-item" href="/about.html" title="关于">关于</a></div></div></div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2026 By<a class="footer-bar-link" href="/" title="TT清沫uk">TT清沫uk</a></div><div class="beian-group"><div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20266328" title="萌ICP备20266328号" heotip="萌ICP备20266328号"><span class="beian-name">萌ICP备20266328号</span></a></div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div><div class="footer-bar-right"><a class="footer-bar-link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude fas fa-rss"></i></a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" title="License" heotip="License"><i class="solitude fab fa-creative-commons"></i><i class="solitude fab fa-creative-commons-by"></i><i class="solitude fab fa-creative-commons-nc"></i><i class="solitude fab fa-creative-commons-sa"></i></a></div></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><!-- Feature-specific scripts loaded asynchronously--><!-- UI enhancement scripts--><script defer src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><!-- Music player scripts--><script>var meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id';</script><script defer src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js"></script><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
 
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><script src="/js/sidebar-extra.js" defer></script><div class="js-pjax"><script>(()=>{
+    const getGiscusTheme = theme => {
+        return theme === 'dark' ? 'dark' : 'light'
+    }
 
-		
-			
-	<div class="kira-widget-wrap">
-		<h3 class="kira-widget-title">
-			文章归档
-		</h3>
-		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">14</span></li></ul>
-		</div>
-	</div>
+    const loadGiscus = () => {
+        const config = Object.assign({
+            src: 'https://giscus.app/client.js',
+            'data-repo': 'TTquk/comments',
+            'data-repo-id': 'R_kgDORzOO3A',
+            'data-category-id': 'DIC_kwDORzOO3M4C5ejm',
+            'data-mapping': 'pathname',
+            'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+            'data-reactions-enabled': '1',
+            crossorigin: 'anonymous',
+            async: true
+        },{"data-lang":"zh-CN","data-mapping":"pathname","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-loading":"lazy"})
 
+        const ele = document.createElement('script')
+        for (let key in config) {
+            ele.setAttribute(key, config[key])
+        }
+        document.getElementById('giscus-wrap').appendChild(ele)
+    }
 
-		
-	</aside>
-	<div class="kira-copyright">
-		&copy; 2026
-		<a href="/">TT清沫uk</a>
-		Powered by <a href="http://hexo.io/" target="_blank">Hexo</a> &
-		<a href="https://github.com/ch1ny/kira-hexo/" target="_blank">Kira-Hexo</a>
-		<br />
-		
-		<a href="https://icp.gov.moe/?keyword=20266328" target="_blank">萌ICP备20266328号</a>
-	</div>
-</div>
-<div
-	class="kira-sidebar-modal"
-	id="sidebar-modal"
-	onclick="(function(self) {
-		self.classList.remove('show');
-		document.querySelector('.kira-sidebar.show#sidebar').classList.remove('show');
-	})(this)"
-></div>
-			<div class="kira-content">
-				<div id="kira-top-header"></div>
-				<div class="kira-main-content">
-					<div class="kira-post">
-	<article class="kira-friend">
-		<html><head></head><body><h2><span id="%E6%AC%A2%E8%BF%8E%E5%8A%A0%E5%8F%8B%E9%93%BE">欢迎加友链！！！</span></h2><h3><span id="%E8%BF%99%E6%98%AF%E6%88%91%E7%9A%84%E5%88%86%E7%BD%91%E7%AB%99%E7%94%B1github-page%E6%89%98%E7%AE%A1%E4%B8%BB%E7%BD%91%E7%AB%99%E4%B8%BAttquknetlifyapp%E5%86%85%E5%AE%B9%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0">这是我的分网站，由GitHub page托管，主网站为ttquk.netlify.app,内容同步更新</span></h3><p><strong>名称:</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">TT清沫uk<br></code></pre></td></tr></tbody></table></figure>
-<p><strong>地址:</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">https://ttquk.netlify.app<br></code></pre></td></tr></tbody></table></figure>
-<p><strong>头像:</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;<span class="hljs-built_in">rm</span>=3<br></code></pre></td></tr></tbody></table></figure>
-<p><strong>简介:</strong></p>
-<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">TT清沫ukの博客<br></code></pre></td></tr></tbody></table></figure>
-</body></html>
-        
+    const changeGiscusTheme = theme => {
+        const sendMessage = message => {
+            const iframe = document.querySelector('iframe.giscus-frame')
+            if (!iframe) return
+            iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+        }
 
-<link rel="stylesheet" href="/css/kira-friends.css">
+        sendMessage({
+            setConfig: {
+                theme: getGiscusTheme(theme)
+            }
+        });
+    }
 
-<div style="display: flex; flex-wrap: wrap; width: 100%; position: relative;">
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.olinl.com" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://q2.qlogo.cn/headimg_dl?dst_uin=9892214&amp;spec=0" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">顾拾柒</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://090909.top" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://090909.top/assets/images/logo.ico" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">他说</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.cuteleaf.cn" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">夏夜流萤</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://xinyang-gao.github.io" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://xinyang-gao.github.io/assets/avatar.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">高新炀</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://gcweb.cc" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://www.gcweb.cc/static/img/pig.jpg" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">gc的小站</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://cynosura.one/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://cynosura.one/_astro/profile-avatar.C65s8z-Z_Z2lHCL7.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">赤茶</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://www.timochan.cn/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://www.timochan.cn/api/objects/icon/9s6tbcvax674yv2m88.jpg" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">timochan</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://www.azusemisa.top" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://azusemisa.top/img/avatar.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">Azusemisa</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://xfcnl.github.io/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://cdn.jsdelivr.net/gh/xfcnl/xfcnl.github.io@main/image/MEITU_20260128_220225596.jpg" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">xf_blog</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.xiaofengqwq.com" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://q.qlogo.cn/headimg_dl?dst_uin=1432777209&amp;spec=640&amp;img_type=jpg" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">Welcome to - 小枫_QWQ的Blog</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://markxu.icu" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://markxu.icu/images/IMG_1766.JPG" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">Mark 的自留地</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://owo.cab/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://static.owo.cab/avatar.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">zhxycn</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://seasir.top/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://seasir.top/assets/avatar.avif" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">Hyde</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.yhx1415926.top" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://blog.yhx1415926.top/assets/music/cover/cover.jpeg" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">可爱のElaina</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://rinx.nz" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://rinx.nz/images/avatar_comp.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">凛星RinStel</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.b84f2246.top/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://assets.b84f2246.top/img/avatar.avif" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">B84F2246 的节点</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://www.jerry-nis.top" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://img.jerry-nis.top/d8703c5c-4c4a-49cc-bd94-3363c9eda2d8.png" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">JerryLife</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://blog.oopss.top" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://jsd.oopss.top/npm/br-blog@1.0.11/img/icon.webp" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">Brandon&#39;s Blog</div>
-      </a>
-    </div>
-  
-    <div class="kira-friends-friendWrapper">
-      <a href="https://kslinmeng.cn/" target="_blank" class="mdui-ripple">
-        <div class="kira-friends-avatarWrapper" style="height: 65px; min-width: 65px; width: 65px;">
-          <img src="https://cdn.kslinmeng.cn/gh/tanf/my-photos@main/new-windows1/20260901222623983.png" class="disabled-kira-image" />
-        </div>
-        <div class="kira-friends-blogName" style="width: 100%;">linmeng&#39;blog</div>
-      </a>
-    </div>
-  
-</div>
-<hr />
+    Solitude.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
 
+    if ('Giscus' === 'Giscus' || !true) {
+        if (true) {
+            const giscusWrap = document.getElementById('giscus-wrap')
+            if (giscusWrap) {
+                Solitude.loadComment(giscusWrap, loadGiscus)
+            }
+        } else {
+            loadGiscus()
+        }
+    } else {
+        window.loadTwoComment = loadGiscus
+    }
+})()</script></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
 
-	</article>
-	
-        <div class="kira-post-footer">
-            
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
 
-            
-	<div class="giscus"></div>
-  
-    <script src="https://giscus.app/client.js"
-      data-repo="TTquk/comments"
-      data-repo-id="R_kgDORzOO3A"
-      data-category="Announcements"
-      data-category-id="DIC_kwDORzOO3M4C5ejm"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="zh-CN"
-      data-loading="lazy"
-      crossorigin="anonymous"
-      async  
-    ></script>
-  
+    Solitude.pjax = instance;
 
-        </div>
-    
-</div>
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
 
-				</div>
-			</div>
-			<div class="kira-right-column">
-	<div class="kira-search" id="kira-search" data-index="/search.json">
-		<button
-			class="kira-search-toggle"
-			type="button"
-			aria-label="站内搜索"
-			title="站内搜索（Ctrl + K）"
-		>
-			<i class="kirafont icon-search"></i>
-		</button>
-		<div
-			class="kira-search-panel"
-			role="dialog"
-			aria-label="站内搜索"
-			aria-hidden="true"
-		>
-			<div class="kira-search-box">
-				<i class="kirafont icon-search"></i>
-				<input
-					class="kira-search-input"
-					type="text"
-					placeholder="搜索文章标题或内容…"
-					autocomplete="off"
-					autocorrect="off"
-					spellcheck="false"
-					enterkeyhint="search"
-					aria-label="搜索关键词"
-				/>
-				<button class="kira-search-close" type="button" aria-label="关闭搜索">
-					<i class="kirafont icon-close"></i>
-				</button>
-			</div>
-			<div class="kira-search-status" id="kira-search-status"></div>
-			<div class="kira-search-results" id="kira-search-results"></div>
-		</div>
-	</div>
-	<div class="kira-theme">
-		<button
-			class="kira-theme-toggle"
-			type="button"
-			aria-label="切换深色模式"
-			title="切换深色 / 浅色（Ctrl + J）"
-		>
-			<svg class="kira-theme-icon kira-theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="12" cy="12" r="4.2" />
-				<path
-					d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"
-				/>
-			</svg>
-			<svg class="kira-theme-icon kira-theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M20.6 14.4A8.7 8.7 0 0 1 9.6 3.4a8.7 8.7 0 1 0 11 11z" />
-			</svg>
-		</button>
-	</div>
-	<a onclick="document.querySelector('#kira-top-header').scrollIntoView({behavior: 'smooth'});" class="kira-backtotop" aria-label="回到顶部" title="回到顶部">
-		<button class="mdui-fab mdui-ripple">
-			<i class="kirafont icon-caret-up"></i>
-		</button>
-	</a>
-</div>
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
 
-		</div>
-		<!-- 全局音乐播放器 -->
-		<meting-js
-			server="netease"
-			type="playlist"
-			id="18163366752"
-			fixed="true"
-			autoplay="false"
-			theme="#ad7a86"
-			loop="all"
-			order="list"
-			preload="auto"
-			mutex="true"
-			listmaxheight="340px"
-			api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r">
-		</meting-js>
-		<script>
-		// 播放器状态持久化 - 刷新/跳转页面后恢复播放进度
-		(function() {
-			var STORAGE_KEY = 'kira-aplayer-state';
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
 
-			function saveState() {
-				var meting = document.querySelector('meting-js');
-				var ap = meting ? meting.aplayer : null;
-				if (ap && ap.list) {
-					try {
-						localStorage.setItem(STORAGE_KEY, JSON.stringify({
-							index: ap.list.index,
-							time: ap.audio ? ap.audio.currentTime : 0,
-							volume: ap.volume()
-						}));
-					} catch(e) {}
-				}
-			}
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
 
-			function restoreState() {
-				var saved;
-				try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-				if (!saved) return;
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
 
-				var timer = setInterval(function() {
-					var meting = document.querySelector('meting-js');
-					var ap = meting ? meting.aplayer : null;
-					if (ap && ap.list && ap.list.audios && ap.list.audios.length > 0) {
-						clearInterval(timer);
+    })
 
-						try {
-							if (saved.volume !== undefined) ap.volume(saved.volume, true);
-							if (saved.index !== undefined && saved.index < ap.list.audios.length && saved.index !== ap.list.index) {
-								ap.list.switch(saved.index);
-							}
-							if (saved.time > 1) {
-								var seek = setInterval(function() {
-									if (ap.audio && ap.audio.readyState >= 2) {
-										clearInterval(seek);
-										ap.seek(saved.time);
-										ap.play();
-									}
-								}, 200);
-							} else if (saved.index > 0) {
-								setTimeout(function() { ap.play(); }, 500);
-							}
-						} catch(e) {}
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
 
-						localStorage.removeItem(STORAGE_KEY);
-					}
-				}, 500);
-			}
-
-			// 1. 页面关闭/跳转前保存状态
-			window.addEventListener('beforeunload', saveState);
-
-			// 2. 页面切换到后台时也保存（兼容性更好）
-			document.addEventListener('visibilitychange', function() {
-				if (document.hidden) saveState();
-			});
-
-			// 3. 页面从 BFCache 恢复时（前进/后退），无需执行脚本，但音频可能已暂停
-			window.addEventListener('pageshow', function(e) {
-				if (e.persisted) {
-					// 页面从 BFCache 恢复，JS 状态保留了，但 audio 元素可能暂停了
-					setTimeout(function() {
-						var ap = document.querySelector('meting-js')?.aplayer;
-						if (ap && ap.audio && ap.audio.paused) ap.play();
-					}, 500);
-				}
-			});
-
-			// 4. 页面加载后恢复状态
-			if (document.readyState === 'complete') restoreState();
-			else window.addEventListener('load', restoreState);
-
-			// 5. 定期保存（兜底：页面被意外关闭时至少有一些进度被保存）
-			setInterval(saveState, 30000);
-		})();
-		</script>
-	</body>
-</html>
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><div><div class="needEndHide" id="nav-music" data-solitude-action="handleMusicClick" data-solitude-event="true"><div id="nav-music-hoverTips"><button class="music-control-btn" id="music-prev" type="button" title="切换到上一首" aria-label="切换到上一首" data-solitude-action="musicSkipBack" data-solitude-stop="true"><i class="fas fa-backward-step"></i></button><button class="music-control-btn" id="music-pause" type="button" title="暂停音乐" aria-label="暂停音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-pause"></i></button><button class="music-control-btn" id="music-play" type="button" title="播放音乐" aria-label="播放音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-play"></i></button><button class="music-control-btn" id="music-next" type="button" title="切换到下一首" aria-label="切换到下一首" data-solitude-action="musicSkipForward" data-solitude-stop="true"><i class="fas fa-forward-step"></i></button></div><meting-js id="3778678" server="netease" type="playlist" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random" volume="0.5"></meting-js></div></div></body></html>

@@ -1,490 +1,179 @@
-<!DOCTYPE html>
-<html 
-	lang="zh-CN">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<script>
-			// 尽早确定配色，避免刷新时先亮后暗的闪烁
-			(function () {
-				var scheme;
-				try {
-					var saved = localStorage.getItem('kira-color-scheme');
-					if (saved === 'dark' || saved === 'light') scheme = saved;
-				} catch (e) {}
-				if (!scheme) {
-					scheme =
-						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-							? 'dark'
-							: 'light';
-				}
-				document.documentElement.setAttribute('data-theme', scheme);
-			})();
-		</script>
-		
-		<meta name="description" content="从数据存储、隐私保护、成本、界面美观度和国内可用性五个维度，全面对比 Gitalk、Giscus、Valine 等静态博客评论方案。" />
-		
-		
-		<meta name="keywords" content="博客, 评论系统, 静态网站" />
-		
-		
-<link rel="stylesheet" href="/css/layout.css">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><title>💬静态博客评论系统对比指南 | TT清沫ukの博客</title><noscript>开启 JavaScript 后才能访问本站</noscript><link rel="icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="stylesheet" href="/css/index.css?v=4.0.0"><link rel="canonical" href="https://ttquk.github.io/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/index.html"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css"><!-- Feature-specific CSS--><!-- aplayer--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css"><!-- swiper--><!-- fancybox ui--><!-- katex--><!-- Open Graph--><meta name="description" content="从数据存储、隐私保护、成本、界面美观度和国内可用性五个维度，全面对比 Gitalk、Giscus、Valine 等静态博客评论方案。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="💬静态博客评论系统对比指南">
+<meta property="og:url" content="https://ttquk.github.io/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="TT清沫ukの博客">
+<meta property="og:description" content="从数据存储、隐私保护、成本、界面美观度和国内可用性五个维度，全面对比 Gitalk、Giscus、Valine 等静态博客评论方案。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ttquk.github.io/image/solitude-cover.svg">
+<meta property="article:published_time" content="2026-06-27T12:30:00.000Z">
+<meta property="article:modified_time" content="2026-07-12T03:17:18.317Z">
+<meta property="article:author" content="TT清沫uk">
+<meta property="article:tag" content="博客">
+<meta property="article:tag" content="评论系统">
+<meta property="article:tag" content="静态网站">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ttquk.github.io/image/solitude-cover.svg"><!-- pwa--><meta name="apple-mobile-web-app-capable" content="TT清沫ukの博客"><meta name="theme-color" content="var(--efu-main)"><meta name="apple-mobile-web-app-status-bar-style" content="var(--efu-main)"><link rel="bookmark" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"><link rel="apple-touch-icon" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" sizes="180x180"><script>console.log(' %c Solitude %c ' + '4.0.0' + ' %c https://github.com/everfu/hexo-theme-solitude',
+    'background:#35495e ; padding: 1px; border-radius: 3px 0 0 3px;  color: #fff',
+    'background:#ff9a9a ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff',
+    'background:unset ; padding: 1px; border-radius: 0 3px 3px 0;  color: #fff')
+</script><link rel="stylesheet" href="/css/solitude-custom.css"><script>(()=>{
+        const parseConfig = (id) => {
+            const element = document.getElementById(id)
+            if (!element) return {}
+            try {
+                return JSON.parse(element.content?.textContent || element.textContent || '{}')
+            } catch (error) {
+                console.error('Invalid Solitude config:', error)
+                return {}
+            }
+        }
+        const saveToLocal = {
+            set: function setWithExpiry(key, value, ttl) {
+                if (ttl === 0)
+                    return
+                const now = new Date()
+                const expiryDay = ttl * 86400000
+                const item = {
+                    value: value,
+                    expiry: now.getTime() + expiryDay
+                }
+                localStorage.setItem(key, JSON.stringify(item))
+            },
+            get: function getWithExpiry(key) {
+                const itemStr = localStorage.getItem(key)
 
-		
-		<title> 💬静态博客评论系统对比指南 -  TT清沫ukの博客</title>
-		<!-- <link rel="stylesheet" href="https://unpkg.com/mdui@1.0.2/dist/css/mdui.min.css" /> -->
-		<!-- <script src="https://unpkg.com/mdui@1.0.2/dist/js/mdui.min.js"></script> -->
-		
-<link rel="stylesheet" href="/lib/mdui/mdui.min.css">
+                if (!itemStr) {
+                    return undefined
+                }
+                let item
+                try {
+                    item = JSON.parse(itemStr)
+                } catch (error) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                const now = new Date()
 
-		
-<script src="/lib/mdui/mdui.min.js"></script>
+                if (now.getTime() > item.expiry) {
+                    localStorage.removeItem(key)
+                    return undefined
+                }
+                return item.value
+            }
+        };
+        const resourceRequests = new Map()
+        const loadResource = (url, create) => {
+            const absoluteUrl = new URL(url, document.baseURI).href
+            if (resourceRequests.has(absoluteUrl)) return resourceRequests.get(absoluteUrl)
+            const request = new Promise((resolve, reject) => {
+                const element = create(absoluteUrl)
+                element.addEventListener('load', () => resolve(element), {once: true})
+                element.addEventListener('error', () => {
+                    resourceRequests.delete(absoluteUrl)
+                    reject(new Error('Unable to load ' + absoluteUrl))
+                }, {once: true})
+                document.head.appendChild(element)
+            })
+            resourceRequests.set(absoluteUrl, request)
+            return request
+        }
+        const api = window.Solitude || {}
+        window.Solitude = api
+        api.installLegacyAdapter = () => {
+            const aliases = {
+                utils: api,
+                sco: api,
+                GLOBAL_CONFIG: api.config
+            }
+            Object.entries(aliases).forEach(([name, value]) => {
+                if (name in window) return
+                Object.defineProperty(window, name, {
+                    configurable: true,
+                    enumerable: false,
+                    value
+                })
+            })
+        }
+        Object.defineProperties(api, {
+            config: {configurable: true, get: () => parseConfig('site-config')},
+            page: {configurable: true, get: () => parseConfig('config-diff')}
+        })
+        Object.assign(api, {
+            saveToLocal: saveToLocal,
+            loadStyle: (url, options = {}) => loadResource(url, href => {
+                const link = document.createElement('link')
+                link.rel = 'stylesheet'
+                link.href = href
+                if (options.id) link.id = options.id
+                return link
+            }),
+            loadScript: (url, options = {}) => {
+              if (url.includes('barrage')) api.installLegacyAdapter()
+              return loadResource(url, src => {
+                const script = document.createElement('script')
+                script.src = src
+                script.async = options.async !== false
+                Object.entries(options.attributes || {}).forEach(([key, value]) => script.setAttribute(key, value))
+                return script
+              })
+            },
+            addGlobalFn: (key, fn, name = false, parent = window) => {
+                const globalFn = parent.globalFn || {}
+                const keyObj = globalFn[key] || {}
 
-		<!-- lazyload -->
-		
-<script src="/lib/lazysizes.js"></script>
+                if (name && keyObj[name]) return
 
-		<!-- smooth-scrolling -->
-		
-<script src="/lib/smooth-scrolling.js"></script>
-
-		<!-- highlight -->
-		
-<link rel="stylesheet" href="/lib/highlight/atom-one-dark.min.css">
-
-		
-<script src="/lib/highlight/highlight.min.js"></script>
-
-		<!-- 预置 kiraicon -->
-		
-<script src="/js/kira-theme.js"></script>
-
-		
-<link rel="stylesheet" href="/lib/iconfont/iconfont.css">
-
-		
-			<link rel="stylesheet" href="//at.alicdn.com/t/c/font_5201753_9ry2opdwhy.css" crossorigin />
-		
-		<link
-			rel="shortcut icon"
-			href="https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			type="image/png"
-		/>
-		
-<link rel="stylesheet" href="/deps/css/APlayer.min.css">
-
-		
-			
-				
-<link rel="stylesheet" href="/style.css">
-
-			
-		
-		
-<script src="/deps/js/APlayer.min.js"></script>
-<script src="/deps/js/Meting.min.js"></script>
-
-		
-<script src="/js/kira-search.js"></script>
-
-	<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
-</head>
-
-	<body>
-		<div
-			class="kira-background"
-			style="background-image: url('https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg')"
-		></div>
-		<div class="kira-header">
-    <a
-        class="kira-drawer-button mdui-ripple"
-        title="导航栏"
-        onclick="document.querySelector('.kira-sidebar-modal').classList.add('show');document.querySelector('.kira-sidebar#sidebar').classList.add('show');"
-    >
-        <i class="kirafont icon-menu"></i>
-    </a>
-    <a href="/" title="TT清沫ukの博客">
-        <img
-			src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-			alt="TT清沫uk"
-		/>
-    </a>
-</div>
-		<div class="kira-body">
-			<div class="kira-sidebar" id="sidebar">
-	<div class="kira-avatar mdui-ripple">
-		<a target="_blank" rel="noopener" href="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" title="TT清沫uk">
-			<img
-				src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"
-				alt="TT清沫uk"
-			/>
-		</a>
-	</div>
-	<div class="kira-count">
-		<div><span>文章</span>14</div>
-		<div><span>标签</span>30</div>
-		<div><span>分类</span>8</div>
-	</div>
-	<div class="kira-list">
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/"
-			title="回到首页"
-		>
-			<i
-				class="kirafont
-					
-						icon-home
-					"
-			></i>
-			<div class="kira-list-item-content">
-				回到首页
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/archive.html"
-			title="文章归档"
-		>
-			<i
-				class="kirafont
-					
-						icon-container
-					"
-			></i>
-			<div class="kira-list-item-content">
-				文章归档
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/about.html"
-			title="关于本人"
-		>
-			<i
-				class="kirafont
-					
-						icon-user
-					"
-			></i>
-			<div class="kira-list-item-content">
-				关于本人
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			href="/friends.html"
-			title="我的朋友"
-		>
-			<i
-				class="kirafont
-					
-						icon-team
-					"
-			></i>
-			<div class="kira-list-item-content">
-				我的朋友
-			</div>
-		</a>
-		
-		<a
-			class="kira-list-item mdui-ripple false"
-			target="_blank" rel="noopener" href="https://www.travellings.cn/go.html"
-			title="开往"
-		>
-			<i
-				class="kirafont
-					
-						icon-huoche
-					"
-			></i>
-			<div class="kira-list-item-content">
-				开往
-			</div>
-		</a>
-		
-	</div>
-	<aside id="kira-sidebar">
-		
-			<div class="kira-widget-wrap">
-	<div class="kira-widget kira-social">
-		
-			<a
-				class="mdui-ripple"
-				href="tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com"
-				target="_blank"
-				mdui-tooltip="{content: 'QQ'}"
-				style="color: rgb(49, 174, 255); background-color: rgba(49, 174, 255, .1);"
-			>
-				<i
-					class="kirafont
-					
-						icon-QQ
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://space.bilibili.com/3546738451286034"
-				target="_blank"
-				mdui-tooltip="{content: '哔哩哔哩'}"
-				style="color: rgb(231, 106, 141); background-color: rgba(231, 106, 141, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-bilibili
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://github.com/TTquk/"
-				target="_blank"
-				mdui-tooltip="{content: 'GitHub'}"
-				style="color: rgb(25, 23, 23); background-color: rgba(25, 23, 23, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-github
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="https://gitee.com/<你的gitee id>"
-				target="_blank"
-				mdui-tooltip="{content: 'Gitee'}"
-				style="color: rgb(165, 15, 15); background-color: rgba(165, 15, 15, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-gitee
-					"
-				></i>
-			</a>
-		
-			<a
-				class="mdui-ripple"
-				href="/atom.xml"
-				target="_blank"
-				mdui-tooltip="{content: 'RSS'}"
-				style="color: rgb(242, 101, 34); background-color: rgba(242, 101, 34, .15);"
-			>
-				<i
-					class="kirafont
-					
-						icon-rss
-					"
-				></i>
-			</a>
-		
-	</div>
-</div>
-
-		
-			
-  <div class="kira-widget-wrap">
-    <h3 class="kira-widget-title">分类</h3>
-    <div class="kira-widget">
-      <ul class="category-list">
-        
-        
-
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/Linux/">
-              Linux
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/博客/">
-              博客
-            </a>
-            <span class="category-list-count">3</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/日常随笔/">
-              日常随笔
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/游戏/">
-              游戏
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/物理/">
-              物理
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/社会心理/">
-              社会心理
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/网络安全/">
-              网络安全
-            </a>
-            <span class="category-list-count">2</span>
-          </li>
-        
-          <li class="category-list-item">
-            <a class="category-list-link" href="/categories/读书笔记/">
-              读书笔记
-            </a>
-            <span class="category-list-count">1</span>
-          </li>
-        
-      </ul>
-    </div>
+                name = name || Object.keys(keyObj).length
+                keyObj[name] = fn
+                globalFn[key] = keyObj
+                parent.globalFn = globalFn
+            },
+            addEventListenerPjax: (ele, event, fn, option = false) => {
+              ele.addEventListener(event, fn, option)
+              api.addGlobalFn('pjax', () => {
+                  ele.removeEventListener(event, fn, option)
+              })
+            },
+            diffDateFormat: (selector) => {
+                selector.forEach(item => {
+                    const date = new Date(item.getAttribute('datetime') || item.textContent);
+                    item.textContent = (date.getMonth() + 1).toString()+'/'+date.getDate().toString();
+                });
+            },
+        })
+        api.getCSS = (url, id = false) => api.loadStyle(url, {id})
+        api.getScript = (url, attr = {}) => api.loadScript(url, {attributes: attr})
+        api.on = (name, handler) => {
+            const eventName = 'solitude:' + name
+            document.addEventListener(eventName, handler)
+            return () => document.removeEventListener(eventName, handler)
+        }
+        api.navigate = url => api.pjax?.loadUrl ? api.pjax.loadUrl(url) : window.location.assign(url)
+    })()</script><!-- theme--><script>initTheme = () => {
+    let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const cachedMode = Solitude.saveToLocal.get('theme');
+    if (cachedMode === undefined) {
+        const nowMode =
+            isDarkMode ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', nowMode);
+    } else {
+        document.documentElement.setAttribute('data-theme', cachedMode);
+    }
+    Solitude.rightMenu?.mode(cachedMode === 'dark' && isDarkMode)
+}
+initTheme()</script><template id="site-config">{"root":"/","algolia":null,"localsearch":{"preload":true,"path":"/search.xml"},"runtime":"2026-03-28 00:00:00","lazyload":{"enable":false,"error":"/img/error_load.avif"},"copyright":false,"highlight":{"limit":200,"expand":true,"copy":true,"syntax":"highlight.js"},"friend_links":{"async":false,"path":"/links.json","total":19,"placeholder":"","default_avatar":"/img/default_avatar.avif","more_url":"/links/","loading":"正在加载友链…","error":"友链加载失败，请稍后重试。","retry":"重新加载","random":"点击前往按钮进入随机一个友链，不保证跳转网站的安全性和可用性。本次随机到的是本站友链：⌈ ${name} ⌋","to":"前往","more":"更多","default_sort":"默认排序","random_sort":"随机排序","sort_label":"切换排序方式","scroll_left":"向左滚动","scroll_right":"向右滚动"},"random_posts":["2026/11/21/birthday/","2026/09/26/mcclient/","2026/07/08/7月8号物理/","2026/06/27/评论系统对比指南/","2026/06/27/博客框架对比指南/","2026/06/27/linux-command/","2026/06/27/ssh实操/","2026/04/11/你当像鸟飞往你的山/","2026/04/08/4月8号/","2026/04/06/内卷现象背后的社会心理机制/","2026/04/06/社交媒体时代点赞为何带来满足感/","2026/03/29/1/","2026/03/29/2/","2026/03/28/hello-world/"],"randomlink":false,"feature_modules":{"search":"local","post_ai":false,"friend_links":true,"music":true,"right_menu":false,"translate":false,"covercolor":false},"lang":{"theme":{"dark":"已切换至深色模式","light":"已切换至浅色模式"},"copy":{"success":"复制成功","error":"复制失败"},"backtop":"返回顶部","time":{"day":"天前","hour":"小时前","just":"刚刚","min":"分钟前","month":"个月前"},"day":" 天","f12":"开发者模式已开启，请遵守 GPL 协议。","totalk":"无需删除空行，直接输入评论即可","search":{"empty":"找不到你查询的内容：${query}","hit":"找到 ${hits} 条结果，用时 ${time} 毫秒","placeholder":"输入关键词快速查找","count":"共 \u003cb>${count}\u003c/b> 条结果。","loading":"搜索中…"}},"aside":{"state":{"morning":"✨ 早上好，新的一天开始了","noon":"🍲 午餐时间","afternoon":"🌞 下午好","night":"早点休息","goodnight":"晚安 😴"},"witty_words":["今天也要元气满满","慢慢来，比较快","愿你被这个世界温柔以待"],"witty_comment":{"prefix":"好久不见，","back":"欢迎回来，"}},"covercolor":{"enable":false,"mode":"local","api":"https://api.qjqq.cn/api/Imgcolor?img=","time":43200000},"comment":false,"lightbox":null,"right_menu":false,"translate":false,"lure":false,"expire":false}</template><template id="config-diff">{"is_post":true,"is_page":false,"is_home":false,"page":"post","toc":true,"comment":true,"ai_text":false,"color":false}</template><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="TT清沫ukの博客" type="application/atom+xml">
+</head><body id="body"><div><div id="console"><div class="console-content"><div class="console-card-group" data-solitude-action="onConsoleCardGroupClick" data-solitude-event="true"><div class="console-card-group-right"><div class="console-card tags" data-solitude-action="hideConsole"><div class="card-content"><div class="author-content-item-tips">标签</div><div class="author-content-item-title">探索感兴趣的内容</div></div><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div><div class="console-card history" data-solitude-action="hideConsole"><ul class="card-archive-list"><li class="item"><a href="/archives/2026/11/"><span class="date">2026/11</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/09/"><span class="date">2026/09</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/07/"><span class="date">2026/07</span><div class="count-group"><span class="count">1</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/06/"><span class="date">2026/06</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/04/"><span class="date">2026/04</span><div class="count-group"><span class="count">4</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/2026/03/"><span class="date">2026/03</span><div class="count-group"><span class="count">3</span><span class="unit">篇</span></div></a></li><li class="item"><a href="/archives/"><span class="date">全部文章</span><div class="count-group"><span class="count">14</span><span class="unit">篇</span></div></a></li></ul></div></div></div><div class="button-group"><div class="console-btn-item"><span class="darkmode_switchbutton" data-solitude-action="toggleTheme" title="昼夜切换" heotip="昼夜切换"><i class="solitude fas fa-circle-half-stroke"></i></span></div><div class="console-btn-item" id="consoleHideAside"><span class="asideSwitch" data-solitude-action="switchHideAside" title="侧边栏显示" heotip="侧边栏显示"><i class="solitude fas fa-arrows-left-right-to-line"></i></span></div><div class="console-btn-item" id="consoleMusic" data-solitude-action="musicToggle"><span class="music-switch" title="音乐开关" heotip="音乐开关"><i class="solitude fas fa-compact-disc"></i></span></div></div></div><div class="console-mask" data-solitude-action="hideConsole"></div></div></div><div id="sidebar" style="zoom: 1;"><div id="menu-mask" style="display: none;"></div><div id="sidebar-menus"><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">14</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a></div></div></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><span class="darkmode_switchbutton menu-child" data-solitude-action="toggleTheme"><i class="solitude fas fa-circle-half-stroke"></i><span>显示模式</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="card-tag-cloud"><a href="/tags/Kali/">Kali<sup>2</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/">社会工程学<sup>1</sup></a><a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/">钓鱼攻击<sup>1</sup></a><a href="/tags/DDoS/">DDoS<sup>1</sup></a><a href="/tags/CC%E6%94%BB%E5%87%BB/">CC攻击<sup>1</sup></a><a href="/tags/MC/">MC<sup>2</sup></a><a href="/tags/%E8%80%83%E8%AF%95/">考试<sup>1</sup></a><a href="/tags/%E7%89%A9%E7%90%86/">物理<sup>1</sup></a><a href="/tags/%E7%94%9F%E6%97%A5/">生日<sup>1</sup></a><a href="/tags/Hexo/">Hexo<sup>2</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/">入门<sup>1</sup></a><a href="/tags/Linux/">Linux<sup>2</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">命令行<sup>1</sup></a><a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/">基础教程<sup>1</sup></a><a href="/tags/Shell/">Shell<sup>1</sup></a><a href="/tags/ssh/">ssh<sup>1</sup></a><a href="/tags/%E5%86%85%E5%8D%B7/">内卷<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/">社会比较<sup>1</sup></a><a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">心理学<sup>1</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/">我的世界<sup>1</sup></a><a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/">客户端<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/">读书<sup>1</sup></a><a href="/tags/%E6%88%90%E9%95%BF/">成长<sup>1</sup></a><a href="/tags/%E6%95%99%E8%82%B2/">教育<sup>1</sup></a><a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/">社交媒体<sup>1</sup></a><a href="/tags/%E7%82%B9%E8%B5%9E/">点赞<sup>1</sup></a><a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/">多巴胺<sup>1</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2/">博客<sup>2</sup></a><a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/">评论系统<sup>1</sup></a><a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/">静态网站<sup>1</sup></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav class="show" id="nav" data-solitude-action="onNavBlankClickCloseConsole" data-solitude-event="true"><div id="nav-group"><div id="blog_name"><a href="/" title="返回博客主页" id="site-name" heotip="返回博客主页"><span class="title">TT清沫ukの博客</span><i class="solitude fas fa-home"></i></a></div><div id="page-name-mask"><div id="page-name"><a id="page-name-text" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部">💬静态博客评论系统对比指南</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/" title="首页" heotip="首页"><span>首页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="文库" heotip="文库"><span>文库</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/" title="全部文章" heotip="全部文章"><span>全部文章</span></a></li><li><a class="site-page child" href="/categories/" title="全部分类" heotip="全部分类"><span>全部分类</span></a></li><li><a class="site-page child" href="/tags/" title="全部标签" heotip="全部标签"><span>全部标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="友链" heotip="友链"><span>友链</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/friends.html" title="友情链接" heotip="友情链接"><span>友情链接</span></a></li><li><a class="site-page child" href="javascript:void(0);" data-solitude-action="travelling" data-solitude-prevent="true" title="宝藏博主" heotip="宝藏博主"><span>宝藏博主</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);" title="我的" heotip="我的"><span>我的</span></a><ul class="menus_item_child"><li><a class="site-page child" href="/about.html" title="关于本站" heotip="关于本站"><span>关于本站</span></a></li></ul></div></div></div><div id="nav-left"></div><div id="nav-right"><div class="nav-button" id="travellings_button"><a class="site-page" target="_blank" rel="noopener" href="https://www.travellings.cn/go.html" title="开往" heotip="开往"><i class="solitude fas fa-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" data-solitude-action="randomPost" data-solitude-prevent="true" title="随机一篇文章" heotip="随机一篇文章" href="javascript:void(0);"><i class="solitude fas fa-dice-d6"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索" heotip="搜索"><i class="solitude fas fa-magnifying-glass"></i></a></div><div class="nav-button" id="nav-console"><a class="console_switchbutton" data-solitude-action="toggleConsole" data-solitude-prevent="true" title="中控台" heotip="中控台" href="javascript:void(0);"><label><i class="left"></i><i class="center"></i><i class="right"></i></label></a></div><div class="nav-button" id="nav-totop" data-solitude-action="toTop" title="返回顶部" heotip="返回顶部"><a class="totopbtn"><i class="solitude fas fa-arrow-up"></i><span id="percent">0</span></a></div><div id="toggle-menu"><a class="site-page"><i class="solitude fas fa-bars"></i></a></div></div></div></nav><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="/image/solitude-cover.svg" target="_blank" rel="noopener" data-fancybox="images" data-caption="💬静态博客评论系统对比指南" aria-label="💬静态博客评论系统对比指南"><img class="post-cover-aside-img nolazyload" id="post-cover" src="/image/solitude-cover.svg" alt="💬静态博客评论系统对比指南"></a></div><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="本文采用 原创 许可协议">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/%E5%8D%9A%E5%AE%A2/">博客</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>博客</span></a><a class="post-meta__tags" href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>评论系统</span></a><a class="post-meta__tags" href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/"><span class="tags-name tags-punctuation"><i class="solitude fas fa-hashtag"></i>静态网站</span></a></div></div></div></div><h1 class="post-title">💬静态博客评论系统对比指南</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-date" title="发布于 2026-06-27 20:30:00"><i class="post-meta-icon solitude fas fa-calendar-days"></i><time datetime="2026-06-27T12:30:00.000Z">2026-06-27</time></span></div></div></div><div class="post-radius-bottom"></div></header>
+<section class="home-hero" aria-label="页面横幅">
+  <div class="home-hero__inner">
+    <p class="home-hero__hello">博客</p>
+    <h1 class="home-hero__title">💬静态博客评论系统对比指南</h1>
+    <p class="home-hero__subtitle">2026-06-27</p>
   </div>
-
-		
-			
-	<div class="kira-widget-wrap">
-		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
-			<a href="/tags/CC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">CC攻击</a> <a href="/tags/DDoS/" style="font-size: 10px;">DDoS</a> <a href="/tags/Hexo/" style="font-size: 20px;">Hexo</a> <a href="/tags/Kali/" style="font-size: 20px;">Kali</a> <a href="/tags/Linux/" style="font-size: 20px;">Linux</a> <a href="/tags/MC/" style="font-size: 20px;">MC</a> <a href="/tags/Shell/" style="font-size: 10px;">Shell</a> <a href="/tags/ssh/" style="font-size: 10px;">ssh</a> <a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 10px;">入门</a> <a href="/tags/%E5%86%85%E5%8D%B7/" style="font-size: 10px;">内卷</a> <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="font-size: 20px;">博客</a> <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/" style="font-size: 10px;">命令行</a> <a href="/tags/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/" style="font-size: 10px;">基础教程</a> <a href="/tags/%E5%A4%9A%E5%B7%B4%E8%83%BA/" style="font-size: 10px;">多巴胺</a> <a href="/tags/%E5%AE%A2%E6%88%B7%E7%AB%AF/" style="font-size: 10px;">客户端</a> <a href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/" style="font-size: 10px;">心理学</a> <a href="/tags/%E6%88%90%E9%95%BF/" style="font-size: 10px;">成长</a> <a href="/tags/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/" style="font-size: 10px;">我的世界</a> <a href="/tags/%E6%95%99%E8%82%B2/" style="font-size: 10px;">教育</a> <a href="/tags/%E7%82%B9%E8%B5%9E/" style="font-size: 10px;">点赞</a> <a href="/tags/%E7%89%A9%E7%90%86/" style="font-size: 10px;">物理</a> <a href="/tags/%E7%94%9F%E6%97%A5/" style="font-size: 10px;">生日</a> <a href="/tags/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93/" style="font-size: 10px;">社交媒体</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E5%B7%A5%E7%A8%8B%E5%AD%A6/" style="font-size: 10px;">社会工程学</a> <a href="/tags/%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83/" style="font-size: 10px;">社会比较</a> <a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 10px;">考试</a> <a href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/" style="font-size: 10px;">评论系统</a> <a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 10px;">读书</a> <a href="/tags/%E9%92%93%E9%B1%BC%E6%94%BB%E5%87%BB/" style="font-size: 10px;">钓鱼攻击</a> <a href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/" style="font-size: 10px;">静态网站</a>
-		</div>
-		
-	</div>
-
-
-		
-			
-	<div class="kira-widget-wrap">
-		<h3 class="kira-widget-title">
-			文章归档
-		</h3>
-		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">14</span></li></ul>
-		</div>
-	</div>
-
-
-		
-	</aside>
-	<div class="kira-copyright">
-		&copy; 2026
-		<a href="/">TT清沫uk</a>
-		Powered by <a href="http://hexo.io/" target="_blank">Hexo</a> &
-		<a href="https://github.com/ch1ny/kira-hexo/" target="_blank">Kira-Hexo</a>
-		<br />
-		
-		<a href="https://icp.gov.moe/?keyword=20266328" target="_blank">萌ICP备20266328号</a>
-	</div>
-</div>
-<div
-	class="kira-sidebar-modal"
-	id="sidebar-modal"
-	onclick="(function(self) {
-		self.classList.remove('show');
-		document.querySelector('.kira-sidebar.show#sidebar').classList.remove('show');
-	})(this)"
-></div>
-			<div class="kira-content">
-				<div id="kira-top-header"></div>
-				<div class="kira-main-content">
-					
-<link rel="stylesheet" href="/css/kira-image.css">
-
-
-<script src="/js/kira-image.js"></script>
-
-<div class="kira-image">
-    <div class="kira-image-modal">
-        <div class="kira-image-header">
-            <div class="kira-image-counter"></div>
-            <div class="kira-image-title"></div>
-            <div class="kira-image-operation">
-                <div class="kira-image-operation-button" id="kira-image-operation-button-zoom">
-                    <i class="kirafont icon-zoom-in"></i>
-                </div>
-                <div class="kira-image-operation-button" id="kira-image-operation-button-close">
-                    <i class="kirafont icon-close"></i>
-                </div>
-            </div>
-        </div>
-        <div class="kira-image-container">
-            <div class="kira-image-prev-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-left"></i>
-                </div>
-            </div>
-            <div class="kira-image-list">
-                <div class="kira-image-prev">
-                    <img />
-                </div>
-                <div class="kira-image-now">
-                    <img />
-                </div>
-                <div class="kira-image-next">
-                    <img />
-                </div>
-            </div>
-            <div class="kira-image-next-button-panel">
-                <div class="kira-image-exchange-button">
-                    <i class="kirafont icon-right"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-	
-<link rel="stylesheet" href="/css/kira-code-copy.css">
-
-	
-<script src="/js/kira-code-copy.js"></script>
-
-
-<div class="kira-post">
-	<article>
-		
-		<div
-			class="kira-post-cover"
-			style="padding-bottom: '56.25%'"
-		>
-			<img
-				data-src="https://static.kivo.wiki/images/gallery/1.%E4%B8%BB%E7%BA%BF%E5%89%A7%E6%83%85CG/Vol.1/BG_CS_Abydos_01.jpg"
-				data-sizes="auto"
-				alt="💬静态博客评论系统对比指南"
-				class="lazyload kira-post-cover-image disabled-kira-image"
-			/>
-			<h1>💬静态博客评论系统对比指南</h1>
-		</div>
-		
-		<div class="kira-post-meta kira-rainbow" style="margin:10px 0!important;">
-			<a><i class="kirafont icon-calendar-fill"></i>2026年06月27日</a>
-			<a><i class="kirafont icon-edit-fill"></i>2.6k 字</a>
-			<a><i class="kirafont icon-time-circle-fill"></i>大概 11 分钟</a>
-		</div>
-		<html><head></head><body><blockquote>
+</section><main class="layout" id="content-inner"><div id="post"><article class="post-content article-container"><blockquote>
 <p>静态博客没有后端数据库，评论功能全靠第三方服务。本文从<strong>数据存储、隐私、成本、界面、国内可用性</strong>五个维度，全面对比主流评论方案。</p>
 </blockquote>
-<h2><span id="%F0%9F%93%8B-%E7%9B%AE%E5%BD%95">📋 目录</span></h2><ol>
+<h2 id="📋-目录"><a href="#📋-目录" class="headerlink" title="📋 目录"></a>📋 目录</h2><ol>
 <li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%AC%AC%E4%B8%89%E6%96%B9%E8%AF%84%E8%AE%BA">为什么需要第三方评论？</a></li>
 <li><a href="#%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94%E6%80%BB%E8%A7%88">方案对比总览</a></li>
 <li><a href="#1-giscus--github-discussions-%E9%A9%B1%E5%8A%A8">Giscus — GitHub Discussions 驱动</a></li>
@@ -497,16 +186,16 @@
 <li><a href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9">如何选择？</a></li>
 </ol>
 <hr>
-<h2><span id="%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%AC%AC%E4%B8%89%E6%96%B9%E8%AF%84%E8%AE%BA">为什么需要第三方评论？</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[静态博客&lt;br/&gt;纯 HTML/JS] --&gt; B{需要评论功能}<br>    B --&gt; C[第三方评论系统]<br>    C --&gt; D[自托管数据库]<br>    C --&gt; E[GitHub Issues]<br>    C --&gt; F[SaaS 服务]<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="为什么需要第三方评论？"><a href="#为什么需要第三方评论？" class="headerlink" title="为什么需要第三方评论？"></a>为什么需要第三方评论？</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[静态博客&lt;br/&gt;纯 HTML/JS] --&gt; B&#123;需要评论功能&#125;<br>    B --&gt; C[第三方评论系统]<br>    C --&gt; D[自托管数据库]<br>    C --&gt; E[GitHub Issues]<br>    C --&gt; F[SaaS 服务]<br></code></pre></td></tr></table></figure>
 
 <p>静态博客只是一堆 HTML 文件，没有后端、没有数据库。要实现评论，要么自己搭后端，要么接入第三方服务——后者才是主流做法。</p>
 <hr>
-<h2><span id="%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94%E6%80%BB%E8%A7%88">方案对比总览</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌──────────┬──────────────┬──────────┬──────────┬───────────┬──────────────┐<br>│   系统   │  数据存储     │  免费？  │ 国内速度  │  隐私性   │  上手难度    │<br>├──────────┼──────────────┼──────────┼──────────┼───────────┼──────────────┤<br>│  Giscus  │ GitHub 讨论   │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Waline  │ 自托管/SaaS  │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Twikoo  │ 腾讯云/自托管 │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│utterances│ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Disqus  │ 官方服务器    │   ⚠️   │   ⚡     │   ⭐     │   极简       │<br>│  Artalk  │ 自托管        │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Gitalk  │ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   简单       │<br>└──────────┴──────────────┴──────────┴──────────┴───────────┴──────────────┘<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="方案对比总览"><a href="#方案对比总览" class="headerlink" title="方案对比总览"></a>方案对比总览</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">┌──────────┬──────────────┬──────────┬──────────┬───────────┬──────────────┐<br>│   系统   │  数据存储     │  免费？  │ 国内速度  │  隐私性   │  上手难度    │<br>├──────────┼──────────────┼──────────┼──────────┼───────────┼──────────────┤<br>│  Giscus  │ GitHub 讨论   │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Waline  │ 自托管/SaaS  │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Twikoo  │ 腾讯云/自托管 │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│utterances│ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Disqus  │ 官方服务器    │   ⚠️   │   ⚡     │   ⭐     │   极简       │<br>│  Artalk  │ 自托管        │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Gitalk  │ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   简单       │<br>└──────────┴──────────────┴──────────┴──────────┴───────────┴──────────────┘<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2><span id="1-giscus--github-discussions-%E9%A9%B1%E5%8A%A8">1. Giscus — GitHub Discussions 驱动</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://opengraph.githubassets.com/1/giscus/giscus" alt="Giscus" class="lazyload"></p>
+<h2 id="1-Giscus-—-GitHub-Discussions-驱动"><a href="#1-Giscus-—-GitHub-Discussions-驱动" class="headerlink" title="1. Giscus — GitHub Discussions 驱动"></a>1. Giscus — GitHub Discussions 驱动</h2><p><img src="https://opengraph.githubassets.com/1/giscus/giscus" alt="Giscus"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://giscus.app/">https://giscus.app</a><br><strong>GitHub Stars</strong>: ⭐ 9k+<br><strong>数据存储</strong>: GitHub Discussions API</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点"><a href="#✨-核心特点" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -534,13 +223,13 @@
 <td>支持中文等 20+ 种语言</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E9%9B%86%E6%88%90%E6%96%B9%E5%BC%8Fhexo-%E7%A4%BA%E4%BE%8B">🔧 集成方式（Hexo 示例）</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Hexo 只需在主题配置中添加</span><br>npm install hexo-next-giscus --save<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-集成方式（Hexo-示例）"><a href="#🔧-集成方式（Hexo-示例）" class="headerlink" title="🔧 集成方式（Hexo 示例）"></a>🔧 集成方式（Hexo 示例）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Hexo 只需在主题配置中添加</span><br>npm install hexo-next-giscus --save<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight yml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># _config.next.yml</span><br><span class="hljs-attr">giscus:</span><br>  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>  <span class="hljs-attr">repo:</span> <span class="hljs-string">yourname/yourname.github.io</span><br>  <span class="hljs-attr">repo_id:</span> <span class="hljs-string">"MDEwOlJlcG9zaXRvcn..."</span><br>  <span class="hljs-attr">category:</span> <span class="hljs-string">Announcements</span><br>  <span class="hljs-attr">category_id:</span> <span class="hljs-string">"DIC_kwDO..."</span><br>  <span class="hljs-attr">mapping:</span> <span class="hljs-string">pathname</span><br></code></pre></td></tr></tbody></table></figure>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># _config.next.yml</span><br><span class="hljs-attr">giscus:</span><br>  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>  <span class="hljs-attr">repo:</span> <span class="hljs-string">yourname/yourname.github.io</span><br>  <span class="hljs-attr">repo_id:</span> <span class="hljs-string">&quot;MDEwOlJlcG9zaXRvcn...&quot;</span><br>  <span class="hljs-attr">category:</span> <span class="hljs-string">Announcements</span><br>  <span class="hljs-attr">category_id:</span> <span class="hljs-string">&quot;DIC_kwDO...&quot;</span><br>  <span class="hljs-attr">mapping:</span> <span class="hljs-string">pathname</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">📊 工作流程</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant 读者<br>    participant 博客页面<br>    participant Giscus API<br>    participant GitHub Discussions<br>    <br>    读者-&gt;&gt;博客页面: 访问文章<br>    博客页面-&gt;&gt;Giscus API: 请求评论（按 pathname）<br>    Giscus API-&gt;&gt;GitHub Discussions: 查询 Discussion<br>    GitHub Discussions--&gt;&gt;Giscus API: 返回评论数据<br>    Giscus API--&gt;&gt;博客页面: 渲染评论区<br>    读者-&gt;&gt;博客页面: 发表评论<br>    博客页面-&gt;&gt;Giscus API: 授权 OAuth<br>    Giscus API-&gt;&gt;GitHub Discussions: 写入评论<br>    GitHub Discussions--&gt;&gt;读者: 评论发表成功<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant 读者<br>    participant 博客页面<br>    participant Giscus API<br>    participant GitHub Discussions<br>    <br>    读者-&gt;&gt;博客页面: 访问文章<br>    博客页面-&gt;&gt;Giscus API: 请求评论（按 pathname）<br>    Giscus API-&gt;&gt;GitHub Discussions: 查询 Discussion<br>    GitHub Discussions--&gt;&gt;Giscus API: 返回评论数据<br>    Giscus API--&gt;&gt;博客页面: 渲染评论区<br>    读者-&gt;&gt;博客页面: 发表评论<br>    博客页面-&gt;&gt;Giscus API: 授权 OAuth<br>    Giscus API-&gt;&gt;GitHub Discussions: 写入评论<br>    GitHub Discussions--&gt;&gt;读者: 评论发表成功<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点"><a href="#👍-优点-👎-缺点" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>零成本零运维</strong>：数据在 GitHub，GitHub 不挂它就活着</li>
 <li>✅ <strong>界面精美</strong>：和 GitHub 风格统一，支持亮暗切换</li>
 <li>✅ <strong>评论者需 GitHub 账号</strong>：天然防 spam</li>
@@ -548,9 +237,9 @@
 <li>❌ <strong>依赖 GitHub</strong>：GitHub 被墙则不可用（国内偶尔不稳定）</li>
 </ul>
 <hr>
-<h2><span id="2-waline--%E5%9B%BD%E4%BA%A7%E5%BC%80%E6%BA%90%E5%85%A8%E8%83%BD%E7%8E%8B">2. Waline — 国产开源全能王</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://raw.githubusercontent.com/walinejs/waline/main/assets/logo.png" alt="Waline" class="lazyload"></p>
-<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://waline.js.org/">https://waline.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 2.5k+<br><strong>数据存储</strong>: 自托管（LeanCloud / MySQL / SQLite / 等）</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h2 id="2-Waline-—-国产开源全能王"><a href="#2-Waline-—-国产开源全能王" class="headerlink" title="2. Waline — 国产开源全能王"></a>2. Waline — 国产开源全能王</h2><p><img src="https://raw.githubusercontent.com/walinejs/waline/main/assets/logo.png" alt="Waline"></p>
+<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://waline.js.org/">https://waline.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 2.5k+<br><strong>数据存储</strong>: 自托管（LeanCloud &#x2F; MySQL &#x2F; SQLite &#x2F; 等）</p>
+<h3 id="✨-核心特点-1"><a href="#✨-核心特点-1" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -578,21 +267,21 @@
 <td>评论区支持粘贴图片上传</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2vercel-%E4%B8%80%E9%94%AE">🔧 快速部署（Vercel 一键）</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：Vercel 部署（推荐，免费）</span><br><span class="hljs-comment"># 访问 https://vercel.com/new/clone?repository-url=https://github.com/walinejs/waline</span><br><br><span class="hljs-comment"># 方式二：Docker 部署</span><br>docker run -d \<br>  -e LEAN_ID=xxx \<br>  -e LEAN_KEY=xxx \<br>  -e LEAN_MASTER_KEY=xxx \<br>  -p 8360:8360 \<br>  lizheming/waline<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-快速部署（Vercel-一键）"><a href="#🔧-快速部署（Vercel-一键）" class="headerlink" title="🔧 快速部署（Vercel 一键）"></a>🔧 快速部署（Vercel 一键）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：Vercel 部署（推荐，免费）</span><br><span class="hljs-comment"># 访问 https://vercel.com/new/clone?repository-url=https://github.com/walinejs/waline</span><br><br><span class="hljs-comment"># 方式二：Docker 部署</span><br>docker run -d \<br>  -e LEAN_ID=xxx \<br>  -e LEAN_KEY=xxx \<br>  -e LEAN_MASTER_KEY=xxx \<br>  -p 8360:8360 \<br>  lizheming/waline<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F">📊 架构示意</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph "前端"<br>        A[博客页面]<br>        B[Waline 客户端]<br>    end<br>    <br>    subgraph "服务端（你的 Vercel）"<br>        C[Waline Server]<br>    end<br>    <br>    subgraph "数据存储（选其一）"<br>        D1[LeanCloud]<br>        D2[MySQL]<br>        D3[SQLite]<br>        D4[MongoDB]<br>    end<br>    <br>    subgraph "通知"<br>        E1[邮件通知]<br>        E2[微信通知]<br>    end<br>    <br>    A --&gt; B<br>    B --&gt; C<br>    C --&gt; D1<br>    C --&gt; D2<br>    C --&gt; D3<br>    C --&gt; D4<br>    C --&gt; E1<br>    C --&gt; E2<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-架构示意"><a href="#📊-架构示意" class="headerlink" title="📊 架构示意"></a>📊 架构示意</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;前端&quot;<br>        A[博客页面]<br>        B[Waline 客户端]<br>    end<br>    <br>    subgraph &quot;服务端（你的 Vercel）&quot;<br>        C[Waline Server]<br>    end<br>    <br>    subgraph &quot;数据存储（选其一）&quot;<br>        D1[LeanCloud]<br>        D2[MySQL]<br>        D3[SQLite]<br>        D4[MongoDB]<br>    end<br>    <br>    subgraph &quot;通知&quot;<br>        E1[邮件通知]<br>        E2[微信通知]<br>    end<br>    <br>    A --&gt; B<br>    B --&gt; C<br>    C --&gt; D1<br>    C --&gt; D2<br>    C --&gt; D3<br>    C --&gt; D4<br>    C --&gt; E1<br>    C --&gt; E2<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
-<li>✅ <strong>国内体验极佳</strong>：支持微信/QQ 登录，国内访问快</li>
+<h3 id="👍-优点-👎-缺点-1"><a href="#👍-优点-👎-缺点-1" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
+<li>✅ <strong>国内体验极佳</strong>：支持微信&#x2F;QQ 登录，国内访问快</li>
 <li>✅ <strong>数据自主可控</strong>：数据库完全在你手里</li>
 <li>✅ <strong>功能最全面</strong>：登录、通知、图片、统计一应俱全</li>
 <li>❌ <strong>需要部署服务端</strong>：虽然是免费的，但有一点点门槛</li>
 <li>❌ <strong>数据迁移麻烦</strong>：换数据库需要手动迁移</li>
 </ul>
 <hr>
-<h2><span id="3-twikoo--%E8%85%BE%E8%AE%AF%E4%BA%91%E5%87%BD%E6%95%B0%E8%BD%BB%E9%87%8F%E6%96%B9%E6%A1%88">3. Twikoo — 腾讯云函数轻量方案</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://twikoo.js.org/twikoo-logo.png" alt="Twikoo" class="lazyload"></p>
-<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://twikoo.js.org/">https://twikoo.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.7k+<br><strong>数据存储</strong>: 腾讯云 CloudBase / 自托管 MongoDB / Vercel</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h2 id="3-Twikoo-—-腾讯云函数轻量方案"><a href="#3-Twikoo-—-腾讯云函数轻量方案" class="headerlink" title="3. Twikoo — 腾讯云函数轻量方案"></a>3. Twikoo — 腾讯云函数轻量方案</h2><p><img src="https://twikoo.js.org/twikoo-logo.png" alt="Twikoo"></p>
+<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://twikoo.js.org/">https://twikoo.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.7k+<br><strong>数据存储</strong>: 腾讯云 CloudBase &#x2F; 自托管 MongoDB &#x2F; Vercel</p>
+<h3 id="✨-核心特点-2"><a href="#✨-核心特点-2" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -620,11 +309,11 @@
 <td>可设置博主密码，只有你能管理评论</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">🔧 快速开始</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：腾讯云 CloudBase（国内用户推荐）</span><br><span class="hljs-comment"># 访问 https://console.cloud.tencent.com/tcb</span><br><br><span class="hljs-comment"># 方式二：Vercel + MongoDB</span><br><span class="hljs-comment"># 一键克隆部署到 Vercel</span><br><br><span class="hljs-comment"># 方式三：Docker</span><br>docker run -d \<br>  -e TWIKOO_DATA=/app/data \<br>  -v ./data:/app/data \<br>  -p 8080:8080 \<br>  imaegoo/twikoo<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-快速开始"><a href="#🔧-快速开始" class="headerlink" title="🔧 快速开始"></a>🔧 快速开始</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：腾讯云 CloudBase（国内用户推荐）</span><br><span class="hljs-comment"># 访问 https://console.cloud.tencent.com/tcb</span><br><br><span class="hljs-comment"># 方式二：Vercel + MongoDB</span><br><span class="hljs-comment"># 一键克隆部署到 Vercel</span><br><br><span class="hljs-comment"># 方式三：Docker</span><br>docker run -d \<br>  -e TWIKOO_DATA=/app/data \<br>  -v ./data:/app/data \<br>  -p 8080:8080 \<br>  imaegoo/twikoo<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%8F%8D%E5%9E%83%E5%9C%BE%E6%B5%81%E7%A8%8B">📊 反垃圾流程</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    A[用户提交评论] --&gt; B{IP 黑名单检查}<br>    B --&gt;|命中| C[拒绝]<br>    B --&gt;|通过| D{敏感词过滤}<br>    D --&gt;|命中| E[标记待审核]<br>    D --&gt;|通过| F{Akismet 检测}<br>    F --&gt;|垃圾| G[自动标记垃圾]<br>    F --&gt;|正常| H[发布成功]<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-反垃圾流程"><a href="#📊-反垃圾流程" class="headerlink" title="📊 反垃圾流程"></a>📊 反垃圾流程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">graph TD<br>    A[用户提交评论] --&gt; B&#123;IP 黑名单检查&#125;<br>    B --&gt;|命中| C[拒绝]<br>    B --&gt;|通过| D&#123;敏感词过滤&#125;<br>    D --&gt;|命中| E[标记待审核]<br>    D --&gt;|通过| F&#123;Akismet 检测&#125;<br>    F --&gt;|垃圾| G[自动标记垃圾]<br>    F --&gt;|正常| H[发布成功]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-2"><a href="#👍-优点-👎-缺点-2" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>腾讯云免费额度够用</strong>：个人博客完全够用</li>
 <li>✅ <strong>部署简单</strong>：Vercel 一键部署或 Docker 一条命令</li>
 <li>✅ <strong>反垃圾能力强</strong>：多重过滤机制</li>
@@ -632,9 +321,9 @@
 <li>❌ <strong>社区略小</strong>：相比 Waline，用户群和插件稍少</li>
 </ul>
 <hr>
-<h2><span id="4-utterances--%E6%9E%81%E7%AE%80-github-issues-%E8%AF%84%E8%AE%BA">4. utterances — 极简 GitHub Issues 评论</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://utteranc.es/utterances-logo.svg" alt="utterances" class="lazyload"></p>
+<h2 id="4-utterances-—-极简-GitHub-Issues-评论"><a href="#4-utterances-—-极简-GitHub-Issues-评论" class="headerlink" title="4. utterances — 极简 GitHub Issues 评论"></a>4. utterances — 极简 GitHub Issues 评论</h2><p><img src="https://utteranc.es/utterances-logo.svg" alt="utterances"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://utteranc.es/">https://utteranc.es</a><br><strong>GitHub Stars</strong>: ⭐ 9k+<br><strong>数据存储</strong>: GitHub Issues</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-3"><a href="#✨-核心特点-3" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -658,20 +347,20 @@
 <td>有人回复时 GitHub 自动发邮件</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E9%9B%86%E6%88%90%E6%9C%80%E7%AE%80%E5%8D%95">🔧 集成（最简单）</span></h3><figure class="highlight html"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-comment">&lt;!-- 在文章底部加入这段代码 --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://utteranc.es/client.js"</span></span><br><span class="hljs-tag">  <span class="hljs-attr">repo</span>=<span class="hljs-string">"你的用户名/你的仓库名"</span></span><br><span class="hljs-tag">  <span class="hljs-attr">issue-term</span>=<span class="hljs-string">"pathname"</span></span><br><span class="hljs-tag">  <span class="hljs-attr">theme</span>=<span class="hljs-string">"github-light"</span></span><br><span class="hljs-tag">  <span class="hljs-attr">crossorigin</span>=<span class="hljs-string">"anonymous"</span></span><br><span class="hljs-tag">  <span class="hljs-attr">async</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-集成（最简单）"><a href="#🔧-集成（最简单）" class="headerlink" title="🔧 集成（最简单）"></a>🔧 集成（最简单）</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-comment">&lt;!-- 在文章底部加入这段代码 --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://utteranc.es/client.js&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">repo</span>=<span class="hljs-string">&quot;你的用户名/你的仓库名&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">issue-term</span>=<span class="hljs-string">&quot;pathname&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">theme</span>=<span class="hljs-string">&quot;github-light&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">crossorigin</span>=<span class="hljs-string">&quot;anonymous&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">async</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86">📊 工作原理</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[访问 /posts/hello] --&gt; B[utterances 脚本]<br>    B --&gt; C{GitHub 搜索&lt;br/&gt;hello 的 Issue}<br>    C --&gt;|找到| D[加载 Issue 评论]<br>    C --&gt;|未找到| E[自动创建 Issue]<br>    E --&gt; D<br>    D --&gt; F[渲染评论区]<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="📊-工作原理"><a href="#📊-工作原理" class="headerlink" title="📊 工作原理"></a>📊 工作原理</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[访问 /posts/hello] --&gt; B[utterances 脚本]<br>    B --&gt; C&#123;GitHub 搜索&lt;br/&gt;hello 的 Issue&#125;<br>    C --&gt;|找到| D[加载 Issue 评论]<br>    C --&gt;|未找到| E[自动创建 Issue]<br>    E --&gt; D<br>    D --&gt; F[渲染评论区]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-3"><a href="#👍-优点-👎-缺点-3" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>最简单的方案</strong>：一行 HTML 搞定，甚至不需要构建工具</li>
 <li>✅ <strong>完全免费</strong>：GitHub Issues 无限制</li>
 <li>❌ <strong>功能太少</strong>：没有登录扩展、没有图片上传、没有管理后台</li>
 <li>❌ <strong>不如 Giscus</strong>：Giscus 是它的升级替代品，体验更好</li>
 </ul>
 <hr>
-<h2><span id="5-disqus--%E5%85%A8%E7%90%83%E6%9C%80%E8%80%81%E7%89%8C%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F">5. Disqus — 全球最老牌评论系统</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://disqus.com/next/apple-touch-icon-57x57.png" alt="Disqus" class="lazyload"></p>
+<h2 id="5-Disqus-—-全球最老牌评论系统"><a href="#5-Disqus-—-全球最老牌评论系统" class="headerlink" title="5. Disqus — 全球最老牌评论系统"></a>5. Disqus — 全球最老牌评论系统</h2><p><img src="https://disqus.com/next/apple-touch-icon-57x57.png" alt="Disqus"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://disqus.com/">https://disqus.com</a><br><strong>覆盖站点</strong>: 数百万网站<br><strong>数据存储</strong>: Disqus 官方服务器</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h3 id="✨-核心特点-4"><a href="#✨-核心特点-4" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -695,9 +384,9 @@
 <td>付费版可去广告，免费版带广告</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-%E9%9B%86%E6%88%90">🔧 集成</span></h3><figure class="highlight html"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"disqus_thread"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript"></span><br><span class="language-javascript">  <span class="hljs-keyword">var</span> disqus_config = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {</span><br><span class="language-javascript">    <span class="hljs-variable language_">this</span>.<span class="hljs-property">page</span>.<span class="hljs-property">url</span> = <span class="hljs-string">'文章地址'</span>;</span><br><span class="language-javascript">    <span class="hljs-variable language_">this</span>.<span class="hljs-property">page</span>.<span class="hljs-property">identifier</span> = <span class="hljs-string">'文章ID'</span>;</span><br><span class="language-javascript">  };</span><br><span class="language-javascript">  (<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {</span><br><span class="language-javascript">    <span class="hljs-keyword">var</span> d = <span class="hljs-variable language_">document</span>, s = d.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">'script'</span>);</span><br><span class="language-javascript">    s.<span class="hljs-property">src</span> = <span class="hljs-string">'https://你的站点名.disqus.com/embed.js'</span>;</span><br><span class="language-javascript">    s.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">'data-timestamp'</span>, +<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>());</span><br><span class="language-javascript">    (d.<span class="hljs-property">head</span> || d.<span class="hljs-property">body</span>).<span class="hljs-title function_">appendChild</span>(s);</span><br><span class="language-javascript">  })();</span><br><span class="language-javascript"></span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-集成"><a href="#🔧-集成" class="headerlink" title="🔧 集成"></a>🔧 集成</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;disqus_thread&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript"></span><br><span class="language-javascript">  <span class="hljs-keyword">var</span> disqus_config = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) &#123;</span><br><span class="language-javascript">    <span class="hljs-variable language_">this</span>.<span class="hljs-property">page</span>.<span class="hljs-property">url</span> = <span class="hljs-string">&#x27;文章地址&#x27;</span>;</span><br><span class="language-javascript">    <span class="hljs-variable language_">this</span>.<span class="hljs-property">page</span>.<span class="hljs-property">identifier</span> = <span class="hljs-string">&#x27;文章ID&#x27;</span>;</span><br><span class="language-javascript">  &#125;;</span><br><span class="language-javascript">  (<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) &#123;</span><br><span class="language-javascript">    <span class="hljs-keyword">var</span> d = <span class="hljs-variable language_">document</span>, s = d.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;script&#x27;</span>);</span><br><span class="language-javascript">    s.<span class="hljs-property">src</span> = <span class="hljs-string">&#x27;https://你的站点名.disqus.com/embed.js&#x27;</span>;</span><br><span class="language-javascript">    s.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;data-timestamp&#x27;</span>, +<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>());</span><br><span class="language-javascript">    (d.<span class="hljs-property">head</span> || d.<span class="hljs-property">body</span>).<span class="hljs-title function_">appendChild</span>(s);</span><br><span class="language-javascript">  &#125;)();</span><br><span class="language-javascript"></span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-4"><a href="#👍-优点-👎-缺点-4" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>傻瓜式接入</strong>：注册一个站点 ID，复制粘贴即可</li>
 <li>✅ <strong>功能最成熟</strong>：运营十余年，该有的功能都有</li>
 <li>❌ <strong>国内加载慢</strong>：服务器在海外，偶尔加载不出来</li>
@@ -705,9 +394,9 @@
 <li>❌ <strong>数据不自主</strong>：所有评论存在 Disqus 服务器上</li>
 </ul>
 <hr>
-<h2><span id="6-artalk--%E5%9B%BD%E4%BA%A7%E6%96%B0%E6%98%9F%E8%87%AA%E6%89%98%E7%AE%A1%E6%96%B9%E6%A1%88">6. Artalk — 国产新星自托管方案</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://artalk.js.org/assets/img/artalk.png" alt="Artalk" class="lazyload"></p>
-<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://artalk.js.org/">https://artalk.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.8k+<br><strong>数据存储</strong>: 自托管（SQLite / MySQL / PostgreSQL）</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><table>
+<h2 id="6-Artalk-—-国产新星自托管方案"><a href="#6-Artalk-—-国产新星自托管方案" class="headerlink" title="6. Artalk — 国产新星自托管方案"></a>6. Artalk — 国产新星自托管方案</h2><p><img src="https://artalk.js.org/assets/img/artalk.png" alt="Artalk"></p>
+<p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://artalk.js.org/">https://artalk.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.8k+<br><strong>数据存储</strong>: 自托管（SQLite &#x2F; MySQL &#x2F; PostgreSQL）</p>
+<h3 id="✨-核心特点-5"><a href="#✨-核心特点-5" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
 <tr>
 <th>特点</th>
@@ -735,9 +424,9 @@
 <td>国产项目，中文支持一流</td>
 </tr>
 </tbody></table>
-<h3><span id="%F0%9F%94%A7-docker-%E4%B8%80%E6%9D%A1%E5%91%BD%E4%BB%A4">🔧 Docker 一条命令</span></h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d \<br>  --name artalk \<br>  -p 23366:23366 \<br>  -v $(<span class="hljs-built_in">pwd</span>)/data:/data \<br>  artalk/artalk-go<br></code></pre></td></tr></tbody></table></figure>
+<h3 id="🔧-Docker-一条命令"><a href="#🔧-Docker-一条命令" class="headerlink" title="🔧 Docker 一条命令"></a>🔧 Docker 一条命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d \<br>  --name artalk \<br>  -p 23366:23366 \<br>  -v $(<span class="hljs-built_in">pwd</span>)/data:/data \<br>  artalk/artalk-go<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%91%8D-%E4%BC%98%E7%82%B9--%F0%9F%91%8E-%E7%BC%BA%E7%82%B9">👍 优点 &amp; 👎 缺点</span></h3><ul>
+<h3 id="👍-优点-👎-缺点-5"><a href="#👍-优点-👎-缺点-5" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>部署极简</strong>：Docker 一条命令跑起来</li>
 <li>✅ <strong>界面好看</strong>：颜值在国产方案中数一数二</li>
 <li>✅ <strong>管理后台内置</strong>：不需要额外部署管理面板</li>
@@ -745,9 +434,9 @@
 <li>❌ <strong>邮件配置略麻烦</strong>：不同邮箱服务商 SMTP 配置各不相同</li>
 </ul>
 <hr>
-<h2><span id="7-gitalk--github-issues-%E7%9A%84%E5%8F%A4%E5%85%B8%E6%96%B9%E6%A1%88">7. Gitalk — GitHub Issues 的古典方案</span></h2><p><img data-fancybox="gallery" data-sizes="auto" data-src="https://raw.githubusercontent.com/gitalk/gitalk/master/assets/logo.svg" alt="Gitalk" class="lazyload"></p>
+<h2 id="7-Gitalk-—-GitHub-Issues-的古典方案"><a href="#7-Gitalk-—-GitHub-Issues-的古典方案" class="headerlink" title="7. Gitalk — GitHub Issues 的古典方案"></a>7. Gitalk — GitHub Issues 的古典方案</h2><p><img src="https://raw.githubusercontent.com/gitalk/gitalk/master/assets/logo.svg" alt="Gitalk"></p>
 <p><strong>官网</strong>: <a target="_blank" rel="noopener" href="https://github.com/gitalk/gitalk">https://github.com/gitalk/gitalk</a><br><strong>GitHub Stars</strong>: ⭐ 7k+<br><strong>数据存储</strong>: GitHub Issues</p>
-<h3><span id="%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9">✨ 核心特点</span></h3><p>这是最早的 “GitHub Issues 做评论” 方案，utterances 和 Giscus 都是后来者。</p>
+<h3 id="✨-核心特点-6"><a href="#✨-核心特点-6" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><p>这是最早的 “GitHub Issues 做评论” 方案，utterances 和 Giscus 都是后来者。</p>
 <table>
 <thead>
 <tr>
@@ -768,13 +457,13 @@
 <td>Hexo Next 等主题原生支持</td>
 </tr>
 </tbody></table>
-<h3><span id="%E2%9A%A0%EF%B8%8F-%E7%8E%B0%E7%8A%B6">⚠️ 现状</span></h3><blockquote>
+<h3 id="⚠️-现状"><a href="#⚠️-现状" class="headerlink" title="⚠️ 现状"></a>⚠️ 现状</h3><blockquote>
 <p>🔴 <strong>已不推荐使用</strong>：Gitalk 维护停滞，GitHub OAuth 授权流程复杂。同类方案中 <strong>Giscus</strong> 是它的现代升级替代品，体验好得多。</p>
 </blockquote>
 <hr>
-<h2><span id="%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9">如何选择？</span></h2><h3><span id="%F0%9F%8E%AF-%E6%8C%89%E5%9C%BA%E6%99%AF%E6%8E%A8%E8%8D%90">🎯 按场景推荐</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[选评论系统] --&gt; B{主要读者是谁？}<br>    <br>    B --&gt;|国内用户为主| C{愿意折腾吗？}<br>    B --&gt;|程序员/技术圈| D{在乎极致简单？}<br>    <br>    C --&gt;|愿意| E[Waline&lt;br/&gt;功能最全，生态最好]<br>    C --&gt;|不想折腾| F[Twikoo&lt;br/&gt;腾讯云免费额度够用]<br>    <br>    D --&gt;|是| G[Giscus&lt;br/&gt;零配置，体验一流]<br>    D --&gt;|否| H[Waline&lt;br/&gt;更多功能选择]<br>    <br>    B --&gt;|全球用户| I{在乎隐私？}<br>    I --&gt;|是| J[Giscus&lt;br/&gt;数据在 GitHub]<br>    I --&gt;|否| K[Disqus&lt;br/&gt;用户基数大]<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[选评论系统] --&gt; B&#123;主要读者是谁？&#125;<br>    <br>    B --&gt;|国内用户为主| C&#123;愿意折腾吗？&#125;<br>    B --&gt;|程序员/技术圈| D&#123;在乎极致简单？&#125;<br>    <br>    C --&gt;|愿意| E[Waline&lt;br/&gt;功能最全，生态最好]<br>    C --&gt;|不想折腾| F[Twikoo&lt;br/&gt;腾讯云免费额度够用]<br>    <br>    D --&gt;|是| G[Giscus&lt;br/&gt;零配置，体验一流]<br>    D --&gt;|否| H[Waline&lt;br/&gt;更多功能选择]<br>    <br>    B --&gt;|全球用户| I&#123;在乎隐私？&#125;<br>    I --&gt;|是| J[Giscus&lt;br/&gt;数据在 GitHub]<br>    I --&gt;|否| K[Disqus&lt;br/&gt;用户基数大]<br></code></pre></td></tr></table></figure>
 
-<h3><span id="%F0%9F%93%8A-%E5%86%B3%E7%AD%96%E7%9F%A9%E9%98%B5">📊 决策矩阵</span></h3><table>
+<h3 id="📊-决策矩阵"><a href="#📊-决策矩阵" class="headerlink" title="📊 决策矩阵"></a>📊 决策矩阵</h3><table>
 <thead>
 <tr>
 <th>你的需求</th>
@@ -799,7 +488,7 @@
 </tr>
 <tr>
 <td>🗄️ <strong>数据自主可控</strong></td>
-<td><strong>Waline / Artalk</strong></td>
+<td><strong>Waline &#x2F; Artalk</strong></td>
 <td>数据库完全归你所有</td>
 </tr>
 <tr>
@@ -820,230 +509,125 @@
 </tbody></table>
 <hr>
 <p><em>📅 更新于 2026-06-27 · 如有疑问欢迎讨论</em></p>
-</body></html>
-	</article>
+</article><div class="post-copyright"><div class="post-copyright__author_group"><div class="post-copyright__author_img"><img class="post-copyright__author_img_front" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="post-copyright__author_name">TT清沫uk</div><div class="post-copyright__author_desc"></div></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div id="quit-box" data-solitude-action="hideReward"></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本文是原创文章，采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh">CC BY-NC-SA 3.0 CN</a>许可协议，完整转载请注明来自<a href="/">TT清沫ukの博客</a></span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%8D%9A%E5%AE%A2/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>博客<span class="tagsPageCount">2</span></span></a><a class="post-meta__tags" href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>评论系统<span class="tagsPageCount">1</span></span></a><a class="post-meta__tags" href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/"><span class="tags-punctuation"><i class="solitude fas fa-hashtag"></i>静态网站<span class="tagsPageCount">1</span></span></a></div></div></div><nav class="needEndHide pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">7月8号物理</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">🌐主流博客框架对比指南</div></div></a></div></nav><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comment"></i><span> 评论</span></div></div><div class="comment-wrap"><div id="giscus-wrap"></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="card-info-avatar is-center"><div class="top-group"><div class="sayhi" id="sayhi" data-solitude-action="changeWittyWord"></div></div></div><div class="avatar"><img alt="头像" src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3"></div><div class="description">一个对世界充满好奇的普通人</div><div class="bottom-group"><span class="left"><div class="name">TT清沫uk</div><div class="desc">记录瞬间，分享思考。</div></span><div class="social-icons is-center"><a class="social-icon" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="social-icon" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><a class="social-icon" href="tencent://AddContact/?fromId=45&amp;fromSubId=1&amp;subcmd=all&amp;uin=&lt;去掉尖括号后填上你的QQ号&gt;&amp;website=www.oicqzone.com" title="QQ" heotip="QQ"><i class="solitude  fab fa-qq"></i></a><a class="social-icon" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div></div></div></div><div><div class="card-widget" id="card-widget-calendar"><div class="item-headline"><i class="fas fa-calendar-days"></i><span>日历</span></div><div class="item-content"><div id="aside-calendar" class="aside-cal"><div class="aside-cal__loading">加载中…</div></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="solitude fas fa-bars"></i><span>文章目录</span></div><div class="toc-content" id="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%8B-%E7%9B%AE%E5%BD%95"><span class="toc-text">📋 目录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E7%AC%AC%E4%B8%89%E6%96%B9%E8%AF%84%E8%AE%BA%EF%BC%9F"><span class="toc-text">为什么需要第三方评论？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94%E6%80%BB%E8%A7%88"><span class="toc-text">方案对比总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Giscus-%E2%80%94-GitHub-Discussions-%E9%A9%B1%E5%8A%A8"><span class="toc-text">1. Giscus — GitHub Discussions 驱动</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E9%9B%86%E6%88%90%E6%96%B9%E5%BC%8F%EF%BC%88Hexo-%E7%A4%BA%E4%BE%8B%EF%BC%89"><span class="toc-text">🔧 集成方式（Hexo 示例）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">📊 工作流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-Waline-%E2%80%94-%E5%9B%BD%E4%BA%A7%E5%BC%80%E6%BA%90%E5%85%A8%E8%83%BD%E7%8E%8B"><span class="toc-text">2. Waline — 国产开源全能王</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-1"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2%EF%BC%88Vercel-%E4%B8%80%E9%94%AE%EF%BC%89"><span class="toc-text">🔧 快速部署（Vercel 一键）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F"><span class="toc-text">📊 架构示意</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-1"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Twikoo-%E2%80%94-%E8%85%BE%E8%AE%AF%E4%BA%91%E5%87%BD%E6%95%B0%E8%BD%BB%E9%87%8F%E6%96%B9%E6%A1%88"><span class="toc-text">3. Twikoo — 腾讯云函数轻量方案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-2"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"><span class="toc-text">🔧 快速开始</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%8F%8D%E5%9E%83%E5%9C%BE%E6%B5%81%E7%A8%8B"><span class="toc-text">📊 反垃圾流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-2"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-utterances-%E2%80%94-%E6%9E%81%E7%AE%80-GitHub-Issues-%E8%AF%84%E8%AE%BA"><span class="toc-text">4. utterances — 极简 GitHub Issues 评论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-3"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E9%9B%86%E6%88%90%EF%BC%88%E6%9C%80%E7%AE%80%E5%8D%95%EF%BC%89"><span class="toc-text">🔧 集成（最简单）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-text">📊 工作原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-3"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Disqus-%E2%80%94-%E5%85%A8%E7%90%83%E6%9C%80%E8%80%81%E7%89%8C%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F"><span class="toc-text">5. Disqus — 全球最老牌评论系统</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-4"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-%E9%9B%86%E6%88%90"><span class="toc-text">🔧 集成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-4"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Artalk-%E2%80%94-%E5%9B%BD%E4%BA%A7%E6%96%B0%E6%98%9F%E8%87%AA%E6%89%98%E7%AE%A1%E6%96%B9%E6%A1%88"><span class="toc-text">6. Artalk — 国产新星自托管方案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-5"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%94%A7-Docker-%E4%B8%80%E6%9D%A1%E5%91%BD%E4%BB%A4"><span class="toc-text">🔧 Docker 一条命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%91%8D-%E4%BC%98%E7%82%B9-%F0%9F%91%8E-%E7%BC%BA%E7%82%B9-5"><span class="toc-text">👍 优点 &amp; 👎 缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Gitalk-%E2%80%94-GitHub-Issues-%E7%9A%84%E5%8F%A4%E5%85%B8%E6%96%B9%E6%A1%88"><span class="toc-text">7. Gitalk — GitHub Issues 的古典方案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9-6"><span class="toc-text">✨ 核心特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%9A%A0%EF%B8%8F-%E7%8E%B0%E7%8A%B6"><span class="toc-text">⚠️ 现状</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%EF%BC%9F"><span class="toc-text">如何选择？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%8E%AF-%E6%8C%89%E5%9C%BA%E6%99%AF%E6%8E%A8%E8%8D%90"><span class="toc-text">🎯 按场景推荐</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%8A-%E5%86%B3%E7%AD%96%E7%9F%A9%E9%98%B5"><span class="toc-text">📊 决策矩阵</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="solitude fas fa-map"></i><span>最近发布</span></div><div class="aside-list"><a class="aside-list-item" href="/2026/11/21/birthday/" title="今天过生日啦!"><div class="thumbnail"><img alt="今天过生日啦!" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/11/21/birthday/" title="今天过生日啦!">今天过生日啦!</span><span class="categories" href="/2026/11/21/birthday/">日常随笔</span></div></a><a class="aside-list-item" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]"><div class="thumbnail"><img alt="mc布吉岛起床空岛外挂客户端大推荐[副获取]" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/09/26/mcclient/" title="mc布吉岛起床空岛外挂客户端大推荐[副获取]">mc布吉岛起床空岛外挂客户端大推荐[副获取]</span><span class="categories" href="/2026/09/26/mcclient/">游戏</span></div></a><a class="aside-list-item" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理"><div class="thumbnail"><img alt="7月8号物理" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/" title="7月8号物理">7月8号物理</span><span class="categories" href="/2026/07/08/7%E6%9C%888%E5%8F%B7%E7%89%A9%E7%90%86/">物理</span></div></a><a class="aside-list-item" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南"><div class="thumbnail"><img alt="💬静态博客评论系统对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="💬静态博客评论系统对比指南">💬静态博客评论系统对比指南</span><span class="categories" href="/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a><a class="aside-list-item" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南"><div class="thumbnail"><img alt="🌐主流博客框架对比指南" src="/image/solitude-cover.svg"></div><div class="content"><span class="title" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="🌐主流博客框架对比指南">🌐主流博客框架对比指南</span><span class="categories" href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/">博客</span></div></a></div></div></div></div></main><footer id="footer"><div id="footer_deal"><a class="deal_link" target="_blank" rel="noopener" href="https://github.com/TTquk/" title="GitHub" heotip="GitHub"><i class="solitude  fab fa-github"></i></a><a class="deal_link" target="_blank" rel="noopener" href="https://space.bilibili.com/3546738451286034" title="Bilibili" heotip="Bilibili"><i class="solitude  fab fa-bilibili"></i></a><div><div class="nolazyload footer_mini_logo" id="footer_mini_logo" title="返回顶部" heotip="返回顶部" data-solitude-action="toTop"><img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="返回顶部"></div></div><a class="deal_link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude  fas fa-rss"></i></a></div><div><div id="st-footer"><div class="footer-group"><h3 class="footer-title">导航</h3><div class="footer-links"><a class="footer-item" href="/archives/" title="归档">归档</a><a class="footer-item" href="/categories/" title="分类">分类</a><a class="footer-item" href="/tags/" title="标签">标签</a><a class="footer-item" href="/friends.html" title="朋友">朋友</a><a class="footer-item" href="/about.html" title="关于">关于</a></div></div></div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div class="copyright">© 2026 By<a class="footer-bar-link" href="/" title="TT清沫uk">TT清沫uk</a></div><div class="beian-group"><div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20266328" title="萌ICP备20266328号" heotip="萌ICP备20266328号"><span class="beian-name">萌ICP备20266328号</span></a></div><a class="footer-bar-link" target="_blank" rel="noopener" href="https://hexo.io/" title="框架：Hexo" heotip="框架：Hexo">框架：Hexo</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/everfu/hexo-theme-solitude" title="主题：Solitude" heotip="主题：Solitude">主题：Solitude</a></div></div><div><div class="footer-bar-right"><a class="footer-bar-link" href="/atom.xml" title="RSS" heotip="RSS"><i class="solitude fas fa-rss"></i></a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" title="License" heotip="License"><i class="solitude fab fa-creative-commons"></i><i class="solitude fab fa-creative-commons-by"></i><i class="solitude fab fa-creative-commons-nc"></i><i class="solitude fab fa-creative-commons-sa"></i></a></div></div></div></div><div class="comment-barrage needEndHide"></div></footer></div><div><!-- Critical scripts loaded synchronously--><script src="/js/utils.js?v=4.0.0"></script><!-- Non-critical scripts loaded asynchronously--><script defer src="/js/third_party/waterfall.min.js?v=4.0.0"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><!-- Feature-specific scripts loaded asynchronously--><!-- UI enhancement scripts--><script defer src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><!-- Music player scripts--><script>var meting_api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id';</script><script defer src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/meting@2.0.2/dist/Meting.min.js"></script><!-- Cover color processing scripts--><script>window.paceOptions = {
+  restartOnPushState: false
+}
 
-	 
-    <div class="kira-post-copyright">
-        <strong>本文作者：</strong>TT清沫uk<br>
-        <strong>本文链接：</strong><a href="https://ttquk.github.io/2026/06/27/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/" title="https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;评论系统对比指南&#x2F;" target="_blank" rel="noopener">https:&#x2F;&#x2F;ttquk.github.io&#x2F;2026&#x2F;06&#x2F;27&#x2F;评论系统对比指南&#x2F;</a><br>
-        
-            <strong>版权声明：</strong>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" target="_blank">CC BY-NC-SA 3.0 CN</a> 协议进行许可
-        
-    </div>
+Solitude.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+</script><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!-- Search functionality--><!-- Main module dynamically imports enabled first-party features.--><script type="module" src="/js/main.js?v=4.0.0"></script><script src="/js/sidebar-extra.js" defer></script><div class="js-pjax"><script>(()=>{
+    const getGiscusTheme = theme => {
+        return theme === 'dark' ? 'dark' : 'light'
+    }
 
-  
-	<div class="kira-post-nav">
-		<nav class="post-nav">
-			                  
-			<!-- 先找到与当前文字相同的目录 -->
-			         
-			<!-- 在找到当前文章所在的 index -->
-			        
-			<!-- 上一篇文章 -->
-			<div class="old">
-				<span>上一章</span>
-				<a href="/2026/06/27/%E5%8D%9A%E5%AE%A2%E6%A1%86%E6%9E%B6%E5%AF%B9%E6%AF%94%E6%8C%87%E5%8D%97/"> 🌐主流博客框架对比指南</a>
-			</div>
-			                      
-		</nav>
-	</div>
-	
-	<div class="kira-post-meta kira-rainbow">
-		
-			<a class="kirafont icon-container-fill -link" href="/categories/%E5%8D%9A%E5%AE%A2/">博客</a>
-		
-		
-			<a class="kirafont icon-tag-fill -none-link" href="/tags/%E5%8D%9A%E5%AE%A2/" rel="tag">博客</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/%E8%AF%84%E8%AE%BA%E7%B3%BB%E7%BB%9F/" rel="tag">评论系统</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99/" rel="tag">静态网站</a>
-		
-	</div>
-	
-	<div class="kira-post-footer">
-		
+    const loadGiscus = () => {
+        const config = Object.assign({
+            src: 'https://giscus.app/client.js',
+            'data-repo': 'TTquk/comments',
+            'data-repo-id': 'R_kgDORzOO3A',
+            'data-category-id': 'DIC_kwDORzOO3M4C5ejm',
+            'data-mapping': 'pathname',
+            'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+            'data-reactions-enabled': '1',
+            crossorigin: 'anonymous',
+            async: true
+        },{"data-lang":"zh-CN","data-mapping":"pathname","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-loading":"lazy"})
 
-		
-	<div class="giscus"></div>
-  
-    <script src="https://giscus.app/client.js"
-      data-repo="TTquk/comments"
-      data-repo-id="R_kgDORzOO3A"
-      data-category="Announcements"
-      data-category-id="DIC_kwDORzOO3M4C5ejm"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="zh-CN"
-      data-loading="lazy"
-      crossorigin="anonymous"
-      async  
-    ></script>
-  
+        const ele = document.createElement('script')
+        for (let key in config) {
+            ele.setAttribute(key, config[key])
+        }
+        document.getElementById('giscus-wrap').appendChild(ele)
+    }
 
-	</div>
-	
-</div>
+    const changeGiscusTheme = theme => {
+        const sendMessage = message => {
+            const iframe = document.querySelector('iframe.giscus-frame')
+            if (!iframe) return
+            iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+        }
 
-				</div>
-			</div>
-			<div class="kira-right-column">
-	<div class="kira-search" id="kira-search" data-index="/search.json">
-		<button
-			class="kira-search-toggle"
-			type="button"
-			aria-label="站内搜索"
-			title="站内搜索（Ctrl + K）"
-		>
-			<i class="kirafont icon-search"></i>
-		</button>
-		<div
-			class="kira-search-panel"
-			role="dialog"
-			aria-label="站内搜索"
-			aria-hidden="true"
-		>
-			<div class="kira-search-box">
-				<i class="kirafont icon-search"></i>
-				<input
-					class="kira-search-input"
-					type="text"
-					placeholder="搜索文章标题或内容…"
-					autocomplete="off"
-					autocorrect="off"
-					spellcheck="false"
-					enterkeyhint="search"
-					aria-label="搜索关键词"
-				/>
-				<button class="kira-search-close" type="button" aria-label="关闭搜索">
-					<i class="kirafont icon-close"></i>
-				</button>
-			</div>
-			<div class="kira-search-status" id="kira-search-status"></div>
-			<div class="kira-search-results" id="kira-search-results"></div>
-		</div>
-	</div>
-	<div class="kira-theme">
-		<button
-			class="kira-theme-toggle"
-			type="button"
-			aria-label="切换深色模式"
-			title="切换深色 / 浅色（Ctrl + J）"
-		>
-			<svg class="kira-theme-icon kira-theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="12" cy="12" r="4.2" />
-				<path
-					d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"
-				/>
-			</svg>
-			<svg class="kira-theme-icon kira-theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M20.6 14.4A8.7 8.7 0 0 1 9.6 3.4a8.7 8.7 0 1 0 11 11z" />
-			</svg>
-		</button>
-	</div>
-	<a onclick="document.querySelector('#kira-top-header').scrollIntoView({behavior: 'smooth'});" class="kira-backtotop" aria-label="回到顶部" title="回到顶部">
-		<button class="mdui-fab mdui-ripple">
-			<i class="kirafont icon-caret-up"></i>
-		</button>
-	</a>
-</div>
+        sendMessage({
+            setConfig: {
+                theme: getGiscusTheme(theme)
+            }
+        });
+    }
 
-		</div>
-		<!-- 全局音乐播放器 -->
-		<meting-js
-			server="netease"
-			type="playlist"
-			id="18163366752"
-			fixed="true"
-			autoplay="false"
-			theme="#ad7a86"
-			loop="all"
-			order="list"
-			preload="auto"
-			mutex="true"
-			listmaxheight="340px"
-			api="https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r">
-		</meting-js>
-		<script>
-		// 播放器状态持久化 - 刷新/跳转页面后恢复播放进度
-		(function() {
-			var STORAGE_KEY = 'kira-aplayer-state';
+    Solitude.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
 
-			function saveState() {
-				var meting = document.querySelector('meting-js');
-				var ap = meting ? meting.aplayer : null;
-				if (ap && ap.list) {
-					try {
-						localStorage.setItem(STORAGE_KEY, JSON.stringify({
-							index: ap.list.index,
-							time: ap.audio ? ap.audio.currentTime : 0,
-							volume: ap.volume()
-						}));
-					} catch(e) {}
-				}
-			}
+    if ('Giscus' === 'Giscus' || !true) {
+        if (true) {
+            const giscusWrap = document.getElementById('giscus-wrap')
+            if (giscusWrap) {
+                Solitude.loadComment(giscusWrap, loadGiscus)
+            }
+        } else {
+            loadGiscus()
+        }
+    } else {
+        window.loadTwoComment = loadGiscus
+    }
+})()</script></div></div><!-- pjax--><script>function initPjax() {
+    if (typeof Pjax === 'undefined') {
+        setTimeout(initPjax, 100);
+        return;
+    }
 
-			function restoreState() {
-				var saved;
-				try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-				if (!saved) return;
+    const instance = new Pjax({
+        elements: 'a:not([target="_blank"])',
+        selectors: ["title","#body-wrap","#site-config","meta[name=\"description\"]",".js-pjax","meta[property^=\"og:\"]","#config-diff",".rs_show",".rs_hide"],
+        cacheBust: false,
+        analytics: false,
+        scrollRestoration: false
+    })
 
-				var timer = setInterval(function() {
-					var meting = document.querySelector('meting-js');
-					var ap = meting ? meting.aplayer : null;
-					if (ap && ap.list && ap.list.audios && ap.list.audios.length > 0) {
-						clearInterval(timer);
+    Solitude.pjax = instance;
 
-						try {
-							if (saved.volume !== undefined) ap.volume(saved.volume, true);
-							if (saved.index !== undefined && saved.index < ap.list.audios.length && saved.index !== ap.list.index) {
-								ap.list.switch(saved.index);
-							}
-							if (saved.time > 1) {
-								var seek = setInterval(function() {
-									if (ap.audio && ap.audio.readyState >= 2) {
-										clearInterval(seek);
-										ap.seek(saved.time);
-										ap.play();
-									}
-								}, 200);
-							} else if (saved.index > 0) {
-								setTimeout(function() { ap.play(); }, 500);
-							}
-						} catch(e) {}
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || item.innerHTML || ""
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+    })
 
-						localStorage.removeItem(STORAGE_KEY);
-					}
-				}, 500);
-			}
+    document.addEventListener('pjax:send', () => {
+        document.dispatchEvent(new CustomEvent('solitude:beforeNavigate'))
+        Solitude.disposePage?.()
+        Object.values(window.globalFn?.pjax || {}).forEach(dispose => dispose())
+        if (window.globalFn) window.globalFn.pjax = {}
+    })
 
-			// 1. 页面关闭/跳转前保存状态
-			window.addEventListener('beforeunload', saveState);
+    document.addEventListener('pjax:complete', async () => {
+        await Solitude.refresh()
 
-			// 2. 页面切换到后台时也保存（兼容性更好）
-			document.addEventListener('visibilitychange', function() {
-				if (document.hidden) saveState();
-			});
+        document.querySelectorAll('script[data-pjax]').forEach(item => {
+            const newScript = document.createElement('script')
+            const content = item.text || item.textContent || item.innerHTML || ""
+            Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+            newScript.appendChild(document.createTextNode(content))
+            item.parentNode.replaceChild(newScript, item)
+        })
 
-			// 3. 页面从 BFCache 恢复时（前进/后退），无需执行脚本，但音频可能已暂停
-			window.addEventListener('pageshow', function(e) {
-				if (e.persisted) {
-					// 页面从 BFCache 恢复，JS 状态保留了，但 audio 元素可能暂停了
-					setTimeout(function() {
-						var ap = document.querySelector('meting-js')?.aplayer;
-						if (ap && ap.audio && ap.audio.paused) ap.play();
-					}, 500);
-				}
-			});
+        Solitude.config.lazyload.enable && window.lazyLoadInstance?.update()
+        document.dispatchEvent(new CustomEvent('solitude:afterNavigate', {
+            detail: {page: Solitude.page}
+        }))
 
-			// 4. 页面加载后恢复状态
-			if (document.readyState === 'complete') restoreState();
-			else window.addEventListener('load', restoreState);
+    })
 
-			// 5. 定期保存（兜底：页面被意外关闭时至少有一些进度被保存）
-			setInterval(saveState, 30000);
-		})();
-		</script>
-	</body>
-</html>
+    document.addEventListener('pjax:error', (e) => {
+        if (e.request.status === 404) {
+            Solitude.navigate('/404.html')
+        }
+    })
+}
+
+// 初始化 Pjax
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+} else {
+    initPjax();
+}</script><!-- google adsense--><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><button class="search-close-button" type="button" aria-label="关闭搜索"><i class="solitude fas fa-xmark"></i></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="输入关键词快速查找" aria-label="输入关键词快速查找"></div><div id="search-suggestions" aria-label="热门搜索"></div><ul id="search-results" hidden></ul><div id="search-pagination"></div><div id="search-tips"></div></div></div><div id="search-mask"></div></div><div><div class="needEndHide" id="nav-music" data-solitude-action="handleMusicClick" data-solitude-event="true"><div id="nav-music-hoverTips"><button class="music-control-btn" id="music-prev" type="button" title="切换到上一首" aria-label="切换到上一首" data-solitude-action="musicSkipBack" data-solitude-stop="true"><i class="fas fa-backward-step"></i></button><button class="music-control-btn" id="music-pause" type="button" title="暂停音乐" aria-label="暂停音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-pause"></i></button><button class="music-control-btn" id="music-play" type="button" title="播放音乐" aria-label="播放音乐" data-solitude-action="musicToggle" data-solitude-stop="true"><i class="fas fa-play"></i></button><button class="music-control-btn" id="music-next" type="button" title="切换到下一首" aria-label="切换到下一首" data-solitude-action="musicSkipForward" data-solitude-stop="true"><i class="fas fa-forward-step"></i></button></div><meting-js id="3778678" server="netease" type="playlist" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random" volume="0.5"></meting-js></div></div></body></html>
