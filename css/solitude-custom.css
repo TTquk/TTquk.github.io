@@ -283,7 +283,7 @@ html[data-theme='dark'] #page-header.nav-fixed #nav {
 
 @media (max-width: 900px) {
   #nav {
-    width: calc(100% - 16px) !important;
+    width: min(272px, calc(100% - 16px)) !important;
     height: 46px !important;
     top: 8px !important;
   }
@@ -293,14 +293,34 @@ html[data-theme='dark'] #page-header.nav-fixed #nav {
   }
 }
 
+/* 移动端：下拉菜单按钮与图标排布 */
+@media (max-width: 768px) {
+  #page-header #nav #nav-right {
+    margin-right: 6px !important;
+  }
+
+  #nav #toggle-menu {
+    right: 6px;
+  }
+
+  /* 滚动后不要隐藏开往图标 */
+  #page-header.nav-fixed #nav #travellings_button {
+    opacity: 1 !important;
+  }
+}
+
 /* ============================================================
    一 C、文章页：隐藏主题自带头图，改用同一张横幅
    ============================================================ */
 
+/* 文章页：隐藏主题自带头图，改用同一张横幅 */
+.post #page-header.post-bg,
 #page-header.post-bg {
   height: 60px !important;
   min-height: 60px !important;
+  margin-bottom: 0 !important;
   background: transparent !important;
+  background-color: transparent !important;
 }
 
 #page-header.post-bg::before,
@@ -722,4 +742,17 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   height: 100% !important;
   align-items: center !important;
   justify-content: center !important;
+}
+
+/* ============================================================
+   五、音乐胶囊：滚到页面底部不隐藏
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .needEndHide.hide,
+  #nav-music.hide {
+    bottom: 20px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
 }
