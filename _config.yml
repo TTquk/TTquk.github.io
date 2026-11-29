@@ -102,7 +102,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: kira
+theme: solitude
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
@@ -111,9 +111,6 @@ deploy:
     repo: https://github.com/TTquk/TTquk.github.io.git
     branch: main
   - type: hexo-seo-submit
-
-aplayer:
-  asset_inject: false # 禁止 aplayer 注入资源
 
 # Sitemap
 sitemap:
@@ -135,10 +132,13 @@ feed:
   autodiscovery: true
   template:
 
-# 站内搜索索引
-## 生成 /search.json，供右上角搜索框使用（生成逻辑见 scripts/search-generator.js）
-search_json:
-  content_limit: 3000 # 每篇文章收录的正文字符数，0 表示不限制
+# 站内搜索索引（Solitude 本地搜索）
+## 生成 /search.xml，供左侧栏搜索框使用
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
 
 # SEO Auto Submit
 ## Docs: https://github.com/tardis-ksh/hexo-seo-submit

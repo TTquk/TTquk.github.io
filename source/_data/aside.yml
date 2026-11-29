@@ -1,0 +1,26 @@
+# ============================================================
+# 自定义侧边栏卡片（主题通过 site.data.aside 读取）
+# 结构参考主题 layout/includes/widgets/aside/asideCustom.pug
+# 内容由 /js/sidebar-extra.js 动态渲染
+# ============================================================
+
+- name: calendar
+  id: card-widget-calendar
+  icon: fas fa-calendar-days
+  title: 日历
+  content_class: item-content
+  content_html: '<div id="aside-calendar" class="aside-cal"><div class="aside-cal__loading">加载中…</div></div>'
+
+- name: schedule
+  id: card-widget-schedule
+  icon: fas fa-hourglass-half
+  title: 进度
+  content_class: item-content
+  content_html: '<div id="aside-schedule" class="aside-sch"><div class="aside-cal__loading">加载中…</div></div>'
+
+- name: archives
+  id: card-widget-archives
+  icon: fas fa-folder-open
+  title: 归档
+  content_class: item-content
+  content_html: '<div id="aside-archives" class="aside-arc"><div class="aside-cal__loading">加载中…</div></div>'

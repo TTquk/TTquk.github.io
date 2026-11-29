@@ -1,6 +1,6 @@
 ---
 title: 关于本人
-layout: about
+aside: true
 ---
 
 ## 关于我

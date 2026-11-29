@@ -1,0 +1,274 @@
+# ============================================================
+# Solitude 主题配置（对齐官方演示站 solitude-demo.efu.me）
+# 该文件会深度合并到主题默认配置之上
+# ============================================================
+
+# 站点信息
+site:
+  name:
+    class: text
+    custom: TT清沫ukの博客
+  icon: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+
+# 导航栏（分组下拉菜单，与演示站一致）
+nav:
+  menu:
+    首页: /
+    文库:
+      全部文章: /archives/
+      全部分类: /categories/
+      全部标签: /tags/
+    友链:
+      友情链接: /friends.html
+      宝藏博主: javascript:travelling()
+    我的:
+      关于本站: /about.html
+  right:
+    # 随机一篇文章
+    random: true
+    custom:
+      - name: 开往
+        url: https://www.travellings.cn/go.html
+        icon: fas fa-train
+        id: travellings_button
+
+# 首页顶部推荐位（保持关闭，沿用自定义横幅）
+hometop:
+  enable: false
+
+# 侧边栏：0 = 左侧，1 = 右侧
+aside:
+  position: 0
+  home:
+    noSticky: 'about,calendar,schedule,archives'
+    Sticky: 'allInfo'
+  post:
+    noSticky: 'about,calendar'
+    Sticky: 'newestPost'
+  page:
+    noSticky: 'about,calendar'
+    Sticky: 'newestPost,allInfo'
+  my_card:
+    author:
+      img: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+    description: 记录瞬间，分享思考。
+    content: 一个对世界充满好奇的普通人
+    state:
+      morning: ✨ 早上好，新的一天开始了
+      noon: 🍲 午餐时间
+      afternoon: 🌞 下午好
+      night: 早点休息
+      goodnight: 晚安 😴
+    witty_words:
+      - 今天也要元气满满
+      - 慢慢来，比较快
+      - 愿你被这个世界温柔以待
+    information:
+      GitHub: https://github.com/TTquk/ || fab fa-github
+      Bilibili: https://space.bilibili.com/3546738451286034 || fab fa-bilibili
+      QQ: tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com || fab fa-qq
+      RSS: /atom.xml || fas fa-rss
+  toc:
+    post: true
+    page: false
+    vague: true
+  tags:
+    enable: true
+    limit: 30
+  siteinfo:
+    postcount: true
+    wordcount: false
+    pv: false
+    uv: false
+    updatetime: true
+    runtimeenable: true
+    runtime: '2026-03-28 00:00:00'
+
+# 页面默认值
+page:
+  archives: 0
+  default:
+    cover:
+      - /image/solitude-cover.svg
+
+# 文章默认值
+post:
+  default:
+    cover:
+      - /image/solitude-cover.svg
+    locate: China
+    copyright:
+      enable: true
+      author: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+      license: CC BY-NC-SA 3.0 CN
+      licenurl: https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh
+  meta:
+    date: true
+    updated: false
+    locate: false
+    wordcount: false
+    readtime: false
+    pv: false
+    comment: false
+
+# 主题色：还原演示站默认（浅色 #425AEF / 深色 #ffc848）
+theme_color:
+  light: '#425AEF'
+  dark: '#ffc848'
+  nav_hover_text:
+    light: '#ffffff'
+    dark: '#1b1c20'
+
+# 显示模式：跟随系统（与演示站一致）
+display_mode:
+  type: auto
+  universe: false
+
+# 关闭简繁转换浮动按钮（按需求不加）
+translate:
+  enable: false
+
+# 中控台（右侧抽屉：标签 + 归档）
+console:
+  enable: true
+  recentComment:
+    enable: false
+    storage: 0.2
+  card:
+    tags: true
+    archive: month
+
+# 音乐胶囊（左下角折叠播放器）
+# ⚠️ meting.qjqq.cn 会拦截跨域请求，改用支持 CORS 的 injahow 公共 API
+meting_api: 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id'
+capsule:
+  enable: true
+  # 网易云歌单 / 单曲 ID（换成你自己的）
+  id: 3778678
+  server: netease
+  type: playlist
+  volume: 0.5
+
+# 字体
+font:
+  font-size: 16px
+  code-font-size: 15px
+  font-family: 'PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif'
+  code-font-family: 'Menlo, Monaco, Consolas, monospace'
+
+# 关闭 nib 前缀注入（避免 nib 1.2 与 CSS 变量 opacity 的编译冲突，现代浏览器不需要）
+css_prefix: false
+
+# 首页文章列表：一行一个（与演示站一致）
+index_post_list:
+  direction: column
+  column: 1
+  cover: both
+
+# 代码块
+highlight:
+  enable: true
+  limit: 200
+  copy: true
+  expand: true
+  theme: mac
+  color: default
+
+# 图片灯箱（medium-zoom 的加载时序会打断主脚本初始化，先关闭）
+mediumZoom: false
+fancybox: false
+# 关闭主题的图片懒加载：其过滤器会把 <script src> 误写成 data-lazy-src，导致 JS 失效
+lazyload:
+  enable: false
+  field: site
+  placeholder: ''
+  errorimg: /img/error_load.avif
+
+# 加载动画
+loading:
+  fullpage: false
+  favicon: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+  pace: true
+
+# OpenGraph
+OpenGraph:
+  enable: true
+  options:
+    twitter_card: summary
+
+# 评论区：Giscus
+comment:
+  use: giscus
+  lazyload: true
+  count: false
+  newest_comment:
+    enable: false
+giscus:
+  repo: TTquk/comments
+  repo_id: R_kgDORzOO3A
+  category_id: DIC_kwDORzOO3M4C5ejm
+  theme:
+    light: light
+    dark: dark
+  option:
+    data-lang: zh-CN
+    data-mapping: pathname
+    data-strict: '0'
+    data-reactions-enabled: '1'
+    data-emit-metadata: '0'
+    data-input-position: top
+    data-loading: lazy
+
+# 站内搜索（索引由 hexo-generator-searchdb 生成到 /search.xml）
+search:
+  enable: true
+  type: local
+  local:
+    preload: true
+
+# 页脚
+footer:
+  information:
+    author: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
+    left:
+      GitHub: https://github.com/TTquk/ || fab fa-github
+      Bilibili: https://space.bilibili.com/3546738451286034 || fab fa-bilibili
+    right:
+      RSS: /atom.xml || fas fa-rss
+  group:
+    导航:
+      归档: /archives/
+      分类: /categories/
+      标签: /tags/
+      朋友: /friends.html
+      关于: /about.html
+  randomlink: false
+  beian:
+    - name: 萌ICP备20266328号
+      url: https://icp.gov.moe/?keyword=20266328
+  links:
+    - name: RSS
+      url: /atom.xml
+      icon:
+        - fas fa-rss
+    - name: License
+      url: https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh
+      icon:
+        - fab fa-creative-commons
+        - fab fa-creative-commons-by
+        - fab fa-creative-commons-nc
+        - fab fa-creative-commons-sa
+
+# 右下角悬浮按钮（已按需求关闭）
+rightside:
+  enable: false
+  percent: false
+  hide:
+    enable: false
+
+# 自定义样式与脚本
+extends:
+  head:
+    - <link rel="stylesheet" href="/css/solitude-custom.css">
+  body:
+    - <script src="/js/sidebar-extra.js" defer></script>
