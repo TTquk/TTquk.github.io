@@ -66,7 +66,7 @@ aside:
     information:
       GitHub: https://github.com/TTquk/ || fab fa-github
       Bilibili: https://space.bilibili.com/3546738451286034 || fab fa-bilibili
-      QQ: tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com || fab fa-qq
+      QQ: tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=3950769322&website=www.oicqzone.com || fab fa-qq
       RSS: /atom.xml || fas fa-rss
   toc:
     post: true
