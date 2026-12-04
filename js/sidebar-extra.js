@@ -210,4 +210,136 @@
     init();
   }
   document.addEventListener('pjax:complete', init);
+
+  /* ---------------- 音乐馆：移动端播放列表抽屉 ---------------- */
+
+  function getMusicList() {
+    return document.querySelector('#Music-page .aplayer-list');
+  }
+
+  function hideMusicList() {
+    var meting = document.querySelector('#Music-page meting-js');
+    var aplayer = meting && meting.aplayer;
+    if (aplayer && aplayer.list && typeof aplayer.list.hide === 'function') {
+      aplayer.list.hide();
+      return;
+    }
+    var list = getMusicList();
+    if (list) list.classList.add('aplayer-list-hide');
+  }
+
+  function foldMusicList() {
+    // 只在窄屏处理：宽屏时列表是常驻侧栏，不需要折叠
+    if (window.innerWidth > 798) return;
+    hideMusicList();
+  }
+
+  // 主题里收起抽屉的唯一入口是「点击歌词」，但抽屉展开后会盖住右上角的列表开关，
+  // 手机上等于打不开也关不掉，所以这里补一个关闭按钮 + 点击抽屉外部收起
+  function setupMusicListClose() {
+    var list = getMusicList();
+    if (!list) return false;
+    if (list.dataset.closeReady === '1') return true;
+    list.dataset.closeReady = '1';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'music-list-close';
+    btn.setAttribute('aria-label', '收起播放列表');
+    btn.innerHTML = '<i class="fas fa-times"></i>';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      hideMusicList();
+    });
+    list.appendChild(btn);
+
+    if (!document.documentElement.dataset.musicOutsideBound) {
+      document.documentElement.dataset.musicOutsideBound = '1';
+      document.addEventListener('click', function (e) {
+        if (window.innerWidth > 798) return;
+        var sheet = getMusicList();
+        if (!sheet || sheet.classList.contains('aplayer-list-hide')) return;
+        if (sheet.contains(e.target)) return;
+        // 列表开关交给 APlayer 自己处理，避免和它重复切换
+        if (e.target.closest && e.target.closest('.aplayer-icon-menu')) return;
+        hideMusicList();
+      });
+    }
+    return true;
+  }
+
+  // 首屏没有封面时主题不会给 #Music-bg 设置背景，页面会变成一块灰色；
+  // 另外 meting 返回的封面往往只有 90×90，铺满背景会糊成一片，
+  // 这里：封面够大就用封面，否则用站点横幅图兜底
+  function applyMusicBg() {
+    var bg = document.getElementById('Music-bg');
+    var pic = document.querySelector('#Music-page .aplayer-pic');
+    if (!bg || !pic) return false;
+    if (bg.dataset.musicBgDone === '1') return true;
+
+    var raw = pic.style.backgroundImage;
+    if (!raw || raw === 'none') return false;
+
+    var match = /url\(["']?([^"')]+)["']?\)/.exec(raw);
+    var coverUrl = match ? match[1] : '';
+    var fallback = '/image/banner.jpg';
+
+    function use(src) {
+      bg.style.backgroundImage = 'url("' + src + '")';
+      bg.style.backgroundSize = 'cover';
+      bg.style.backgroundPosition = 'center center';
+      bg.style.backgroundColor = 'transparent';
+      bg.className = 'show';
+    }
+
+    if (!coverUrl) {
+      use(fallback);
+    } else {
+      var probe = new Image();
+      probe.onload = function () {
+        use(probe.naturalWidth >= 200 ? coverUrl : fallback);
+      };
+      probe.onerror = function () {
+        use(fallback);
+      };
+      probe.src = coverUrl;
+    }
+
+    bg.dataset.musicBgDone = '1';
+    return true;
+  }
+
+  function initMusic() {
+    if (!document.querySelector('#Music-page')) return;
+
+    var tries = 0;
+    var bgDone = false;
+    var foldDone = false;
+    var closeDone = false;
+
+    (function wait() {
+      var meting = document.querySelector('#Music-page meting-js');
+
+      if (meting && meting.aplayer && !foldDone) {
+        foldMusicList();
+        foldDone = true;
+      }
+      if (!closeDone) {
+        if (meting && meting.aplayer) closeDone = setupMusicListClose();
+      }
+      if (!bgDone) {
+        bgDone = applyMusicBg();
+      }
+      if ((foldDone && bgDone && closeDone) || tries++ > 60) return;
+      setTimeout(wait, 300);
+    })();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMusic);
+  } else {
+    initMusic();
+  }
+  document.addEventListener('pjax:complete', initMusic);
 })();
