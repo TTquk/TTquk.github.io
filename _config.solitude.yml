@@ -23,6 +23,7 @@ nav:
       宝藏博主: javascript:travelling()
     我的:
       关于本站: /about.html
+      音乐馆: /music/
   right:
     # 随机一篇文章
     random: true
@@ -78,8 +79,8 @@ aside:
   siteinfo:
     postcount: true
     wordcount: false
-    pv: false
-    uv: false
+    pv: true
+    uv: true
     updatetime: true
     runtimeenable: true
     runtime: '2026-03-28 00:00:00'
@@ -106,10 +107,18 @@ post:
     date: true
     updated: false
     locate: false
-    wordcount: false
-    readtime: false
-    pv: false
+    wordcount: true
+    readtime: true
+    pv: true
     comment: false
+  # 文章底部卡片
+  footer:
+    enable: true
+    desc: 本文来自 TT清沫ukの博客，记录瞬间，分享思考。
+    button:
+      enable: true
+      name: 关于本站
+      url: /about.html
 
 # 主题色：还原演示站默认（浅色 #425AEF / 深色 #ffc848）
 theme_color:
@@ -186,9 +195,133 @@ lazyload:
 
 # 加载动画
 loading:
-  fullpage: false
+  fullpage: true
   favicon: 'https://ts1.tc.mm.bing.net/th/id/OIP-C.ifh8a4Z3Q7l8q5Cm1pnN5AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'
   pace: true
+
+# 字数统计（依赖 hexo-wordcount）
+wordcount: true
+
+# 相关文章推荐
+related_post:
+  enable: true
+  limit: 2
+  date_type: created
+
+# 复制版权信息
+copy:
+  enable: true
+  copyright:
+    enable: true
+    limit: 50
+
+# 自定义右键菜单
+right_menu:
+  enable: true
+  commentBarrage: false
+  ctrlOriginalMenu: false
+  translate: false
+  custom_list:
+    - name: 随机文章
+      click: Solitude.randomPost()
+      id: menu-randomPost
+      icon: fas fa-tower-broadcast
+    - name: 全部分类
+      click: pjax.loadUrl('/categories/')
+      icon: fas fa-clone
+    - name: 全部标签
+      click: pjax.loadUrl('/tags/')
+      icon: fas fa-tags
+    - name: 音乐馆
+      click: pjax.loadUrl('/music/')
+      icon: fas fa-music
+
+# 离开页面时改标题
+lure:
+  enable: true
+  jump: 别走嘛QWQ
+  back: 欢迎回来 (｡･ω･｡)ﾉ
+
+# 纪念日全站变灰
+memorial:
+  enable: true
+  date:
+    - 7-7
+    - 9-18
+    - 12-13
+
+# 快捷键菜单（Shift + ?）
+keyboard:
+  enable: true
+  list:
+    - name: 关闭快捷菜单
+      key: K
+      func: keyboard
+    - name: 打开中控台
+      key: A
+      sco: showConsole
+    - name: 播放/暂停音乐
+      key: M
+      sco: musicToggle
+    - name: 回到首页
+      key: H
+      url: /
+
+# 404 页面
+errorpage:
+  img: /img/404.avif
+  text: 页面走丢了 QWQ
+  recommendList: true
+
+# LaTeX 公式（渲染由 scripts/katex-math.js 在构建时完成）
+katex:
+  enable: true
+  per_page: false
+  copytex: false
+
+# 静态资源 CDN：katex 样式版本需与 npm katex 包一致，否则公式样式会错位
+CDN:
+  options:
+    katex: https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
+
+# Mermaid 图表
+mermaid: true
+
+# Chart.js 图表
+chart: true
+
+# 音乐馆页面（/music/）
+music:
+  enable: true
+  id: 3778678
+  server: netease
+  type: playlist
+  volume: 0.8
+  mutex: true
+  order: list
+
+# 弹幕留言板（对应 /message/ 页面，已下线）
+# ⚠️ 弹幕只支持 Valine / Twikoo / Waline / Artalk，重新启用需要先部署评论后端
+envelope:
+  enable: false
+  line: 10
+  speed: 20
+  hover: true
+  loop: true
+  page: /message/
+
+# 即刻短文（对应 /essay/ 页面，已下线）
+brevity:
+  enable: false
+  home_mini: false
+  music: false
+  page: /essay/
+  style: 1
+  strip: 30
+
+# 不蒜子访问量统计
+busuanzi: true
+busuanzi_use: 0
 
 # OpenGraph
 OpenGraph:
@@ -196,13 +329,22 @@ OpenGraph:
   options:
     twitter_card: summary
 
-# 评论区：Giscus
+# 评论区：使用 Giscus（基于 GitHub Discussions，无需自建后端）
+# 以后如果要换成 Waline，把 use 改成：Waline,giscus
 comment:
   use: giscus
   lazyload: true
   count: false
   newest_comment:
     enable: false
+
+# Waline（未启用：envId 为空；中控台最新评论需要它做数据源）
+# 部署方式见 README 中的「Waline 部署」说明，把 envId 换成你的服务地址即可
+waline:
+  envId:
+  pageview: false
+  option:
+
 giscus:
   repo: TTquk/comments
   repo_id: R_kgDORzOO3A
@@ -223,6 +365,14 @@ giscus:
 search:
   enable: true
   type: local
+  # 搜索结果页的标签快捷筛选（需与真实标签名一致）
+  tags:
+    - Linux
+    - DDoS
+    - 社会工程学
+    - 博客
+    - 评论系统
+    - 静态网站
   local:
     preload: true
 

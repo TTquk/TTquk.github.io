@@ -756,3 +756,68 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
     visibility: visible !important;
   }
 }
+
+/* ============================================================
+   六、音乐馆：移动端播放列表抽屉的关闭按钮
+   主题只有「点击歌词」能收起抽屉，而抽屉展开后会盖住列表开关，
+   这里给抽屉加一个明确的关闭按钮（由 sidebar-extra.js 注入）
+   ============================================================ */
+
+/* 宽屏下播放列表是常驻侧栏，不需要关闭按钮 */
+#Music-page .music-list-close {
+  display: none;
+}
+
+@media (max-width: 798px) {
+  #Music-page .aplayer-list {
+    box-sizing: border-box;
+    padding-top: 48px;
+  }
+
+  #Music-page .music-list-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--efu-secondbg);
+    color: var(--efu-fontcolor);
+    font-size: 14px;
+    line-height: 1;
+    box-shadow: none;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  #Music-page .music-list-close:hover,
+  #Music-page .music-list-close:active {
+    background: var(--efu-main);
+    color: #fff;
+  }
+
+  #Music-page .music-list-close:active {
+    transform: scale(0.92);
+  }
+
+  /* 抽屉顶部的小把手，暗示可以收起 */
+  #Music-page .aplayer-list::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 99px;
+    background: var(--efu-fontcolor);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+}

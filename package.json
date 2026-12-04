@@ -28,7 +28,9 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-seo-submit": "^2.0.0",
     "hexo-server": "^3.0.0",
-    "hexo-theme-solitude": "^4.0.0"
+    "hexo-theme-solitude": "^4.0.0",
+    "hexo-wordcount": "^6.0.1",
+    "katex": "^0.19.1"
   },
   "devDependencies": {
     "patch-package": "^8.0.1"
