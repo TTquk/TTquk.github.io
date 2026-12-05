@@ -764,6 +764,17 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   border: 0;
 }
 
+/* 文章里的品牌图标（评论系统对比等）：统一尺寸并居中，避免撑满整行
+   选择器要压过主题的 .article-container img:not(.post_bg){max-width:90%} */
+.article-container img[src*='/image/logos/']:not(.post_bg) {
+  display: block;
+  max-width: 200px;
+  height: auto;
+  margin: 1.2rem auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
 /* ============================================================
    五、音乐胶囊：滚到页面底部不隐藏
    ============================================================ */
