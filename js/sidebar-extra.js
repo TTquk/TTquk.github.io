@@ -211,6 +211,32 @@
   }
   document.addEventListener('pjax:complete', init);
 
+  /* ---------------- 文章表格：窄屏横向滚动，避免挤压/溢出 ---------------- */
+
+  // 列数较多的表格在窄屏上会被压成一条条竖线，甚至撑出文章区域，
+  // 这里给它们套一层可横向滚动的容器
+  function enhanceTables() {
+    var tables = document.querySelectorAll('.article-container > table');
+    Array.prototype.forEach.call(tables, function (table) {
+      if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+
+      var cols = table.rows && table.rows[0] ? table.rows[0].cells.length : 0;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      if (cols >= 4) wrap.classList.add('table-scroll-wide');
+
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceTables);
+  } else {
+    enhanceTables();
+  }
+  document.addEventListener('pjax:complete', enhanceTables);
+
   /* ---------------- 音乐馆：移动端播放列表抽屉 ---------------- */
 
   function getMusicList() {

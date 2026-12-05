@@ -775,6 +775,28 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   object-fit: contain;
 }
 
+/* 文章表格：宽表格在窄屏下横向滚动，而不是被挤压变形或撑出正文区域 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2rem 0;
+}
+
+.table-scroll > table {
+  margin: 0;
+}
+
+/* 列数 ≥ 4 的表格在窄屏下不换行，保证每列还有可读宽度 */
+@media (max-width: 1000px) {
+  .table-scroll-wide > table {
+    white-space: nowrap;
+  }
+
+  .table-scroll-wide {
+    border-radius: 8px;
+  }
+}
+
 /* ============================================================
    五、音乐胶囊：滚到页面底部不隐藏
    ============================================================ */
