@@ -10,72 +10,76 @@ links:
       - name: 他说
         link: https://090909.top
         avatar: https://090909.top/assets/images/logo.ico
-        descr: ''
+        descr: 梁栋烨的博客网站。
       - name: 夏夜流萤
         link: https://blog.cuteleaf.cn
         avatar: https://weavatar.com/avatar/d252655d40d6874417a720bad0a6c5f77f8f6a1fd2f882f8f338402dc37e4190?s=640
-        descr: ''
+        descr: 飞萤之火自无梦的长夜亮起，绽放在终竟的明天。
       - name: 高新炀
         link: https://xinyang-gao.github.io
         avatar: https://xinyang-gao.github.io/assets/avatar.webp
-        descr: ''
+        descr: 一个装着些稀奇古怪东西的个人小站，欢迎来逛逛~
       - name: gc的小站
         link: https://gcweb.cc
         avatar: https://www.gcweb.cc/static/img/pig.jpg
-        descr: ''
+        descr: 综合性网站，希望对你有帮助
       - name: 赤茶
         link: https://cynosura.one/
         avatar: https://cynosura.one/_astro/profile-avatar.C65s8z-Z_Z2lHCL7.webp
-        descr: ''
+        descr: Trying to light up the dark.
       - name: timochan
         link: https://www.timochan.cn/
         avatar: https://www.timochan.cn/api/objects/icon/9s6tbcvax674yv2m88.jpg
-        descr: ''
+        descr: Let's start learning
       - name: Azusemisa
         link: https://www.azusemisa.top
         avatar: https://azusemisa.top/img/avatar.webp
-        descr: ''
+        descr: 一只咸鱼肥宅，兼职学生党
       - name: xf_blog
         link: https://xfcnl.github.io/
         avatar: https://cdn.jsdelivr.net/gh/xfcnl/xfcnl.github.io@main/image/MEITU_20260128_220225596.jpg
-        descr: ''
+        descr: 立志用 cloudflare workers，GitHub pages 和 vercel 做出整个互联网的up（虽然不会成功
       - name: Welcome to - 小枫_QWQ的Blog
         link: https://blog.xiaofengqwq.com
         avatar: https://q.qlogo.cn/headimg_dl?dst_uin=1432777209&spec=640&img_type=jpg
-        descr: ''
+        descr: 欢迎来到小枫_QWQ的Blog！这是一个致力于分享前后端技术的博客。同时也分享一些闲聊碎语
       - name: Mark 的自留地
         link: https://markxu.icu
         avatar: https://markxu.icu/images/IMG_1766.JPG
-        descr: ''
+        descr: 慢慢更新，慢慢打磨，认真分享，认真生活
       - name: zhxycn
         link: https://owo.cab/
         avatar: https://static.owo.cab/avatar.webp
-        descr: ''
+        descr: 银汉凝睫上，璇玑坠瞳渊~
       - name: Hyde
         link: https://seasir.top/
         avatar: https://seasir.top/assets/avatar.avif
-        descr: ''
+        descr: 人心中的成见是一座大山
       - name: 可爱のElaina
         link: https://blog.yhx1415926.top
         avatar: https://blog.yhx1415926.top/assets/music/cover/cover.jpeg
-        descr: ''
+        descr: 或许是不知梦的缘故，流离之人追逐幻影
       - name: 凛星RinStel
         link: https://rinx.nz
         avatar: https://rinx.nz/images/avatar_comp.webp
-        descr: ''
+        descr: 物来顺应, 未来不迎, 当下不杂, 既过不恋
       - name: B84F2246 的节点
         link: https://blog.b84f2246.top/
         avatar: https://assets.b84f2246.top/img/avatar.avif
-        descr: ''
+        descr: TECH OTAKUS SAVE THE WORLD!
       - name: JerryLife
         link: https://www.jerry-nis.top
         avatar: https://img.jerry-nis.top/d8703c5c-4c4a-49cc-bd94-3363c9eda2d8.png
-        descr: ''
+        descr: Enjoy life
       - name: Brandon's Blog
         link: https://blog.oopss.top
         avatar: https://jsd.oopss.top/npm/br-blog@1.0.11/img/icon.webp
-        descr: ''
+        descr: Brandon 的个人博客
       - name: linmeng'blog
         link: https://kslinmeng.cn/
         avatar: https://cdn.kslinmeng.cn/gh/tanf/my-photos@main/new-windows1/20260901222623983.png
-        descr: ''
+        descr: 爱吃柠檬
+      - name: momoniu.cn
+        link: https://momoniu.cn
+        avatar: https://momoniu.cn/img/img.webp
+        descr: 记录鞭打AI的过程
