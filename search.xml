@@ -64,8 +64,7 @@
   <entry>
     <title>4月8号峰值</title>
     <url>/2026/04/08/4%E6%9C%888%E5%8F%B7/</url>
-    <content><![CDATA[<p><img src="https://cdn.phototourl.com/free/2026-04-10-fa3874c8-747a-491d-b547-5db50c125b7a.png" alt="2026-04-10-97a76215-81cf-4538-bd29-71a1fde4370e"></p>
-<table>
+    <content><![CDATA[<table>
 <thead>
 <tr>
 <th>TTqmuk</th>
@@ -112,20 +111,6 @@
       </tags>
   </entry>
   <entry>
-    <title>今天过生日啦!</title>
-    <url>/2026/11/21/birthday/</url>
-    <content><![CDATA[<p>2026年11月21日，我的15岁生日，我第一次以博客的形式记录我的生日，我没有发朋友圈，我只写了这一篇博客（因为我不喜欢发朋友圈）。<br>我定了哈根达斯的一个冰淇淋蛋糕，我怕吃不完就定了很小一个（其实是大的太贵了），蛋糕配了几块干冰，我就拿它们做化学课上的实验。订蛋糕的时候我看蛋糕是黑棕色的就以为它是巧克力味的我喜欢吃巧克力就定了，结果一尝发现是咖啡味的qwq…</p>
-<p>冰淇淋太硬了切都切不动，于是今天就吃了一点点，还剩了很多明天吃。</p>
-<p>就写到这了owo</p>
-]]></content>
-      <categories>
-        <category>日常随笔</category>
-      </categories>
-      <tags>
-        <tag>生日</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Hello World</title>
     <url>/2026/03/28/hello-world/</url>
     <content><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
@@ -151,6 +136,20 @@
       </tags>
   </entry>
   <entry>
+    <title>今天过生日啦!</title>
+    <url>/2026/11/21/birthday/</url>
+    <content><![CDATA[<p>2026年11月21日，我的15岁生日，我第一次以博客的形式记录我的生日，我没有发朋友圈，我只写了这一篇博客（因为我不喜欢发朋友圈）。<br>我定了哈根达斯的一个冰淇淋蛋糕，我怕吃不完就定了很小一个（其实是大的太贵了），蛋糕配了几块干冰，我就拿它们做化学课上的实验。订蛋糕的时候我看蛋糕是黑棕色的就以为它是巧克力味的我喜欢吃巧克力就定了，结果一尝发现是咖啡味的qwq…</p>
+<p>冰淇淋太硬了切都切不动，于是今天就吃了一点点，还剩了很多明天吃。</p>
+<p>就写到这了owo</p>
+]]></content>
+      <categories>
+        <category>日常随笔</category>
+      </categories>
+      <tags>
+        <tag>生日</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>🐧Linux命令教程大全-从入门到精通</title>
     <url>/2026/06/27/linux-command/</url>
     <content><![CDATA[<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ol>
@@ -172,7 +171,22 @@
 </ol>
 <hr>
 <h2 id="1-Linux-系统概述"><a href="#1-Linux-系统概述" class="headerlink" title="1. Linux 系统概述"></a>1. Linux 系统概述</h2><h3 id="什么是-Linux？"><a href="#什么是-Linux？" class="headerlink" title="什么是 Linux？"></a>什么是 Linux？</h3><p><strong>Linux</strong> 是一个开源的类 Unix 操作系统内核，由 Linus Torvalds 于 1991 年首次发布。如今，Linux 已成为服务器领域的主导操作系统，也是 Android 系统的底层核心。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">mindmap<br>  root((Linux 系统))<br>    内核 Kernel<br>      进程管理<br>      内存管理<br>      文件系统<br>      设备驱动<br>      网络协议栈<br>    Shell<br>      Bash<br>      Zsh<br>      Fish<br>    应用层<br>      命令行工具<br>      GUI 桌面<br>      服务守护进程<br></code></pre></td></tr></table></figure>
+<div class="mermaid">mindmap
+  root((Linux 系统))
+    内核 Kernel
+      进程管理
+      内存管理
+      文件系统
+      设备驱动
+      网络协议栈
+    Shell
+      Bash
+      Zsh
+      Fish
+    应用层
+      命令行工具
+      GUI 桌面
+      服务守护进程</div>
 
 <h3 id="主流-Linux-发行版"><a href="#主流-Linux-发行版" class="headerlink" title="主流 Linux 发行版"></a>主流 Linux 发行版</h3><table>
 <thead>
@@ -228,7 +242,13 @@
 
 <hr>
 <h2 id="3-终端与-Shell-基础"><a href="#3-终端与-Shell-基础" class="headerlink" title="3. 终端与 Shell 基础"></a>3. 终端与 Shell 基础</h2><h3 id="什么是-Shell？"><a href="#什么是-Shell？" class="headerlink" title="什么是 Shell？"></a>什么是 Shell？</h3><p><strong>Shell</strong> 是用户与 Linux 内核之间的<strong>命令解释器</strong>。你输入命令，Shell 将其翻译给内核执行，然后将结果返回给你。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[👤 用户] --&gt;|输入命令| B[🐚 Shell]<br>    B --&gt;|系统调用| C[⚙️ Linux 内核]<br>    C --&gt;|操作| D[💾 硬件]<br>    D --&gt;|返回| C<br>    C --&gt;|返回| B<br>    B --&gt;|显示结果| A<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart LR
+    A[👤 用户] --&gt;|输入命令| B[🐚 Shell]
+    B --&gt;|系统调用| C[⚙️ Linux 内核]
+    C --&gt;|操作| D[💾 硬件]
+    D --&gt;|返回| C
+    C --&gt;|返回| B
+    B --&gt;|显示结果| A</div>
 
 <h3 id="常用-Shell"><a href="#常用-Shell" class="headerlink" title="常用 Shell"></a>常用 Shell</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 查看当前使用的 Shell</span><br><span class="hljs-built_in">echo</span> <span class="hljs-variable">$SHELL</span>          <span class="hljs-comment"># 输出: /bin/bash</span><br><br><span class="hljs-comment"># 查看系统中可用的 Shell</span><br><span class="hljs-built_in">cat</span> /etc/shells<br><br><span class="hljs-comment"># 切换 Shell（需要重新登录生效）</span><br>chsh -s /bin/zsh<br></code></pre></td></tr></table></figure>
 
@@ -246,7 +266,14 @@
 </blockquote>
 <h3 id="文件操作"><a href="#文件操作" class="headerlink" title="文件操作"></a>文件操作</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># touch - 创建空文件或更新文件时间戳</span><br><span class="hljs-built_in">touch</span> newfile.txt            <span class="hljs-comment"># 创建空文件</span><br><span class="hljs-built_in">touch</span> file&#123;1..10&#125;.txt        <span class="hljs-comment"># 批量创建 file1.txt ~ file10.txt</span><br><br><span class="hljs-comment"># cp - 复制文件或目录</span><br><span class="hljs-built_in">cp</span> source.txt dest.txt       <span class="hljs-comment"># 复制文件</span><br><span class="hljs-built_in">cp</span> -r source_dir/ dest_dir/  <span class="hljs-comment"># 递归复制目录</span><br><span class="hljs-built_in">cp</span> -i source.txt dest.txt    <span class="hljs-comment"># 覆盖前确认</span><br><span class="hljs-built_in">cp</span> -v source.txt dest.txt    <span class="hljs-comment"># 显示复制过程</span><br><span class="hljs-built_in">cp</span> -p source.txt dest.txt    <span class="hljs-comment"># 保留文件属性（权限、时间戳）</span><br><span class="hljs-built_in">cp</span> -a source_dir/ dest_dir/  <span class="hljs-comment"># 归档复制（保留所有属性）</span><br><br><span class="hljs-comment"># mv - 移动或重命名文件/目录</span><br><span class="hljs-built_in">mv</span> oldname.txt newname.txt   <span class="hljs-comment"># 重命名</span><br><span class="hljs-built_in">mv</span> file.txt /home/alice/     <span class="hljs-comment"># 移动文件</span><br><span class="hljs-built_in">mv</span> -i old new                <span class="hljs-comment"># 覆盖前确认</span><br><span class="hljs-built_in">mv</span> *.txt archive/            <span class="hljs-comment"># 移动所有 .txt 文件</span><br><br><span class="hljs-comment"># ln - 创建链接</span><br><span class="hljs-built_in">ln</span> -s /path/to/target linkname   <span class="hljs-comment"># 创建软链接（符号链接）</span><br><span class="hljs-built_in">ln</span> /path/to/target linkname      <span class="hljs-comment"># 创建硬链接</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="软链接-vs-硬链接"><a href="#软链接-vs-硬链接" class="headerlink" title="软链接 vs 硬链接"></a>软链接 vs 硬链接</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    subgraph 软链接<br>        A[软链接文件] -.-&gt;|指向路径| B[原始文件数据]<br>    end<br>    subgraph 硬链接<br>        C[硬链接文件] --&gt;|指向同一 inode| D[文件数据块]<br>        E[原始文件] --&gt;|指向同一 inode| D<br>    end<br></code></pre></td></tr></table></figure>
+<h3 id="软链接-vs-硬链接"><a href="#软链接-vs-硬链接" class="headerlink" title="软链接 vs 硬链接"></a>软链接 vs 硬链接</h3><div class="mermaid">flowchart LR
+    subgraph 软链接
+        A[软链接文件] -.-&gt;|指向路径| B[原始文件数据]
+    end
+    subgraph 硬链接
+        C[硬链接文件] --&gt;|指向同一 inode| D[文件数据块]
+        E[原始文件] --&gt;|指向同一 inode| D
+    end</div>
 
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 软链接（符号链接）</span><br><span class="hljs-built_in">ln</span> -s /usr/bin/python3 /usr/bin/python<br><span class="hljs-comment"># 类似 Windows 快捷方式，原始删除则链接失效</span><br><br><span class="hljs-comment"># 硬链接</span><br><span class="hljs-built_in">ln</span> /home/alice/file.txt /home/alice/hardlink<br><span class="hljs-comment"># 多个文件名指向同一数据块，删除原始不影响链接</span><br></code></pre></td></tr></table></figure>
 
@@ -543,41 +570,6 @@
       </tags>
   </entry>
   <entry>
-    <title>在山的尽头，我学会了飞</title>
-    <url>/2026/04/11/%E4%BD%A0%E5%BD%93%E5%83%8F%E9%B8%9F%E9%A3%9E%E5%BE%80%E4%BD%A0%E7%9A%84%E5%B1%B1/</url>
-    <content><![CDATA[<h2 id="正题：在山的尽头，我学会了飞"><a href="#正题：在山的尽头，我学会了飞" class="headerlink" title="正题：在山的尽头，我学会了飞"></a>正题：<strong>在山的尽头，我学会了飞</strong></h2><p><strong>副题：——读《你当像鸟飞往你的山》的觉醒与成长</strong></p>
-<hr>
-<p>《你当像鸟飞往你的山》是一本以真实经历为蓝本的自传体作品，它没有宏大的叙事，也没有华丽的辞藻，却用最朴素的语言，讲述了一个关于自我觉醒、教育力量与精神成长的深刻故事。作者塔拉·韦斯特弗，用她的生命轨迹告诉我们：真正的自由，不是出生就拥有，而是在不断学习、不断质疑、不断突破中获得的。</p>
-<hr>
-<h3 id="一、山的象征：原生环境中的困顿与束缚"><a href="#一、山的象征：原生环境中的困顿与束缚" class="headerlink" title="一、山的象征：原生环境中的困顿与束缚"></a>一、山的象征：原生环境中的困顿与束缚</h3><p>书名“你当像鸟飞往你的山”本身就是一个充满隐喻的表达。塔拉的“山”不仅仅是地理上的山区，更是一种象征：它代表了她成长过程中所处的封闭、极端与局限的环境。在那里，没有任何外界信息可以进入，没有自由思考的空间，甚至连基本的教育和医疗都缺失。</p>
-<p>她生活在“爱达荷州的山”之中，却被家庭的偏执、迷信和专制所囚禁。父亲是迷信的极端信徒，母亲则像一种情绪的容器，用爱与恐惧交织的方式把她绑在家族的信仰里。于是，塔拉的“山”成为了一座思想的囚笼。</p>
-<p>然而，她最终学会“飞”，那是一种沉重而坚定的飞翔。她不怕跌落、不怕孤独，甚至愿意背负别人的误解与批判。这种“飞”不是为了逃离现实，而是为了找到一种更真实、更自由的生活方式。</p>
-<hr>
-<h3 id="二、教育的觉醒：知识作为解放的工具"><a href="#二、教育的觉醒：知识作为解放的工具" class="headerlink" title="二、教育的觉醒：知识作为解放的工具"></a>二、教育的觉醒：知识作为解放的工具</h3><p>塔拉的转变始于教育。虽然她从未上过学校，但在她的人生关键时刻，却因为“教育”而彻底改变了命运的轨迹。</p>
-<p>在哈佛大学和剑桥大学的课堂上，她第一次看到世界是如此广阔、复杂、多面。她开始怀疑父亲的教导，开始质疑自己的信仰，开始从“我爸爸说的”走向“我所学到的”。她不仅是在学习历史、科学或文学，更是在学习如何思考、如何判断、如何辨别真假。</p>
-<p>教育的意义，在于它给予我们<strong>打开世界的眼界</strong>和<strong>思考自我内心的能力</strong>。塔拉的故事提醒我们：一个人的成长，往往不只是知识的积累，更是思维方式的转变。她告诉我们，教育是一种选择，也是一种勇气。</p>
-<hr>
-<h3 id="三、家庭的爱与束缚：在矛盾中寻找真实"><a href="#三、家庭的爱与束缚：在矛盾中寻找真实" class="headerlink" title="三、家庭的爱与束缚：在矛盾中寻找真实"></a>三、家庭的爱与束缚：在矛盾中寻找真实</h3><p>塔拉的故事也不只是对教育的赞美，更是一场深刻的家庭与自我之间的拉锯战。她的家庭中有严厉的父爱，也有沉重的桎梏；有信念的支撑，也有偏见的阴影。她曾经被迫与父亲的观点一致，甚至不敢质疑亲人，但她最终选择相信自己的眼睛，相信理性和知识。</p>
-<p>她并没有完全否定家庭的爱，只是在理解了真相之后，不再盲目遵从。这种清醒与温和的处理方式，既是一种成长，也是一种对家庭的尊重。爱并不意味着接受一切，它更应该是一种<strong>理解与引导</strong>，而不是一种<strong>压迫与控制</strong>。</p>
-<hr>
-<h3 id="四、信仰与真相：在黑暗中寻找光明"><a href="#四、信仰与真相：在黑暗中寻找光明" class="headerlink" title="四、信仰与真相：在黑暗中寻找光明"></a>四、信仰与真相：在黑暗中寻找光明</h3><p>在塔拉的成长过程中，她曾深刻地信仰着父亲的思想，认为那是“真理”。然而，当她一步步走进课堂、接触学术、阅读书籍，她开始意识到信仰与真相并不总是同一回事。她不再将“信”当作真理，而是将“理解”作为追寻真实的方式。</p>
-<p>这种转变并不是一蹴而就的，而是一种痛苦的、漫长的蜕变。她曾无数次怀疑自己是否走错了路，是否背叛了家庭。但最终，她明白，<strong>真正的信仰应该是建立在理解与责任之上</strong>，而不是对世界的封闭与抗拒。</p>
-<hr>
-<h3 id="结语：飞吧，像鸟一样，飞向真实的自己"><a href="#结语：飞吧，像鸟一样，飞向真实的自己" class="headerlink" title="结语：飞吧，像鸟一样，飞向真实的自己"></a>结语：飞吧，像鸟一样，飞向真实的自己</h3><p>《你当像鸟飞往你的山》不仅是一部关于成长的小说，更是一面镜子，映照出我们每个人内心深处的挣扎与渴望。它告诉我们，成长不仅仅是年龄的增长，更是内心的解放。当我们敢于飞出“山”，我们才能真正找到属于自己的天地。</p>
-<p>愿每一个人都能怀揣着“飞”的勇气，去寻找更广阔的世界，去追寻更真实的自己。正如书名所言：<strong>你当像鸟飞往你的山</strong>，不是为了逃离，而是为了在那片“山”中，找到属于自己的天空。</p>
-<hr>
-<p>如果你有特定的写作风格、字数要求，或者想加入某些个人观点（比如结合当代教育、女性成长、自我认同等），我可以继续帮你优化这篇读后感，让它更贴合你的表达需求。</p>
-]]></content>
-      <categories>
-        <category>读书笔记</category>
-      </categories>
-      <tags>
-        <tag>读书</tag>
-        <tag>成长</tag>
-        <tag>教育</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>🔐SSH连接服务器完整教程</title>
     <url>/2026/06/27/ssh%E5%AE%9E%E6%93%8D/</url>
     <content><![CDATA[<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ol>
@@ -593,7 +585,11 @@
 </ol>
 <hr>
 <h2 id="1-什么是-SSH"><a href="#1-什么是-SSH" class="headerlink" title="1. 什么是 SSH"></a>1. 什么是 SSH</h2><p><strong>SSH</strong>（Secure Shell）是一种加密的网络协议，用于在不安全的网络中安全地远程登录和管理服务器。它就像一条”加密隧道”，让你的电脑与远程服务器之间建立一条安全通道。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[💻 你的电脑&lt;br/&gt;SSH 客户端] &lt;--&gt;|🔒 加密隧道&lt;br/&gt;SSH Protocol| B[🖥️ 远程服务器&lt;br/&gt;SSH 服务端]<br>    <br>    style A fill:#4A90D9,color:#fff,stroke:#2B5F8E<br>    style B fill:#E67E22,color:#fff,stroke:#B5611A<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart LR
+    A[💻 你的电脑&lt;br&#x2F;&gt;SSH 客户端] &lt;--&gt;|🔒 加密隧道&lt;br&#x2F;&gt;SSH Protocol| B[🖥️ 远程服务器&lt;br&#x2F;&gt;SSH 服务端]
+    
+    style A fill:#4A90D9,color:#fff,stroke:#2B5F8E
+    style B fill:#E67E22,color:#fff,stroke:#B5611A</div>
 
 <h3 id="SSH-能做什么？"><a href="#SSH-能做什么？" class="headerlink" title="SSH 能做什么？"></a>SSH 能做什么？</h3><table>
 <thead>
@@ -625,7 +621,18 @@
 </tbody></table>
 <hr>
 <h2 id="2-准备工作"><a href="#2-准备工作" class="headerlink" title="2. 准备工作"></a>2. 准备工作</h2><p>在开始连接之前，你需要准备以下信息：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    subgraph 必备信息<br>        A[&quot;📋 IP 地址&lt;br/&gt;例如: 192.168.1.100&quot;] <br>        B[&quot;👤 用户名&lt;br/&gt;例如: root 或 admin&quot;]<br>        C[&quot;🔢 端口号&lt;br/&gt;默认: 22&quot;]<br>        D[&quot;🔐 认证方式&lt;br/&gt;密码 或 SSH 密钥&quot;]<br>    end<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#2ECC71,color:#fff<br>    style C fill:#F39C12,color:#fff<br>    style D fill:#E74C3C,color:#fff<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart TD
+    subgraph 必备信息
+        A[&quot;📋 IP 地址&lt;br&#x2F;&gt;例如: 192.168.1.100&quot;] 
+        B[&quot;👤 用户名&lt;br&#x2F;&gt;例如: root 或 admin&quot;]
+        C[&quot;🔢 端口号&lt;br&#x2F;&gt;默认: 22&quot;]
+        D[&quot;🔐 认证方式&lt;br&#x2F;&gt;密码 或 SSH 密钥&quot;]
+    end
+    
+    style A fill:#3498DB,color:#fff
+    style B fill:#2ECC71,color:#fff
+    style C fill:#F39C12,color:#fff
+    style D fill:#E74C3C,color:#fff</div>
 
 <blockquote>
 <p>💡 <strong>提示</strong>：如果你是首次使用，可以向服务器管理员索取以上信息。云服务器（如阿里云、腾讯云、AWS）通常在控制台提供这些信息。</p>
@@ -677,7 +684,18 @@
 <td>❌ 可选</td>
 </tr>
 </tbody></table>
-<h3 id="4-2-实际操作演示"><a href="#4-2-实际操作演示" class="headerlink" title="4.2 实际操作演示"></a>4.2 实际操作演示</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 你的电脑<br>    participant Server as 🖥️ 远程服务器<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 返回服务器指纹，询问是否信任<br>    PC-&gt;&gt;Server: ③ 输入 yes 确认<br>    Server--&gt;&gt;PC: ④ 要求输入密码<br>    PC-&gt;&gt;Server: ⑤ 输入密码（输入时不显示）<br>    Server--&gt;&gt;PC: ⑥ 验证通过，进入终端 ✅<br>    <br>    Note over PC,Server: 🔒 全程加密传输<br></code></pre></td></tr></table></figure>
+<h3 id="4-2-实际操作演示"><a href="#4-2-实际操作演示" class="headerlink" title="4.2 实际操作演示"></a>4.2 实际操作演示</h3><div class="mermaid">sequenceDiagram
+    participant PC as 💻 你的电脑
+    participant Server as 🖥️ 远程服务器
+    
+    PC-&gt;&gt;Server: ① ssh root@192.168.1.100
+    Server--&gt;&gt;PC: ② 返回服务器指纹，询问是否信任
+    PC-&gt;&gt;Server: ③ 输入 yes 确认
+    Server--&gt;&gt;PC: ④ 要求输入密码
+    PC-&gt;&gt;Server: ⑤ 输入密码（输入时不显示）
+    Server--&gt;&gt;PC: ⑥ 验证通过，进入终端 ✅
+    
+    Note over PC,Server: 🔒 全程加密传输</div>
 
 <p><strong>第一步：在终端输入连接命令</strong></p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></table></figure>
@@ -706,7 +724,20 @@
 
 <hr>
 <h2 id="5-进阶连接——密钥登录"><a href="#5-进阶连接——密钥登录" class="headerlink" title="5. 进阶连接——密钥登录"></a>5. 进阶连接——密钥登录</h2><p>密码登录每次都要输入密码，既麻烦又不安全。<strong>SSH 密钥登录</strong>是更推荐的方式。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TB<br>    subgraph 密钥对工作原理<br>        direction LR<br>        A[&quot;🔑 私钥 (Private Key)&lt;br/&gt;保存在你的电脑&lt;br/&gt;绝不外传！&quot;] <br>        B[&quot;🔓 公钥 (Public Key)&lt;br/&gt;上传到服务器&lt;br/&gt;可以公开&quot;]<br>    end<br>    <br>    A -.-&gt;|&quot;配对验证&quot;| B<br>    <br>    C[&quot;🔒 用公钥加密的数据&lt;br/&gt;只能用对应的私钥解密&quot;] --&gt;|验证通过| D[&quot;✅ 免密登录成功&quot;]<br>    <br>    style A fill:#E74C3C,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style D fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart TB
+    subgraph 密钥对工作原理
+        direction LR
+        A[&quot;🔑 私钥 (Private Key)&lt;br&#x2F;&gt;保存在你的电脑&lt;br&#x2F;&gt;绝不外传！&quot;] 
+        B[&quot;🔓 公钥 (Public Key)&lt;br&#x2F;&gt;上传到服务器&lt;br&#x2F;&gt;可以公开&quot;]
+    end
+    
+    A -.-&gt;|&quot;配对验证&quot;| B
+    
+    C[&quot;🔒 用公钥加密的数据&lt;br&#x2F;&gt;只能用对应的私钥解密&quot;] --&gt;|验证通过| D[&quot;✅ 免密登录成功&quot;]
+    
+    style A fill:#E74C3C,color:#fff
+    style B fill:#3498DB,color:#fff
+    style D fill:#2ECC71,color:#fff</div>
 
 <h3 id="5-1-生成-SSH-密钥对"><a href="#5-1-生成-SSH-密钥对" class="headerlink" title="5.1 生成 SSH 密钥对"></a>5.1 生成 SSH 密钥对</h3><p>在<strong>本地电脑</strong>的终端执行：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">ssh-keygen -t ed25519 -C <span class="hljs-string">&quot;your_email@example.com&quot;</span><br></code></pre></td></tr></table></figure>
@@ -773,7 +804,18 @@
 <h3 id="5-4-使用密钥登录"><a href="#5-4-使用密钥登录" class="headerlink" title="5.4 使用密钥登录"></a>5.4 使用密钥登录</h3><p>配置好之后，直接连接即可<strong>免密登录</strong>：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">ssh root@192.168.1.100<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant PC as 💻 本地&lt;br/&gt;持有私钥<br>    participant Server as 🖥️ 服务器&lt;br/&gt;存有公钥<br>    <br>    PC-&gt;&gt;Server: ① ssh root@192.168.1.100<br>    Server--&gt;&gt;PC: ② 发送随机挑战码<br>    PC-&gt;&gt;PC: ③ 用私钥签名挑战码<br>    PC-&gt;&gt;Server: ④ 返回签名结果<br>    Server-&gt;&gt;Server: ⑤ 用公钥验证签名<br>    Server--&gt;&gt;PC: ⑥ 验证通过，直接登录 ✅<br>    <br>    Note over PC,Server: 🎉 无需输入密码！<br></code></pre></td></tr></table></figure>
+<div class="mermaid">sequenceDiagram
+    participant PC as 💻 本地&lt;br&#x2F;&gt;持有私钥
+    participant Server as 🖥️ 服务器&lt;br&#x2F;&gt;存有公钥
+    
+    PC-&gt;&gt;Server: ① ssh root@192.168.1.100
+    Server--&gt;&gt;PC: ② 发送随机挑战码
+    PC-&gt;&gt;PC: ③ 用私钥签名挑战码
+    PC-&gt;&gt;Server: ④ 返回签名结果
+    Server-&gt;&gt;Server: ⑤ 用公钥验证签名
+    Server--&gt;&gt;PC: ⑥ 验证通过，直接登录 ✅
+    
+    Note over PC,Server: 🎉 无需输入密码！</div>
 
 <hr>
 <h2 id="6-SSH-配置文件"><a href="#6-SSH-配置文件" class="headerlink" title="6. SSH 配置文件"></a>6. SSH 配置文件</h2><p>频繁连接多个服务器时，每次都输入完整命令很麻烦。SSH 配置文件 <code>~/.ssh/config</code> 可以<strong>用别名代替长命令</strong>。</p>
@@ -820,17 +862,45 @@
 <h3 id="6-4-使用别名连接"><a href="#6-4-使用别名连接" class="headerlink" title="6.4 使用别名连接"></a>6.4 使用别名连接</h3><p>配置完成后，直接用别名连接，超级简洁：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 原来</span><br>ssh root@192.168.1.100 -p 22 -i ~/.ssh/id_ed25519<br><br><span class="hljs-comment"># 现在</span><br>ssh my-server<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[&quot;✏️ 输入别名&lt;br/&gt;ssh my-server&quot;] --&gt; B[&quot;📋 读取配置&lt;br/&gt;~/.ssh/config&quot;]<br>    B --&gt; C[&quot;🔍 解析为&lt;br/&gt;ssh root@192.168.1.100&quot;]<br>    C --&gt; D[&quot;🔗 建立连接&quot;]<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#3498DB,color:#fff<br>    style C fill:#2ECC71,color:#fff<br>    style D fill:#E67E22,color:#fff<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart LR
+    A[&quot;✏️ 输入别名&lt;br&#x2F;&gt;ssh my-server&quot;] --&gt; B[&quot;📋 读取配置&lt;br&#x2F;&gt;~&#x2F;.ssh&#x2F;config&quot;]
+    B --&gt; C[&quot;🔍 解析为&lt;br&#x2F;&gt;ssh root@192.168.1.100&quot;]
+    C --&gt; D[&quot;🔗 建立连接&quot;]
+    
+    style A fill:#9B59B6,color:#fff
+    style B fill:#3498DB,color:#fff
+    style C fill:#2ECC71,color:#fff
+    style D fill:#E67E22,color:#fff</div>
 
 <hr>
 <h2 id="7-常用场景"><a href="#7-常用场景" class="headerlink" title="7. 常用场景"></a>7. 常用场景</h2><h3 id="7-1-文件传输（SCP）"><a href="#7-1-文件传输（SCP）" class="headerlink" title="7.1 文件传输（SCP）"></a>7.1 文件传输（SCP）</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 上传文件到服务器</span><br>scp ./myfile.txt root@192.168.1.100:/home/user/<br><br><span class="hljs-comment"># 从服务器下载文件</span><br>scp root@192.168.1.100:/home/user/myfile.txt ./<br><br><span class="hljs-comment"># 上传整个目录</span><br>scp -r ./myfolder root@192.168.1.100:/home/user/<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[&quot;📁 本地文件&quot;] --&gt;|&quot;📤 scp 上传&quot;| B[&quot;📁 服务器&quot;]<br>    B --&gt;|&quot;📥 scp 下载&quot;| A<br>    <br>    style A fill:#3498DB,color:#fff<br>    style B fill:#E67E22,color:#fff<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart LR
+    A[&quot;📁 本地文件&quot;] --&gt;|&quot;📤 scp 上传&quot;| B[&quot;📁 服务器&quot;]
+    B --&gt;|&quot;📥 scp 下载&quot;| A
+    
+    style A fill:#3498DB,color:#fff
+    style B fill:#E67E22,color:#fff</div>
 
 <h3 id="7-2-端口转发"><a href="#7-2-端口转发" class="headerlink" title="7.2 端口转发"></a>7.2 端口转发</h3><p>将服务器的端口映射到本地：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 将服务器 3306 端口映射到本机 3306</span><br>ssh -L 3306:localhost:3306 root@192.168.1.100<br><br><span class="hljs-comment"># 将服务器 8080 端口映射到本机 9000</span><br>ssh -L 9000:localhost:8080 my-server<br></code></pre></td></tr></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    subgraph 本地<br>        A[&quot;🌐 浏览器&lt;br/&gt;访问 localhost:9000&quot;]<br>    end<br>    subgraph 隧道<br>        B[&quot;🔒 SSH 加密通道&quot;]<br>    end<br>    subgraph 远程<br>        C[&quot;🖥️ 服务器服务&lt;br/&gt;运行在 8080 端口&quot;]<br>    end<br>    <br>    A &lt;--&gt; B &lt;--&gt; C<br>    <br>    style A fill:#9B59B6,color:#fff<br>    style B fill:#E74C3C,color:#fff<br>    style C fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
+<div class="mermaid">flowchart LR
+    subgraph 本地
+        A[&quot;🌐 浏览器&lt;br&#x2F;&gt;访问 localhost:9000&quot;]
+    end
+    subgraph 隧道
+        B[&quot;🔒 SSH 加密通道&quot;]
+    end
+    subgraph 远程
+        C[&quot;🖥️ 服务器服务&lt;br&#x2F;&gt;运行在 8080 端口&quot;]
+    end
+    
+    A &lt;--&gt; B &lt;--&gt; C
+    
+    style A fill:#9B59B6,color:#fff
+    style B fill:#E74C3C,color:#fff
+    style C fill:#2ECC71,color:#fff</div>
 
 <p><strong>典型用例</strong>：</p>
 <ul>
@@ -844,7 +914,24 @@
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">┌──────────────────────────────────────────────────┐<br>│  VS Code 操作步骤：                               │<br>│                                                  │<br>│  1. 安装插件: Remote - SSH                        │<br>│     (ms-vscode-remote.remote-ssh)                │<br>│                                                  │<br>│  2. F1 → &quot;Remote-SSH: Connect to Host...&quot;        │<br>│                                                  │<br>│  3. 输入: root@192.168.1.100                     │<br>│                                                  │<br>│  4. 选择服务器上的项目目录                        │<br>│                                                  │<br>│  5. 开始像本地一样开发！                          │<br>└──────────────────────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="8-安全最佳实践"><a href="#8-安全最佳实践" class="headerlink" title="8. 安全最佳实践"></a>8. 安全最佳实践</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">mindmap<br>  root((SSH 安全))<br>    服务端配置<br>      禁用 root 密码登录<br>      修改默认 22 端口<br>      使用密钥而非密码<br>      配置防火墙白名单<br>      Fail2Ban 防暴力破解<br>    密钥管理<br>      使用 Ed25519 密钥<br>      设置密钥密码短语<br>      定期轮换密钥<br>      不同用途用不同密钥<br>    客户端安全<br>      验证服务器指纹<br>      使用 SSH Config<br>      不在公共电脑保存私钥<br>      启用 known_hosts 哈希<br></code></pre></td></tr></table></figure>
+<h2 id="8-安全最佳实践"><a href="#8-安全最佳实践" class="headerlink" title="8. 安全最佳实践"></a>8. 安全最佳实践</h2><div class="mermaid">mindmap
+  root((SSH 安全))
+    服务端配置
+      禁用 root 密码登录
+      修改默认 22 端口
+      使用密钥而非密码
+      配置防火墙白名单
+      Fail2Ban 防暴力破解
+    密钥管理
+      使用 Ed25519 密钥
+      设置密钥密码短语
+      定期轮换密钥
+      不同用途用不同密钥
+    客户端安全
+      验证服务器指纹
+      使用 SSH Config
+      不在公共电脑保存私钥
+      启用 known_hosts 哈希</div>
 
 <h3 id="8-1-核心建议"><a href="#8-1-核心建议" class="headerlink" title="8.1 核心建议"></a>8.1 核心建议</h3><table>
 <thead>
@@ -918,7 +1005,22 @@
 <li><input disabled="" type="checkbox"> 云服务器是否有公网 IP？安全组是否放行？</li>
 </ul>
 <hr>
-<h2 id="📋-速查卡片"><a href="#📋-速查卡片" class="headerlink" title="📋 速查卡片"></a>📋 速查卡片</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    Start[&quot;🚀 开始连接服务器&quot;] --&gt; Q1&#123;&quot;是首次使用&lt;br/&gt;或新服务器？&quot;&#125;<br>    <br>    Q1 --&gt;|是| GenKey[&quot;🔑 生成密钥&lt;br/&gt;ssh-keygen -t ed25519&quot;]<br>    GenKey --&gt; CopyKey[&quot;📋 复制公钥&lt;br/&gt;ssh-copy-id user@host&quot;]<br>    CopyKey --&gt; Connect[&quot;🔗 ssh user@host&quot;]<br>    <br>    Q1 --&gt;|否| Q2&#123;&quot;已配置密钥？&quot;&#125;<br>    Q2 --&gt;|是| Connect<br>    Q2 --&gt;|否| Password[&quot;🔐 密码登录&lt;br/&gt;ssh user@host&quot;]<br>    <br>    Connect --&gt; Done[&quot;✅ 连接成功！&quot;]<br>    Password --&gt; Done<br>    <br>    style Start fill:#2ECC71,color:#fff<br>    style Done fill:#2ECC71,color:#fff<br></code></pre></td></tr></table></figure>
+<h2 id="📋-速查卡片"><a href="#📋-速查卡片" class="headerlink" title="📋 速查卡片"></a>📋 速查卡片</h2><div class="mermaid">flowchart TD
+    Start[&quot;🚀 开始连接服务器&quot;] --&gt; Q1{&quot;是首次使用&lt;br&#x2F;&gt;或新服务器？&quot;}
+    
+    Q1 --&gt;|是| GenKey[&quot;🔑 生成密钥&lt;br&#x2F;&gt;ssh-keygen -t ed25519&quot;]
+    GenKey --&gt; CopyKey[&quot;📋 复制公钥&lt;br&#x2F;&gt;ssh-copy-id user@host&quot;]
+    CopyKey --&gt; Connect[&quot;🔗 ssh user@host&quot;]
+    
+    Q1 --&gt;|否| Q2{&quot;已配置密钥？&quot;}
+    Q2 --&gt;|是| Connect
+    Q2 --&gt;|否| Password[&quot;🔐 密码登录&lt;br&#x2F;&gt;ssh user@host&quot;]
+    
+    Connect --&gt; Done[&quot;✅ 连接成功！&quot;]
+    Password --&gt; Done
+    
+    style Start fill:#2ECC71,color:#fff
+    style Done fill:#2ECC71,color:#fff</div>
 
 <hr>
 <h2 id="📚-常用命令汇总"><a href="#📚-常用命令汇总" class="headerlink" title="📚 常用命令汇总"></a>📚 常用命令汇总</h2><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># ===== 基础连接 =====</span><br>ssh user@host                    <span class="hljs-comment"># 默认端口 22 连接</span><br>ssh user@host -p 2222           <span class="hljs-comment"># 指定端口连接</span><br>ssh -i ~/.ssh/key user@host     <span class="hljs-comment"># 指定私钥连接</span><br><br><span class="hljs-comment"># ===== 密钥管理 =====</span><br>ssh-keygen -t ed25519            <span class="hljs-comment"># 生成 Ed25519 密钥</span><br>ssh-copy-id user@host            <span class="hljs-comment"># 上传公钥到服务器</span><br>ssh-keygen -R host               <span class="hljs-comment"># 删除 known_hosts 中的记录</span><br><br><span class="hljs-comment"># ===== 文件传输 =====</span><br>scp file user@host:/path/        <span class="hljs-comment"># 上传文件</span><br>scp user@host:/path/file ./      <span class="hljs-comment"># 下载文件</span><br>scp -r folder user@host:/path/   <span class="hljs-comment"># 上传目录</span><br><br><span class="hljs-comment"># ===== 端口转发 =====</span><br>ssh -L 8080:localhost:80 host    <span class="hljs-comment"># 本地端口转发</span><br>ssh -R 8080:localhost:80 host    <span class="hljs-comment"># 远程端口转发</span><br><br><span class="hljs-comment"># ===== 调试 =====</span><br>ssh -v user@host                 <span class="hljs-comment"># 详细调试信息</span><br>ssh -vvv user@host               <span class="hljs-comment"># 最详细调试信息</span><br></code></pre></td></tr></table></figure>
@@ -938,31 +1040,54 @@
       </tags>
   </entry>
   <entry>
+    <title>在山的尽头，我学会了飞</title>
+    <url>/2026/04/11/%E4%BD%A0%E5%BD%93%E5%83%8F%E9%B8%9F%E9%A3%9E%E5%BE%80%E4%BD%A0%E7%9A%84%E5%B1%B1/</url>
+    <content><![CDATA[<h2 id="正题：在山的尽头，我学会了飞"><a href="#正题：在山的尽头，我学会了飞" class="headerlink" title="正题：在山的尽头，我学会了飞"></a>正题：<strong>在山的尽头，我学会了飞</strong></h2><p><strong>副题：——读《你当像鸟飞往你的山》的觉醒与成长</strong></p>
+<hr>
+<p>《你当像鸟飞往你的山》是一本以真实经历为蓝本的自传体作品，它没有宏大的叙事，也没有华丽的辞藻，却用最朴素的语言，讲述了一个关于自我觉醒、教育力量与精神成长的深刻故事。作者塔拉·韦斯特弗，用她的生命轨迹告诉我们：真正的自由，不是出生就拥有，而是在不断学习、不断质疑、不断突破中获得的。</p>
+<hr>
+<h3 id="一、山的象征：原生环境中的困顿与束缚"><a href="#一、山的象征：原生环境中的困顿与束缚" class="headerlink" title="一、山的象征：原生环境中的困顿与束缚"></a>一、山的象征：原生环境中的困顿与束缚</h3><p>书名“你当像鸟飞往你的山”本身就是一个充满隐喻的表达。塔拉的“山”不仅仅是地理上的山区，更是一种象征：它代表了她成长过程中所处的封闭、极端与局限的环境。在那里，没有任何外界信息可以进入，没有自由思考的空间，甚至连基本的教育和医疗都缺失。</p>
+<p>她生活在“爱达荷州的山”之中，却被家庭的偏执、迷信和专制所囚禁。父亲是迷信的极端信徒，母亲则像一种情绪的容器，用爱与恐惧交织的方式把她绑在家族的信仰里。于是，塔拉的“山”成为了一座思想的囚笼。</p>
+<p>然而，她最终学会“飞”，那是一种沉重而坚定的飞翔。她不怕跌落、不怕孤独，甚至愿意背负别人的误解与批判。这种“飞”不是为了逃离现实，而是为了找到一种更真实、更自由的生活方式。</p>
+<hr>
+<h3 id="二、教育的觉醒：知识作为解放的工具"><a href="#二、教育的觉醒：知识作为解放的工具" class="headerlink" title="二、教育的觉醒：知识作为解放的工具"></a>二、教育的觉醒：知识作为解放的工具</h3><p>塔拉的转变始于教育。虽然她从未上过学校，但在她的人生关键时刻，却因为“教育”而彻底改变了命运的轨迹。</p>
+<p>在哈佛大学和剑桥大学的课堂上，她第一次看到世界是如此广阔、复杂、多面。她开始怀疑父亲的教导，开始质疑自己的信仰，开始从“我爸爸说的”走向“我所学到的”。她不仅是在学习历史、科学或文学，更是在学习如何思考、如何判断、如何辨别真假。</p>
+<p>教育的意义，在于它给予我们<strong>打开世界的眼界</strong>和<strong>思考自我内心的能力</strong>。塔拉的故事提醒我们：一个人的成长，往往不只是知识的积累，更是思维方式的转变。她告诉我们，教育是一种选择，也是一种勇气。</p>
+<hr>
+<h3 id="三、家庭的爱与束缚：在矛盾中寻找真实"><a href="#三、家庭的爱与束缚：在矛盾中寻找真实" class="headerlink" title="三、家庭的爱与束缚：在矛盾中寻找真实"></a>三、家庭的爱与束缚：在矛盾中寻找真实</h3><p>塔拉的故事也不只是对教育的赞美，更是一场深刻的家庭与自我之间的拉锯战。她的家庭中有严厉的父爱，也有沉重的桎梏；有信念的支撑，也有偏见的阴影。她曾经被迫与父亲的观点一致，甚至不敢质疑亲人，但她最终选择相信自己的眼睛，相信理性和知识。</p>
+<p>她并没有完全否定家庭的爱，只是在理解了真相之后，不再盲目遵从。这种清醒与温和的处理方式，既是一种成长，也是一种对家庭的尊重。爱并不意味着接受一切，它更应该是一种<strong>理解与引导</strong>，而不是一种<strong>压迫与控制</strong>。</p>
+<hr>
+<h3 id="四、信仰与真相：在黑暗中寻找光明"><a href="#四、信仰与真相：在黑暗中寻找光明" class="headerlink" title="四、信仰与真相：在黑暗中寻找光明"></a>四、信仰与真相：在黑暗中寻找光明</h3><p>在塔拉的成长过程中，她曾深刻地信仰着父亲的思想，认为那是“真理”。然而，当她一步步走进课堂、接触学术、阅读书籍，她开始意识到信仰与真相并不总是同一回事。她不再将“信”当作真理，而是将“理解”作为追寻真实的方式。</p>
+<p>这种转变并不是一蹴而就的，而是一种痛苦的、漫长的蜕变。她曾无数次怀疑自己是否走错了路，是否背叛了家庭。但最终，她明白，<strong>真正的信仰应该是建立在理解与责任之上</strong>，而不是对世界的封闭与抗拒。</p>
+<hr>
+<h3 id="结语：飞吧，像鸟一样，飞向真实的自己"><a href="#结语：飞吧，像鸟一样，飞向真实的自己" class="headerlink" title="结语：飞吧，像鸟一样，飞向真实的自己"></a>结语：飞吧，像鸟一样，飞向真实的自己</h3><p>《你当像鸟飞往你的山》不仅是一部关于成长的小说，更是一面镜子，映照出我们每个人内心深处的挣扎与渴望。它告诉我们，成长不仅仅是年龄的增长，更是内心的解放。当我们敢于飞出“山”，我们才能真正找到属于自己的天地。</p>
+<p>愿每一个人都能怀揣着“飞”的勇气，去寻找更广阔的世界，去追寻更真实的自己。正如书名所言：<strong>你当像鸟飞往你的山</strong>，不是为了逃离，而是为了在那片“山”中，找到属于自己的天空。</p>
+<hr>
+<p>如果你有特定的写作风格、字数要求，或者想加入某些个人观点（比如结合当代教育、女性成长、自我认同等），我可以继续帮你优化这篇读后感，让它更贴合你的表达需求。</p>
+]]></content>
+      <categories>
+        <category>读书笔记</category>
+      </categories>
+      <tags>
+        <tag>读书</tag>
+        <tag>成长</tag>
+        <tag>教育</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>mc布吉岛起床空岛外挂客户端大推荐[副获取]</title>
     <url>/2026/09/26/mcclient/</url>
-    <content><![CDATA[<h2 id="ednaven"><a href="#ednaven" class="headerlink" title="ednaven"></a>ednaven</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV1Mdb56AEWZ&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+    <content><![CDATA[<h2 id="ednaven"><a href="#ednaven" class="headerlink" title="ednaven"></a>ednaven</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Mdb56AEWZ&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
-<h2 id="elowen"><a href="#elowen" class="headerlink" title="elowen"></a>elowen</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV17pYY6GEEa&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+<h2 id="elowen"><a href="#elowen" class="headerlink" title="elowen"></a>elowen</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV17pYY6GEEa&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
-<h2 id="aetherfix"><a href="#aetherfix" class="headerlink" title="aetherfix"></a>aetherfix</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV1fWb964EhN&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+<h2 id="aetherfix"><a href="#aetherfix" class="headerlink" title="aetherfix"></a>aetherfix</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV1fWb964EhN&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
-<h2 id="openzen"><a href="#openzen" class="headerlink" title="openzen"></a>openzen</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV12yVE6wE5P&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+<h2 id="openzen"><a href="#openzen" class="headerlink" title="openzen"></a>openzen</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV12yVE6wE5P&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
-<h2 id="vapev4"><a href="#vapev4" class="headerlink" title="vapev4"></a>vapev4</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV133e7zBEQG&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+<h2 id="vapev4"><a href="#vapev4" class="headerlink" title="vapev4"></a>vapev4</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV133e7zBEQG&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
-<h2 id="nolstice"><a href="#nolstice" class="headerlink" title="nolstice"></a>nolstice</h2><iframe src="https://player.bilibili.com/player.html?bvid=BV1byh16ZEDn&page=1&as_wide=1&high_quality=1&danmaku=0"
-style="width: 62em; height: 35em;"
-allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+<h2 id="nolstice"><a href="#nolstice" class="headerlink" title="nolstice"></a>nolstice</h2><div class="biliplayer"><iframe src="https://player.bilibili.com/player.html?bvid=BV1byh16ZEDn&page=1&as_wide=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe></div>
 
 <h2 id="获取"><a href="#获取" class="headerlink" title="获取"></a>获取</h2><p><a href="https://ttquk.github.io/shop/item.html?id=1">RoseShop · 云上小店 - mc客户端任选一</a></p>
 ]]></content>
@@ -973,28 +1098,6 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
         <tag>MC</tag>
         <tag>我的世界</tag>
         <tag>客户端</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>“内卷”现象背后的社会心理机制</title>
-    <url>/2026/04/06/%E5%86%85%E5%8D%B7%E7%8E%B0%E8%B1%A1%E8%83%8C%E5%90%8E%E7%9A%84%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86%E6%9C%BA%E5%88%B6/</url>
-    <content><![CDATA[<p><strong>“内卷”现象背后的社会心理机制</strong></p>
-<p>“内卷”一词近年来频繁出现在公众视野中，原本是人类学中的术语，用来描述一种社会或文化模式在达到某种形态后，无法转化为更高层次的发展，只能在内部不断复杂化、重复化。如今，它被广泛用于形容在教育、职场、竞争等领域中，个体付出越来越多努力，却难以获得相应回报，反而陷入“非理性竞争”的困境。</p>
-<p>那么，“内卷”现象背后隐藏着怎样的社会心理机制？其根源远不止于资源稀缺，更与群体心理、社会比较与不确定感密切相关。</p>
-<p>首先，<strong>社会比较心理</strong>是推动“内卷”的核心动力。人们天生倾向于通过与他人比较来评估自身价值，尤其是在升学、求职、晋升等关键节点，人们的成就感往往来源于“我比别人强”。然而，当整个群体都在“卷”时，比较的标准不断被拉高——别人加班，我也得加；别人报班，我也得报。这种“比较—追赶—焦虑—再比较”的循环，使个体陷入无法脱身的竞争陷阱，即使明知努力边际效益递减，仍不敢停下。</p>
-<p>其次，<strong>不确定感与安全感缺失</strong>加剧了“内卷”的蔓延。在经济波动、就业压力增大、阶层固化趋势明显的背景下，人们对未来充满不安全感。越是不确定，就越想通过“多做一点”来争取安全感。于是，个体将“努力”视为唯一的保底手段：只有比别人多投入，才可能避免被淘汰。这种“防御性努力”并非性格使然，而是对不确定未来的心理应激反应。</p>
-<p>此外，<strong>从众心理与群体压力</strong>也起到了推波助澜的作用。“别人都在卷，我如果不卷，是不是就会落后？”这种思维模式极具传染性。尤其在社交媒体时代，他人“奋斗”的高光时刻被不断放大，更容易引发焦虑与恐惧。人们难以抗拒“大家都在拼”的氛围，即使内心抗拒，也容易被裹挟前行。</p>
-<p>更深层看，“内卷”本质是一种<strong>异化劳动</strong>：人逐渐不再是为自我成长或兴趣而工作，而是被迫参与一场无止境的“游戏”，规则由他人制定，胜利却模糊不清。在这种环境中，努力的意义被稀释，个体的创造力与自主性被压抑。</p>
-<p>要破解“内卷”，不能仅靠个体“停止努力”，而需构建更健康的竞争环境——比如优化评价体系，打破“唯分数”“唯资历”导向，鼓励多元化发展路径；同时增强社会支持，降低不确定性，让个体真正拥有“不卷”的底气。</p>
-<p>“内卷”不是懒惰的代名词，而是社会结构失衡与心理机制失衡的共同产物。唯有正视其背后的心理逻辑，才能引导人们从被动竞争走向自主发展，让努力真正回归价值本身。</p>
-]]></content>
-      <categories>
-        <category>社会心理</category>
-      </categories>
-      <tags>
-        <tag>内卷</tag>
-        <tag>社会比较</tag>
-        <tag>心理学</tag>
       </tags>
   </entry>
   <entry>
@@ -1051,7 +1154,15 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-核心命令"><a href="#🔧-核心命令" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">npm install hexo-cli -g      <span class="hljs-comment"># 安装</span><br>hexo init my-blog            <span class="hljs-comment"># 初始化</span><br>hexo new <span class="hljs-string">&quot;我的第一篇文章&quot;</span>      <span class="hljs-comment"># 新建文章</span><br>hexo generate                <span class="hljs-comment"># 生成静态文件</span><br>hexo server                  <span class="hljs-comment"># 本地预览</span><br>hexo deploy                  <span class="hljs-comment"># 一键部署</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-框架架构"><a href="#📊-框架架构" class="headerlink" title="📊 框架架构"></a>📊 框架架构</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[Markdown 源文件] --&gt; B[Hexo 引擎]<br>    B --&gt; C[主题渲染]<br>    B --&gt; D[插件处理]<br>    C --&gt; E[纯静态 HTML]<br>    D --&gt; E<br>    E --&gt; F[GitHub Pages]<br>    E --&gt; G[Vercel]<br>    E --&gt; H[自有服务器]<br></code></pre></td></tr></table></figure>
+<h3 id="📊-框架架构"><a href="#📊-框架架构" class="headerlink" title="📊 框架架构"></a>📊 框架架构</h3><div class="mermaid">graph LR
+    A[Markdown 源文件] --&gt; B[Hexo 引擎]
+    B --&gt; C[主题渲染]
+    B --&gt; D[插件处理]
+    C --&gt; E[纯静态 HTML]
+    D --&gt; E
+    E --&gt; F[GitHub Pages]
+    E --&gt; G[Vercel]
+    E --&gt; H[自有服务器]</div>
 
 <h3 id="👍-优点-👎-缺点"><a href="#👍-优点-👎-缺点" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>中文生态极好</strong>：大量中文主题、教程和插件</li>
@@ -1093,7 +1204,14 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-核心命令-1"><a href="#🔧-核心命令-1" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">hugo new site my-blog          <span class="hljs-comment"># 新建站点</span><br>hugo new posts/hello-world.md  <span class="hljs-comment"># 新建文章</span><br>hugo server -D                 <span class="hljs-comment"># 本地预览（含草稿）</span><br>hugo                           <span class="hljs-comment"># 构建（毫秒级完成）</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-构建性能对比"><a href="#📊-构建性能对比" class="headerlink" title="📊 构建性能对比"></a>📊 构建性能对比</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;构建 5000 篇文章耗时&quot;<br>        A[Hexo: ~120s] <br>        B[Jekyll: ~90s]<br>        C[Hugo: ~2s]<br>        D[Gatsby: ~180s]<br>    end<br>    style C fill:#4CAF50,stroke:#333,color:#fff<br></code></pre></td></tr></table></figure>
+<h3 id="📊-构建性能对比"><a href="#📊-构建性能对比" class="headerlink" title="📊 构建性能对比"></a>📊 构建性能对比</h3><div class="mermaid">graph TD
+    subgraph &quot;构建 5000 篇文章耗时&quot;
+        A[Hexo: ~120s] 
+        B[Jekyll: ~90s]
+        C[Hugo: ~2s]
+        D[Gatsby: ~180s]
+    end
+    style C fill:#4CAF50,stroke:#333,color:#fff</div>
 
 <h3 id="👍-优点-👎-缺点-1"><a href="#👍-优点-👎-缺点-1" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>速度碾压所有同类</strong>：没有比 Hugo 更快的静态站点生成器</li>
@@ -1135,7 +1253,12 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-核心命令-2"><a href="#🔧-核心命令-2" class="headerlink" title="🔧 核心命令"></a>🔧 核心命令</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">gem install jekyll bundler     <span class="hljs-comment"># 安装</span><br>jekyll new my-blog             <span class="hljs-comment"># 新建站点</span><br>jekyll serve                   <span class="hljs-comment"># 本地预览</span><br>jekyll build                   <span class="hljs-comment"># 构建</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[推送 Markdown 到 GitHub] --&gt; B&#123;GitHub Actions&#125;<br>    B --&gt; C[Jekyll 构建]<br>    C --&gt; D[生成静态 HTML]<br>    D --&gt; E[部署到 GitHub Pages]<br>    E --&gt; F[yourname.github.io]<br></code></pre></td></tr></table></figure>
+<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><div class="mermaid">flowchart TD
+    A[推送 Markdown 到 GitHub] --&gt; B{GitHub Actions}
+    B --&gt; C[Jekyll 构建]
+    C --&gt; D[生成静态 HTML]
+    D --&gt; E[部署到 GitHub Pages]
+    E --&gt; F[yourname.github.io]</div>
 
 <h3 id="👍-优点-👎-缺点-2"><a href="#👍-优点-👎-缺点-2" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>GitHub 深度集成</strong>：最省心的部署体验</li>
@@ -1175,7 +1298,26 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <td>官方云平台，增量构建极快</td>
 </tr>
 </tbody></table>
-<h3 id="📊-数据层架构"><a href="#📊-数据层架构" class="headerlink" title="📊 数据层架构"></a>📊 数据层架构</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;数据源&quot;<br>        A1[Markdown 文件]<br>        A2[WordPress API]<br>        A3[Headless CMS]<br>        A4[数据库]<br>    end<br>    <br>    subgraph &quot;Gatsby&quot;<br>        B[GraphQL 数据层]<br>        C[React 组件]<br>        D[静态页面生成]<br>    end<br>    <br>    A1 --&gt; B<br>    A2 --&gt; B<br>    A3 --&gt; B<br>    A4 --&gt; B<br>    B --&gt; C<br>    C --&gt; D<br></code></pre></td></tr></table></figure>
+<h3 id="📊-数据层架构"><a href="#📊-数据层架构" class="headerlink" title="📊 数据层架构"></a>📊 数据层架构</h3><div class="mermaid">graph TD
+    subgraph &quot;数据源&quot;
+        A1[Markdown 文件]
+        A2[WordPress API]
+        A3[Headless CMS]
+        A4[数据库]
+    end
+    
+    subgraph &quot;Gatsby&quot;
+        B[GraphQL 数据层]
+        C[React 组件]
+        D[静态页面生成]
+    end
+    
+    A1 --&gt; B
+    A2 --&gt; B
+    A3 --&gt; B
+    A4 --&gt; B
+    B --&gt; C
+    C --&gt; D</div>
 
 <h3 id="👍-优点-👎-缺点-3"><a href="#👍-优点-👎-缺点-3" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>前端性能极致</strong>：代码分割、预加载、PWA 开箱即用</li>
@@ -1261,7 +1403,17 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <td>可作为 Headless CMS 供前端框架调用</td>
 </tr>
 </tbody></table>
-<h3 id="📊-对比静态博客"><a href="#📊-对比静态博客" class="headerlink" title="📊 对比静态博客"></a>📊 对比静态博客</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph LR<br>    subgraph &quot;静态博客 (Hexo/Hugo)&quot;<br>        A1[写作] --&gt; A2[构建] --&gt; A3[部署 HTML]<br>        A3 --&gt; A4[CDN 加速]<br>    end<br>    <br>    subgraph &quot;动态博客 (Ghost)&quot;<br>        B1[在线编辑] --&gt; B2[实时发布]<br>        B2 --&gt; B3[数据库驱动]<br>        B3 --&gt; B4[服务端渲染]<br>    end<br></code></pre></td></tr></table></figure>
+<h3 id="📊-对比静态博客"><a href="#📊-对比静态博客" class="headerlink" title="📊 对比静态博客"></a>📊 对比静态博客</h3><div class="mermaid">graph LR
+    subgraph &quot;静态博客 (Hexo&#x2F;Hugo)&quot;
+        A1[写作] --&gt; A2[构建] --&gt; A3[部署 HTML]
+        A3 --&gt; A4[CDN 加速]
+    end
+    
+    subgraph &quot;动态博客 (Ghost)&quot;
+        B1[在线编辑] --&gt; B2[实时发布]
+        B2 --&gt; B3[数据库驱动]
+        B3 --&gt; B4[服务端渲染]
+    end</div>
 
 <h3 id="👍-优点-👎-缺点-5"><a href="#👍-优点-👎-缺点-5" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>写作体验最佳</strong>：编辑器体验远超静态博客</li>
@@ -1345,7 +1497,21 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 
 <h3 id="📊-岛屿架构示意"><a href="#📊-岛屿架构示意" class="headerlink" title="📊 岛屿架构示意"></a>📊 岛屿架构示意</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">传统 SPA 框架（如 Gatsby）：<br>┌──────────────────────────────────┐<br>│         整页都是 JS 水合           │  ← 200KB+ JS<br>│  ┌──────┐ ┌──────┐ ┌──────┐     │<br>│  │ Nav  │ │ 内容  │ │ 评论  │     │<br>│  └──────┘ └──────┘ └──────┘     │<br>└──────────────────────────────────┘<br><br>Astro 岛屿架构：<br>┌──────────────────────────────────┐<br>│  Nav（纯HTML）  │  内容（纯HTML）  │  ← 零 JS！<br>│                 │                │<br>│          ┌──────┴──────┐         │<br>│          │ 评论区(React) │         │  ← 只有这个加载 JS<br>│          └─────────────┘         │<br>└──────────────────────────────────┘<br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-与-Hexo-Hugo-的关系"><a href="#📊-与-Hexo-Hugo-的关系" class="headerlink" title="📊 与 Hexo &#x2F; Hugo 的关系"></a>📊 与 Hexo &#x2F; Hugo 的关系</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;传统静态博客&quot;<br>        A1[Hexo] --&gt; B1[纯静态 HTML]<br>        A2[Hugo] --&gt; B1<br>    end<br>    <br>    subgraph &quot;现代混合框架&quot;<br>        C1[Astro] --&gt; D1[静态 HTML + 按需 JS]<br>        C2[Next.js] --&gt; D1<br>        C3[Gatsby] --&gt; D1<br>    end<br>    <br>    B1 --&gt; E[极致性能]<br>    D1 --&gt; E<br>    D1 --&gt; F[丰富交互]<br></code></pre></td></tr></table></figure>
+<h3 id="📊-与-Hexo-Hugo-的关系"><a href="#📊-与-Hexo-Hugo-的关系" class="headerlink" title="📊 与 Hexo &#x2F; Hugo 的关系"></a>📊 与 Hexo &#x2F; Hugo 的关系</h3><div class="mermaid">graph TD
+    subgraph &quot;传统静态博客&quot;
+        A1[Hexo] --&gt; B1[纯静态 HTML]
+        A2[Hugo] --&gt; B1
+    end
+    
+    subgraph &quot;现代混合框架&quot;
+        C1[Astro] --&gt; D1[静态 HTML + 按需 JS]
+        C2[Next.js] --&gt; D1
+        C3[Gatsby] --&gt; D1
+    end
+    
+    B1 --&gt; E[极致性能]
+    D1 --&gt; E
+    D1 --&gt; F[丰富交互]</div>
 
 <h3 id="👍-优点-👎-缺点-7"><a href="#👍-优点-👎-缺点-7" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>性能天花板极高</strong>：默认零 JS，Lighthouse 满分是常态</li>
@@ -1356,7 +1522,22 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>相对年轻</strong>：2021 年才发布，部分边缘场景生态不够完善</li>
 </ul>
 <hr>
-<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[你想搭建什么？] --&gt; B&#123;你是开发者吗？&#125;<br>    <br>    B --&gt;|是| C&#123;主要用途？&#125;<br>    B --&gt;|否| D[WordPress&lt;br/&gt;零代码，功能全]<br>    <br>    C --&gt;|技术博客| E&#123;熟悉什么框架？&#125;<br>    C --&gt;|技术文档| F[VitePress&lt;br/&gt;文档体验最佳]<br>    C --&gt;|作品展示| G[Astro&lt;br/&gt;框架灵活，性能极致]<br>    <br>    E --&gt;|Vue| H[VitePress 或 Hexo]<br>    E --&gt;|React| I[Astro 或 Gatsby]<br>    E --&gt;|无偏好| J&#123;在乎构建速度？&#125;<br>    <br>    J --&gt;|是| K[Hugo&lt;br/&gt;毫秒级构建]<br>    J --&gt;|否| L[Hexo&lt;br/&gt;中文生态好]<br></code></pre></td></tr></table></figure>
+<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><div class="mermaid">flowchart TD
+    A[你想搭建什么？] --&gt; B{你是开发者吗？}
+    
+    B --&gt;|是| C{主要用途？}
+    B --&gt;|否| D[WordPress&lt;br&#x2F;&gt;零代码，功能全]
+    
+    C --&gt;|技术博客| E{熟悉什么框架？}
+    C --&gt;|技术文档| F[VitePress&lt;br&#x2F;&gt;文档体验最佳]
+    C --&gt;|作品展示| G[Astro&lt;br&#x2F;&gt;框架灵活，性能极致]
+    
+    E --&gt;|Vue| H[VitePress 或 Hexo]
+    E --&gt;|React| I[Astro 或 Gatsby]
+    E --&gt;|无偏好| J{在乎构建速度？}
+    
+    J --&gt;|是| K[Hugo&lt;br&#x2F;&gt;毫秒级构建]
+    J --&gt;|否| L[Hexo&lt;br&#x2F;&gt;中文生态好]</div>
 
 <h3 id="📊-决策矩阵"><a href="#📊-决策矩阵" class="headerlink" title="📊 决策矩阵"></a>📊 决策矩阵</h3><table>
 <thead>
@@ -1505,6 +1686,28 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
       </tags>
   </entry>
   <entry>
+    <title>“内卷”现象背后的社会心理机制</title>
+    <url>/2026/04/06/%E5%86%85%E5%8D%B7%E7%8E%B0%E8%B1%A1%E8%83%8C%E5%90%8E%E7%9A%84%E7%A4%BE%E4%BC%9A%E5%BF%83%E7%90%86%E6%9C%BA%E5%88%B6/</url>
+    <content><![CDATA[<p><strong>“内卷”现象背后的社会心理机制</strong></p>
+<p>“内卷”一词近年来频繁出现在公众视野中，原本是人类学中的术语，用来描述一种社会或文化模式在达到某种形态后，无法转化为更高层次的发展，只能在内部不断复杂化、重复化。如今，它被广泛用于形容在教育、职场、竞争等领域中，个体付出越来越多努力，却难以获得相应回报，反而陷入“非理性竞争”的困境。</p>
+<p>那么，“内卷”现象背后隐藏着怎样的社会心理机制？其根源远不止于资源稀缺，更与群体心理、社会比较与不确定感密切相关。</p>
+<p>首先，<strong>社会比较心理</strong>是推动“内卷”的核心动力。人们天生倾向于通过与他人比较来评估自身价值，尤其是在升学、求职、晋升等关键节点，人们的成就感往往来源于“我比别人强”。然而，当整个群体都在“卷”时，比较的标准不断被拉高——别人加班，我也得加；别人报班，我也得报。这种“比较—追赶—焦虑—再比较”的循环，使个体陷入无法脱身的竞争陷阱，即使明知努力边际效益递减，仍不敢停下。</p>
+<p>其次，<strong>不确定感与安全感缺失</strong>加剧了“内卷”的蔓延。在经济波动、就业压力增大、阶层固化趋势明显的背景下，人们对未来充满不安全感。越是不确定，就越想通过“多做一点”来争取安全感。于是，个体将“努力”视为唯一的保底手段：只有比别人多投入，才可能避免被淘汰。这种“防御性努力”并非性格使然，而是对不确定未来的心理应激反应。</p>
+<p>此外，<strong>从众心理与群体压力</strong>也起到了推波助澜的作用。“别人都在卷，我如果不卷，是不是就会落后？”这种思维模式极具传染性。尤其在社交媒体时代，他人“奋斗”的高光时刻被不断放大，更容易引发焦虑与恐惧。人们难以抗拒“大家都在拼”的氛围，即使内心抗拒，也容易被裹挟前行。</p>
+<p>更深层看，“内卷”本质是一种<strong>异化劳动</strong>：人逐渐不再是为自我成长或兴趣而工作，而是被迫参与一场无止境的“游戏”，规则由他人制定，胜利却模糊不清。在这种环境中，努力的意义被稀释，个体的创造力与自主性被压抑。</p>
+<p>要破解“内卷”，不能仅靠个体“停止努力”，而需构建更健康的竞争环境——比如优化评价体系，打破“唯分数”“唯资历”导向，鼓励多元化发展路径；同时增强社会支持，降低不确定性，让个体真正拥有“不卷”的底气。</p>
+<p>“内卷”不是懒惰的代名词，而是社会结构失衡与心理机制失衡的共同产物。唯有正视其背后的心理逻辑，才能引导人们从被动竞争走向自主发展，让努力真正回归价值本身。</p>
+]]></content>
+      <categories>
+        <category>社会心理</category>
+      </categories>
+      <tags>
+        <tag>内卷</tag>
+        <tag>社会比较</tag>
+        <tag>心理学</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>社交媒体时代“点赞”为何带来满足感？</title>
     <url>/2026/04/06/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93%E6%97%B6%E4%BB%A3%E7%82%B9%E8%B5%9E%E4%B8%BA%E4%BD%95%E5%B8%A6%E6%9D%A5%E6%BB%A1%E8%B6%B3%E6%84%9F/</url>
     <content><![CDATA[<p><strong>社交媒体时代“点赞”为何带来满足感？</strong></p>
@@ -1547,14 +1750,19 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li><a href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9">如何选择？</a></li>
 </ol>
 <hr>
-<h2 id="为什么需要第三方评论？"><a href="#为什么需要第三方评论？" class="headerlink" title="为什么需要第三方评论？"></a>为什么需要第三方评论？</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph LR<br>    A[静态博客&lt;br/&gt;纯 HTML/JS] --&gt; B&#123;需要评论功能&#125;<br>    B --&gt; C[第三方评论系统]<br>    C --&gt; D[自托管数据库]<br>    C --&gt; E[GitHub Issues]<br>    C --&gt; F[SaaS 服务]<br></code></pre></td></tr></table></figure>
+<h2 id="为什么需要第三方评论？"><a href="#为什么需要第三方评论？" class="headerlink" title="为什么需要第三方评论？"></a>为什么需要第三方评论？</h2><div class="mermaid">graph LR
+    A[静态博客&lt;br&#x2F;&gt;纯 HTML&#x2F;JS] --&gt; B{需要评论功能}
+    B --&gt; C[第三方评论系统]
+    C --&gt; D[自托管数据库]
+    C --&gt; E[GitHub Issues]
+    C --&gt; F[SaaS 服务]</div>
 
 <p>静态博客只是一堆 HTML 文件，没有后端、没有数据库。要实现评论，要么自己搭后端，要么接入第三方服务——后者才是主流做法。</p>
 <hr>
 <h2 id="方案对比总览"><a href="#方案对比总览" class="headerlink" title="方案对比总览"></a>方案对比总览</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">┌──────────┬──────────────┬──────────┬──────────┬───────────┬──────────────┐<br>│   系统   │  数据存储     │  免费？  │ 国内速度  │  隐私性   │  上手难度    │<br>├──────────┼──────────────┼──────────┼──────────┼───────────┼──────────────┤<br>│  Giscus  │ GitHub 讨论   │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Waline  │ 自托管/SaaS  │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Twikoo  │ 腾讯云/自托管 │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│utterances│ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   极简       │<br>│  Disqus  │ 官方服务器    │   ⚠️   │   ⚡     │   ⭐     │   极简       │<br>│  Artalk  │ 自托管        │   ✅    │   ⚡⚡⚡  │   ⭐⭐⭐  │   中等       │<br>│  Gitalk  │ GitHub Issues │   ✅    │   ⚡⚡    │   ⭐⭐⭐  │   简单       │<br>└──────────┴──────────────┴──────────┴──────────┴───────────┴──────────────┘<br></code></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="1-Giscus-—-GitHub-Discussions-驱动"><a href="#1-Giscus-—-GitHub-Discussions-驱动" class="headerlink" title="1. Giscus — GitHub Discussions 驱动"></a>1. Giscus — GitHub Discussions 驱动</h2><p><img src="https://opengraph.githubassets.com/1/giscus/giscus" alt="Giscus"></p>
+<h2 id="1-Giscus-—-GitHub-Discussions-驱动"><a href="#1-Giscus-—-GitHub-Discussions-驱动" class="headerlink" title="1. Giscus — GitHub Discussions 驱动"></a>1. Giscus — GitHub Discussions 驱动</h2><p><img src="/image/logos/giscus.png" alt="Giscus"></p>
 <p><strong>官网</strong>: <a href="https://giscus.app/">https://giscus.app</a><br><strong>GitHub Stars</strong>: ⭐ 9k+<br><strong>数据存储</strong>: GitHub Discussions API</p>
 <h3 id="✨-核心特点"><a href="#✨-核心特点" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1588,7 +1796,21 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 
 <figure class="highlight yml"><table><tr><td class="code"><pre><code class="hljs yml"><span class="hljs-comment"># _config.next.yml</span><br><span class="hljs-attr">giscus:</span><br>  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>  <span class="hljs-attr">repo:</span> <span class="hljs-string">yourname/yourname.github.io</span><br>  <span class="hljs-attr">repo_id:</span> <span class="hljs-string">&quot;MDEwOlJlcG9zaXRvcn...&quot;</span><br>  <span class="hljs-attr">category:</span> <span class="hljs-string">Announcements</span><br>  <span class="hljs-attr">category_id:</span> <span class="hljs-string">&quot;DIC_kwDO...&quot;</span><br>  <span class="hljs-attr">mapping:</span> <span class="hljs-string">pathname</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">sequenceDiagram<br>    participant 读者<br>    participant 博客页面<br>    participant Giscus API<br>    participant GitHub Discussions<br>    <br>    读者-&gt;&gt;博客页面: 访问文章<br>    博客页面-&gt;&gt;Giscus API: 请求评论（按 pathname）<br>    Giscus API-&gt;&gt;GitHub Discussions: 查询 Discussion<br>    GitHub Discussions--&gt;&gt;Giscus API: 返回评论数据<br>    Giscus API--&gt;&gt;博客页面: 渲染评论区<br>    读者-&gt;&gt;博客页面: 发表评论<br>    博客页面-&gt;&gt;Giscus API: 授权 OAuth<br>    Giscus API-&gt;&gt;GitHub Discussions: 写入评论<br>    GitHub Discussions--&gt;&gt;读者: 评论发表成功<br></code></pre></td></tr></table></figure>
+<h3 id="📊-工作流程"><a href="#📊-工作流程" class="headerlink" title="📊 工作流程"></a>📊 工作流程</h3><div class="mermaid">sequenceDiagram
+    participant 读者
+    participant 博客页面
+    participant Giscus API
+    participant GitHub Discussions
+    
+    读者-&gt;&gt;博客页面: 访问文章
+    博客页面-&gt;&gt;Giscus API: 请求评论（按 pathname）
+    Giscus API-&gt;&gt;GitHub Discussions: 查询 Discussion
+    GitHub Discussions--&gt;&gt;Giscus API: 返回评论数据
+    Giscus API--&gt;&gt;博客页面: 渲染评论区
+    读者-&gt;&gt;博客页面: 发表评论
+    博客页面-&gt;&gt;Giscus API: 授权 OAuth
+    Giscus API-&gt;&gt;GitHub Discussions: 写入评论
+    GitHub Discussions--&gt;&gt;读者: 评论发表成功</div>
 
 <h3 id="👍-优点-👎-缺点"><a href="#👍-优点-👎-缺点" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>零成本零运维</strong>：数据在 GitHub，GitHub 不挂它就活着</li>
@@ -1598,7 +1820,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>依赖 GitHub</strong>：GitHub 被墙则不可用（国内偶尔不稳定）</li>
 </ul>
 <hr>
-<h2 id="2-Waline-—-国产开源全能王"><a href="#2-Waline-—-国产开源全能王" class="headerlink" title="2. Waline — 国产开源全能王"></a>2. Waline — 国产开源全能王</h2><p><img src="https://raw.githubusercontent.com/walinejs/waline/main/assets/logo.png" alt="Waline"></p>
+<h2 id="2-Waline-—-国产开源全能王"><a href="#2-Waline-—-国产开源全能王" class="headerlink" title="2. Waline — 国产开源全能王"></a>2. Waline — 国产开源全能王</h2><p><img src="/image/logos/waline.png" alt="Waline"></p>
 <p><strong>官网</strong>: <a href="https://waline.js.org/">https://waline.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 2.5k+<br><strong>数据存储</strong>: 自托管（LeanCloud &#x2F; MySQL &#x2F; SQLite &#x2F; 等）</p>
 <h3 id="✨-核心特点-1"><a href="#✨-核心特点-1" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1630,7 +1852,36 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-快速部署（Vercel-一键）"><a href="#🔧-快速部署（Vercel-一键）" class="headerlink" title="🔧 快速部署（Vercel 一键）"></a>🔧 快速部署（Vercel 一键）</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：Vercel 部署（推荐，免费）</span><br><span class="hljs-comment"># 访问 https://vercel.com/new/clone?repository-url=https://github.com/walinejs/waline</span><br><br><span class="hljs-comment"># 方式二：Docker 部署</span><br>docker run -d \<br>  -e LEAN_ID=xxx \<br>  -e LEAN_KEY=xxx \<br>  -e LEAN_MASTER_KEY=xxx \<br>  -p 8360:8360 \<br>  lizheming/waline<br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-架构示意"><a href="#📊-架构示意" class="headerlink" title="📊 架构示意"></a>📊 架构示意</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph TD<br>    subgraph &quot;前端&quot;<br>        A[博客页面]<br>        B[Waline 客户端]<br>    end<br>    <br>    subgraph &quot;服务端（你的 Vercel）&quot;<br>        C[Waline Server]<br>    end<br>    <br>    subgraph &quot;数据存储（选其一）&quot;<br>        D1[LeanCloud]<br>        D2[MySQL]<br>        D3[SQLite]<br>        D4[MongoDB]<br>    end<br>    <br>    subgraph &quot;通知&quot;<br>        E1[邮件通知]<br>        E2[微信通知]<br>    end<br>    <br>    A --&gt; B<br>    B --&gt; C<br>    C --&gt; D1<br>    C --&gt; D2<br>    C --&gt; D3<br>    C --&gt; D4<br>    C --&gt; E1<br>    C --&gt; E2<br></code></pre></td></tr></table></figure>
+<h3 id="📊-架构示意"><a href="#📊-架构示意" class="headerlink" title="📊 架构示意"></a>📊 架构示意</h3><div class="mermaid">graph TD
+    subgraph &quot;前端&quot;
+        A[博客页面]
+        B[Waline 客户端]
+    end
+    
+    subgraph &quot;服务端（你的 Vercel）&quot;
+        C[Waline Server]
+    end
+    
+    subgraph &quot;数据存储（选其一）&quot;
+        D1[LeanCloud]
+        D2[MySQL]
+        D3[SQLite]
+        D4[MongoDB]
+    end
+    
+    subgraph &quot;通知&quot;
+        E1[邮件通知]
+        E2[微信通知]
+    end
+    
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D1
+    C --&gt; D2
+    C --&gt; D3
+    C --&gt; D4
+    C --&gt; E1
+    C --&gt; E2</div>
 
 <h3 id="👍-优点-👎-缺点-1"><a href="#👍-优点-👎-缺点-1" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>国内体验极佳</strong>：支持微信&#x2F;QQ 登录，国内访问快</li>
@@ -1640,7 +1891,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>数据迁移麻烦</strong>：换数据库需要手动迁移</li>
 </ul>
 <hr>
-<h2 id="3-Twikoo-—-腾讯云函数轻量方案"><a href="#3-Twikoo-—-腾讯云函数轻量方案" class="headerlink" title="3. Twikoo — 腾讯云函数轻量方案"></a>3. Twikoo — 腾讯云函数轻量方案</h2><p><img src="https://twikoo.js.org/twikoo-logo.png" alt="Twikoo"></p>
+<h2 id="3-Twikoo-—-腾讯云函数轻量方案"><a href="#3-Twikoo-—-腾讯云函数轻量方案" class="headerlink" title="3. Twikoo — 腾讯云函数轻量方案"></a>3. Twikoo — 腾讯云函数轻量方案</h2><p><img src="/image/logos/twikoo.png" alt="Twikoo"></p>
 <p><strong>官网</strong>: <a href="https://twikoo.js.org/">https://twikoo.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.7k+<br><strong>数据存储</strong>: 腾讯云 CloudBase &#x2F; 自托管 MongoDB &#x2F; Vercel</p>
 <h3 id="✨-核心特点-2"><a href="#✨-核心特点-2" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1672,7 +1923,14 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-快速开始"><a href="#🔧-快速开始" class="headerlink" title="🔧 快速开始"></a>🔧 快速开始</h3><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 方式一：腾讯云 CloudBase（国内用户推荐）</span><br><span class="hljs-comment"># 访问 https://console.cloud.tencent.com/tcb</span><br><br><span class="hljs-comment"># 方式二：Vercel + MongoDB</span><br><span class="hljs-comment"># 一键克隆部署到 Vercel</span><br><br><span class="hljs-comment"># 方式三：Docker</span><br>docker run -d \<br>  -e TWIKOO_DATA=/app/data \<br>  -v ./data:/app/data \<br>  -p 8080:8080 \<br>  imaegoo/twikoo<br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-反垃圾流程"><a href="#📊-反垃圾流程" class="headerlink" title="📊 反垃圾流程"></a>📊 反垃圾流程</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">graph TD<br>    A[用户提交评论] --&gt; B&#123;IP 黑名单检查&#125;<br>    B --&gt;|命中| C[拒绝]<br>    B --&gt;|通过| D&#123;敏感词过滤&#125;<br>    D --&gt;|命中| E[标记待审核]<br>    D --&gt;|通过| F&#123;Akismet 检测&#125;<br>    F --&gt;|垃圾| G[自动标记垃圾]<br>    F --&gt;|正常| H[发布成功]<br></code></pre></td></tr></table></figure>
+<h3 id="📊-反垃圾流程"><a href="#📊-反垃圾流程" class="headerlink" title="📊 反垃圾流程"></a>📊 反垃圾流程</h3><div class="mermaid">graph TD
+    A[用户提交评论] --&gt; B{IP 黑名单检查}
+    B --&gt;|命中| C[拒绝]
+    B --&gt;|通过| D{敏感词过滤}
+    D --&gt;|命中| E[标记待审核]
+    D --&gt;|通过| F{Akismet 检测}
+    F --&gt;|垃圾| G[自动标记垃圾]
+    F --&gt;|正常| H[发布成功]</div>
 
 <h3 id="👍-优点-👎-缺点-2"><a href="#👍-优点-👎-缺点-2" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>腾讯云免费额度够用</strong>：个人博客完全够用</li>
@@ -1682,7 +1940,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>社区略小</strong>：相比 Waline，用户群和插件稍少</li>
 </ul>
 <hr>
-<h2 id="4-utterances-—-极简-GitHub-Issues-评论"><a href="#4-utterances-—-极简-GitHub-Issues-评论" class="headerlink" title="4. utterances — 极简 GitHub Issues 评论"></a>4. utterances — 极简 GitHub Issues 评论</h2><p><img src="https://utteranc.es/utterances-logo.svg" alt="utterances"></p>
+<h2 id="4-utterances-—-极简-GitHub-Issues-评论"><a href="#4-utterances-—-极简-GitHub-Issues-评论" class="headerlink" title="4. utterances — 极简 GitHub Issues 评论"></a>4. utterances — 极简 GitHub Issues 评论</h2><p><img src="/image/logos/utterances.png" alt="utterances"></p>
 <p><strong>官网</strong>: <a href="https://utteranc.es/">https://utteranc.es</a><br><strong>GitHub Stars</strong>: ⭐ 9k+<br><strong>数据存储</strong>: GitHub Issues</p>
 <h3 id="✨-核心特点-3"><a href="#✨-核心特点-3" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1710,7 +1968,13 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 </tbody></table>
 <h3 id="🔧-集成（最简单）"><a href="#🔧-集成（最简单）" class="headerlink" title="🔧 集成（最简单）"></a>🔧 集成（最简单）</h3><figure class="highlight html"><table><tr><td class="code"><pre><code class="hljs html"><span class="hljs-comment">&lt;!-- 在文章底部加入这段代码 --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://utteranc.es/client.js&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">repo</span>=<span class="hljs-string">&quot;你的用户名/你的仓库名&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">issue-term</span>=<span class="hljs-string">&quot;pathname&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">theme</span>=<span class="hljs-string">&quot;github-light&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">crossorigin</span>=<span class="hljs-string">&quot;anonymous&quot;</span></span><br><span class="hljs-tag">  <span class="hljs-attr">async</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="📊-工作原理"><a href="#📊-工作原理" class="headerlink" title="📊 工作原理"></a>📊 工作原理</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart LR<br>    A[访问 /posts/hello] --&gt; B[utterances 脚本]<br>    B --&gt; C&#123;GitHub 搜索&lt;br/&gt;hello 的 Issue&#125;<br>    C --&gt;|找到| D[加载 Issue 评论]<br>    C --&gt;|未找到| E[自动创建 Issue]<br>    E --&gt; D<br>    D --&gt; F[渲染评论区]<br></code></pre></td></tr></table></figure>
+<h3 id="📊-工作原理"><a href="#📊-工作原理" class="headerlink" title="📊 工作原理"></a>📊 工作原理</h3><div class="mermaid">flowchart LR
+    A[访问 &#x2F;posts&#x2F;hello] --&gt; B[utterances 脚本]
+    B --&gt; C{GitHub 搜索&lt;br&#x2F;&gt;hello 的 Issue}
+    C --&gt;|找到| D[加载 Issue 评论]
+    C --&gt;|未找到| E[自动创建 Issue]
+    E --&gt; D
+    D --&gt; F[渲染评论区]</div>
 
 <h3 id="👍-优点-👎-缺点-3"><a href="#👍-优点-👎-缺点-3" class="headerlink" title="👍 优点 &amp; 👎 缺点"></a>👍 优点 &amp; 👎 缺点</h3><ul>
 <li>✅ <strong>最简单的方案</strong>：一行 HTML 搞定，甚至不需要构建工具</li>
@@ -1719,7 +1983,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>不如 Giscus</strong>：Giscus 是它的升级替代品，体验更好</li>
 </ul>
 <hr>
-<h2 id="5-Disqus-—-全球最老牌评论系统"><a href="#5-Disqus-—-全球最老牌评论系统" class="headerlink" title="5. Disqus — 全球最老牌评论系统"></a>5. Disqus — 全球最老牌评论系统</h2><p><img src="https://disqus.com/next/apple-touch-icon-57x57.png" alt="Disqus"></p>
+<h2 id="5-Disqus-—-全球最老牌评论系统"><a href="#5-Disqus-—-全球最老牌评论系统" class="headerlink" title="5. Disqus — 全球最老牌评论系统"></a>5. Disqus — 全球最老牌评论系统</h2><p><img src="/image/logos/disqus.svg" alt="Disqus"></p>
 <p><strong>官网</strong>: <a href="https://disqus.com/">https://disqus.com</a><br><strong>覆盖站点</strong>: 数百万网站<br><strong>数据存储</strong>: Disqus 官方服务器</p>
 <h3 id="✨-核心特点-4"><a href="#✨-核心特点-4" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1755,7 +2019,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>数据不自主</strong>：所有评论存在 Disqus 服务器上</li>
 </ul>
 <hr>
-<h2 id="6-Artalk-—-国产新星自托管方案"><a href="#6-Artalk-—-国产新星自托管方案" class="headerlink" title="6. Artalk — 国产新星自托管方案"></a>6. Artalk — 国产新星自托管方案</h2><p><img src="https://artalk.js.org/assets/img/artalk.png" alt="Artalk"></p>
+<h2 id="6-Artalk-—-国产新星自托管方案"><a href="#6-Artalk-—-国产新星自托管方案" class="headerlink" title="6. Artalk — 国产新星自托管方案"></a>6. Artalk — 国产新星自托管方案</h2><p><img src="/image/logos/artalk.png" alt="Artalk"></p>
 <p><strong>官网</strong>: <a href="https://artalk.js.org/">https://artalk.js.org</a><br><strong>GitHub Stars</strong>: ⭐ 1.8k+<br><strong>数据存储</strong>: 自托管（SQLite &#x2F; MySQL &#x2F; PostgreSQL）</p>
 <h3 id="✨-核心特点-5"><a href="#✨-核心特点-5" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><table>
 <thead>
@@ -1795,7 +2059,7 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <li>❌ <strong>邮件配置略麻烦</strong>：不同邮箱服务商 SMTP 配置各不相同</li>
 </ul>
 <hr>
-<h2 id="7-Gitalk-—-GitHub-Issues-的古典方案"><a href="#7-Gitalk-—-GitHub-Issues-的古典方案" class="headerlink" title="7. Gitalk — GitHub Issues 的古典方案"></a>7. Gitalk — GitHub Issues 的古典方案</h2><p><img src="https://raw.githubusercontent.com/gitalk/gitalk/master/assets/logo.svg" alt="Gitalk"></p>
+<h2 id="7-Gitalk-—-GitHub-Issues-的古典方案"><a href="#7-Gitalk-—-GitHub-Issues-的古典方案" class="headerlink" title="7. Gitalk — GitHub Issues 的古典方案"></a>7. Gitalk — GitHub Issues 的古典方案</h2><p><img src="/image/logos/gitalk.png" alt="Gitalk"></p>
 <p><strong>官网</strong>: <a href="https://github.com/gitalk/gitalk">https://github.com/gitalk/gitalk</a><br><strong>GitHub Stars</strong>: ⭐ 7k+<br><strong>数据存储</strong>: GitHub Issues</p>
 <h3 id="✨-核心特点-6"><a href="#✨-核心特点-6" class="headerlink" title="✨ 核心特点"></a>✨ 核心特点</h3><p>这是最早的 “GitHub Issues 做评论” 方案，utterances 和 Giscus 都是后来者。</p>
 <table>
@@ -1822,7 +2086,21 @@ allowfullscreen="allowfullscreen" width="100%" height="100%" scrolling="no" fram
 <p>🔴 <strong>已不推荐使用</strong>：Gitalk 维护停滞，GitHub OAuth 授权流程复杂。同类方案中 <strong>Giscus</strong> 是它的现代升级替代品，体验好得多。</p>
 </blockquote>
 <hr>
-<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs mermaid">flowchart TD<br>    A[选评论系统] --&gt; B&#123;主要读者是谁？&#125;<br>    <br>    B --&gt;|国内用户为主| C&#123;愿意折腾吗？&#125;<br>    B --&gt;|程序员/技术圈| D&#123;在乎极致简单？&#125;<br>    <br>    C --&gt;|愿意| E[Waline&lt;br/&gt;功能最全，生态最好]<br>    C --&gt;|不想折腾| F[Twikoo&lt;br/&gt;腾讯云免费额度够用]<br>    <br>    D --&gt;|是| G[Giscus&lt;br/&gt;零配置，体验一流]<br>    D --&gt;|否| H[Waline&lt;br/&gt;更多功能选择]<br>    <br>    B --&gt;|全球用户| I&#123;在乎隐私？&#125;<br>    I --&gt;|是| J[Giscus&lt;br/&gt;数据在 GitHub]<br>    I --&gt;|否| K[Disqus&lt;br/&gt;用户基数大]<br></code></pre></td></tr></table></figure>
+<h2 id="如何选择？"><a href="#如何选择？" class="headerlink" title="如何选择？"></a>如何选择？</h2><h3 id="🎯-按场景推荐"><a href="#🎯-按场景推荐" class="headerlink" title="🎯 按场景推荐"></a>🎯 按场景推荐</h3><div class="mermaid">flowchart TD
+    A[选评论系统] --&gt; B{主要读者是谁？}
+    
+    B --&gt;|国内用户为主| C{愿意折腾吗？}
+    B --&gt;|程序员&#x2F;技术圈| D{在乎极致简单？}
+    
+    C --&gt;|愿意| E[Waline&lt;br&#x2F;&gt;功能最全，生态最好]
+    C --&gt;|不想折腾| F[Twikoo&lt;br&#x2F;&gt;腾讯云免费额度够用]
+    
+    D --&gt;|是| G[Giscus&lt;br&#x2F;&gt;零配置，体验一流]
+    D --&gt;|否| H[Waline&lt;br&#x2F;&gt;更多功能选择]
+    
+    B --&gt;|全球用户| I{在乎隐私？}
+    I --&gt;|是| J[Giscus&lt;br&#x2F;&gt;数据在 GitHub]
+    I --&gt;|否| K[Disqus&lt;br&#x2F;&gt;用户基数大]</div>
 
 <h3 id="📊-决策矩阵"><a href="#📊-决策矩阵" class="headerlink" title="📊 决策矩阵"></a>📊 决策矩阵</h3><table>
 <thead>
