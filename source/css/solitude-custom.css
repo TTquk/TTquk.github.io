@@ -744,6 +744,26 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   justify-content: center !important;
 }
 
+/* B 站播放器（{% biliplayer %} 标签）：按 16:9 自适应，手机上不再撑破文章 */
+.biliplayer {
+  position: relative;
+  width: 100%;
+  max-width: 62em;
+  margin: 1.2rem auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.biliplayer iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* ============================================================
    五、音乐胶囊：滚到页面底部不隐藏
    ============================================================ */

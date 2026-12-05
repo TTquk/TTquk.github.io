@@ -421,4 +421,5 @@ extends:
   head:
     - <link rel="stylesheet" href="/css/solitude-custom.css">
   body:
+    - <script src="/js/mermaid-init.js" defer></script>
     - <script src="/js/sidebar-extra.js" defer></script>

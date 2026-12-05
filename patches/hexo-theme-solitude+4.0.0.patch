@@ -1,3 +1,16 @@
+diff --git a/node_modules/hexo-theme-solitude/layout/includes/inject/body.pug b/node_modules/hexo-theme-solitude/layout/includes/inject/body.pug
+index b9c3405..9cf7f8c 100644
+--- a/node_modules/hexo-theme-solitude/layout/includes/inject/body.pug
++++ b/node_modules/hexo-theme-solitude/layout/includes/inject/body.pug
+@@ -98,7 +98,7 @@ div
+       include ../widgets/third-party/comments/js
+     if theme.mermaid
+       script.
+-        mermaid.run();
++        if (window.mermaid && typeof window.mermaid.run === 'function') window.mermaid.run();
+ 
+     if theme.busuanzi && (theme.aside.siteinfo.uv || theme.aside.siteinfo.pv || is_post() && theme.post.meta.pv)
+       script(defer pjax src=url_for(theme.cdn.busuanzi_js))
 diff --git a/node_modules/hexo-theme-solitude/layout/includes/widgets/post/postInfo.pug b/node_modules/hexo-theme-solitude/layout/includes/widgets/post/postInfo.pug
 index 46ff442..7dbb760 100644
 --- a/node_modules/hexo-theme-solitude/layout/includes/widgets/post/postInfo.pug
