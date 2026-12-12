@@ -280,9 +280,12 @@ katex:
   copytex: false
 
 # 静态资源 CDN：katex 样式版本需与 npm katex 包一致，否则公式样式会错位
+# busuanzi_js 换成 Vercount：不蒜子官方接口 busuanzi.ibruce.info 已不可用，Vercount 是其
+# 兼容替代品（写入同样的 busuanzi_value_* 元素），数据从零开始统计
 CDN:
   options:
     katex: https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
+    busuanzi_js: https://cn.vercount.one/js
 
 # Mermaid 图表
 mermaid: true
