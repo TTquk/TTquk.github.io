@@ -886,20 +886,20 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   display: none !important;
 }
 
-/* 音乐馆整页是深色背景，主题默认的白色下拉菜单在这里像一块白斑，单独调暗 */
+/* 音乐馆页面：下拉菜单与白色灵动岛导航保持同一种白色玻璃质感，
+   之前为了「不刺眼」调成深色，结果在白导航下面像一块突兀的黑块 */
 body[data-type='music'] .menus_item_child {
-  background: rgba(28, 30, 38, 0.86) !important;
-  color: #f2f4f8 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(31, 45, 61, 0.18) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 body[data-type='music'] .menus_item_child a,
 body[data-type='music'] .menus_item_child a span,
 body[data-type='music'] .menus_item_child a i {
-  color: #f2f4f8 !important;
+  color: var(--efu-fontcolor) !important;
 }
 
 body[data-type='music'] .menus_item_child a:hover,
