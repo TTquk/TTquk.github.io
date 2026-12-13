@@ -1,5 +1,6 @@
 ---
 title: 我的朋友
+description: TT清沫uk 的友情链接页，收录各位博主的个人站点，欢迎交换友链——本站信息与申请格式都写在这里。
 type: links
 data: links
 aside: true

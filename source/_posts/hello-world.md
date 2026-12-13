@@ -1,7 +1,7 @@
 ---
 title: Hello World
 date: 2026-03-28 21:17:00
-description: 我的第一篇博客文章，记录使用 Hexo 和 Kira 主题搭建个人博客的过程与心得。
+description: 我的第一篇博客文章：为什么选择 Hexo 搭建个人博客、主题挑选与配置过程，以及从现在开始用文字记录技术与生活的一些想法。
 categories:
   - 博客
 tags:

@@ -1,5 +1,6 @@
 ---
 title: 关于本人
+description: 关于 TT清沫uk：一个对世界充满好奇的普通人，聊网络安全（Kali、社会工程学）、Minecraft、物理与读书，也慢悠悠地琢磨人与社会之间的那些联系。
 aside: true
 ---
 
