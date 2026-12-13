@@ -744,6 +744,12 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
   justify-content: center !important;
 }
 
+/* 去掉悬停提示：主题自定义的白底文字小方块（由 heotip 属性渲染）
+   原生 title 提示由 /js/no-tooltip.js 删除属性来处理 */
+.custom-tooltip {
+  display: none !important;
+}
+
 /* B 站播放器（{% biliplayer %} 标签）：按 16:9 自适应，手机上不再撑破文章 */
 .biliplayer {
   position: relative;
