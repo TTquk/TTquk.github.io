@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITEMAP = path.join(ROOT, 'public', 'sitemap.xml');
 
 // 密钥文件写在 source 根目录，构建后会出现在站点根路径
-const KEY = '01a26d6959377c8b8972d6f6b464f248';
+const KEY = '01a26d707c7676b8b672c3a8505e08c8';
 const KEY_FILE = `${KEY}.txt`;
 
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
