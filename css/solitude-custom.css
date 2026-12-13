@@ -876,13 +876,18 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
 }
 
 /* ============================================================
-   七、音乐馆：导航下拉与提示气泡改成深色玻璃
-   音乐馆整页是深色背景，主题默认的白色下拉菜单 / 白色 tooltip
-   在这里会像一块白斑，所以单独调暗
+   七、关掉主题的自定义浮层提示（tooltip）
+   鼠标划过导航图标会在下方弹出一小块浮层（浅色模式下是白块，深色模式
+   和音乐馆页面是黑块），非常突兀。元素本身都还带原生 title 属性，
+   浏览器自带的提示照常可用，所以这里直接把浮层隐藏。
    ============================================================ */
 
-body[data-type='music'] .menus_item_child,
-body[data-type='music'] .custom-tooltip {
+.custom-tooltip {
+  display: none !important;
+}
+
+/* 音乐馆整页是深色背景，主题默认的白色下拉菜单在这里像一块白斑，单独调暗 */
+body[data-type='music'] .menus_item_child {
   background: rgba(28, 30, 38, 0.86) !important;
   color: #f2f4f8 !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
