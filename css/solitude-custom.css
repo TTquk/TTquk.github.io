@@ -874,3 +874,30 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
     pointer-events: none;
   }
 }
+
+/* ============================================================
+   七、音乐馆：导航下拉与提示气泡改成深色玻璃
+   音乐馆整页是深色背景，主题默认的白色下拉菜单 / 白色 tooltip
+   在这里会像一块白斑，所以单独调暗
+   ============================================================ */
+
+body[data-type='music'] .menus_item_child,
+body[data-type='music'] .custom-tooltip {
+  background: rgba(28, 30, 38, 0.86) !important;
+  color: #f2f4f8 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+body[data-type='music'] .menus_item_child a,
+body[data-type='music'] .menus_item_child a span,
+body[data-type='music'] .menus_item_child a i {
+  color: #f2f4f8 !important;
+}
+
+body[data-type='music'] .menus_item_child a:hover,
+body[data-type='music'] .menus_item_child a:hover span {
+  color: var(--efu-main) !important;
+}
