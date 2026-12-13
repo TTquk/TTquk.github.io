@@ -36,24 +36,6 @@ const PATCHES = [
     desc: '更新日期同上',
     from: '                    time(datetime=date_xml(page.updated))= date_xml(page.updated)',
     to: '                    time(datetime=date_xml(page.updated))= date(page.updated, config.date_format)'
-  },
-  {
-    file: 'layout/includes/widgets/nav/menu.pug',
-    desc: '一级菜单链接去掉 heotip：文字本来就在旁边，悬停再弹一个白色浮块很碍眼',
-    from: '                    a.site-page(href=url_for(value), title=label, heotip=label)',
-    to: '                    a.site-page(href=url_for(value), title=label)'
-  },
-  {
-    file: 'layout/includes/widgets/nav/menu.pug',
-    desc: '分组菜单父级同理',
-    from: '                    a.site-page(href="javascript:void(0);", title=label, heotip=label)',
-    to: '                    a.site-page(href="javascript:void(0);", title=label)'
-  },
-  {
-    file: 'layout/includes/widgets/nav/menu.pug',
-    desc: '二级菜单项同理',
-    from: "data-solitude-prevent=isTravelling ? 'true' : null, title=childLabel, heotip=childLabel)",
-    to: "data-solitude-prevent=isTravelling ? 'true' : null, title=childLabel)"
   }
 ];
 

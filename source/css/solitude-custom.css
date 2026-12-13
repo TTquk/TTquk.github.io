@@ -874,35 +874,3 @@ html[data-theme='light'] #aside-content .card-info .avatar img {
     pointer-events: none;
   }
 }
-
-/* ============================================================
-   七、关掉主题的自定义浮层提示（tooltip）
-   鼠标划过导航图标会在下方弹出一小块浮层（浅色模式下是白块，深色模式
-   和音乐馆页面是黑块），非常突兀。元素本身都还带原生 title 属性，
-   浏览器自带的提示照常可用，所以这里直接把浮层隐藏。
-   ============================================================ */
-
-.custom-tooltip {
-  display: none !important;
-}
-
-/* 音乐馆页面：下拉菜单与白色灵动岛导航保持同一种白色玻璃质感，
-   之前为了「不刺眼」调成深色，结果在白导航下面像一块突兀的黑块 */
-body[data-type='music'] .menus_item_child {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border: none !important;
-  box-shadow: 0 8px 24px rgba(31, 45, 61, 0.18) !important;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-body[data-type='music'] .menus_item_child a,
-body[data-type='music'] .menus_item_child a span,
-body[data-type='music'] .menus_item_child a i {
-  color: var(--efu-fontcolor) !important;
-}
-
-body[data-type='music'] .menus_item_child a:hover,
-body[data-type='music'] .menus_item_child a:hover span {
-  color: var(--efu-main) !important;
-}
